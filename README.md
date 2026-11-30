@@ -1,87 +1,61 @@
-# KB & Penalaran Triase Notaris dan PPAT Indonesia
+# NOTEXPERT · Mother of Law
 
-Prototype knowledge base dan penalaran untuk membantu masyarakat awam
-menentukan instansi, akta, dan dokumen yang dibutuhkan sebelum ke notaris/PPAT.
-Skema dan aturan dimodelkan sebagai OWL 2 DL (SROIQ(D)) di Protégé, aturan
-ditulis sebagai SWRL dan dijalankan Pellet, lalu demo Python membaca fakta dari
-ontology lewat SPARQL tanpa mengarang jawaban.
+Knowledge base dan sistem pakar untuk legalisasi dokumen: pewarisan, balik nama
+hak atas tanah, Akta Jual Beli oleh PPAT, dan surat kuasa notariil.
 
-> Prototype edukasi. Bukan nasihat hukum.
+Web memakai tema editorial gelap maroon dengan aksen cream dan gold, hero Athena
+Giustiniani, serta tipografi Oswald, Mona Sans, dan IBM Plex Mono.
+
+## Fitur
+
+- Ontology OWL 2 DL SROIQ(D) dengan 100 aturan SWRL dan 10 modul LKIF-Core.
+- Pembagi waris KHI dengan pecahan eksak: tirkah, wasiat, aul, radd, asul masalah.
+- Tiga rezim ditampilkan eksplisit. KHI dihitung; BW dan adat ditandai rujuk profesional.
+- UI dua mode: KLIEN untuk layanan, PAKAR untuk audit aturan dan ontology.
+- Generator draf surat kuasa, surat keterangan waris, dan permohonan balik nama.
+- Eksplorasi ontology, tabel aturan SWRL, rumus, competency question, dan glosarium.
+
+## Jalankan
+
+```bash
+streamlit run web/app.py --server.port 8502
+```
+
+Buka `http://127.0.0.1:8502`.
+
+Uji pembagi:
+
+```bash
+python3 -m unittest discover -s tests -v
+```
 
 ## Struktur
 
-```
-data/        A-Box (80 individu, 10 kasus) dan berkas uji penalaran
-demo/        penampil CLI dan web (Streamlit)
-docs/        traceability pasal, evaluasi CQ, skema beda, progres, kamus data
-notaris/     lapisan baca ontology: pemuat, parser SWRL, verbalisasi, chatbot
-ontology/    T-Box + R-Box, katalog Protege, salinan LKIF-Core
-queries/     10 SPARQL untuk 10 competency question
-rules/       8 aturan SWRL versi manusia beserta sumber pasal
-tools/       generator kamus data
-```
-
-## Prasyarat
-
-Python 3.10 atau lebih baru (diuji di 3.14) dengan `rdflib`, dan Protégé 5.6
-beserta plugin Pellet untuk
-penalaran serta inspeksi ontology. Streamlit hanya dibutuhkan untuk demo web.
-
-## Instalasi
-
-```bash
-python3 -m venv .venv
-.venv/bin/pip install -r demo/requirements.txt
-.venv/bin/pip install streamlit          # opsional, untuk demo web
+```text
+ontology/legalisasi-dokumen.ttl   T-Box, R-Box, A-Box dalam satu Turtle
+ontology/external/lkif/           10 modul LKIF-Core
+ontology/catalog-v001.xml         katalog impor LKIF untuk Protege
+demo/pembagi.py                   mesin pecahan dan pembagian waris
+demo/dari_ontology.py             pembaca fakta Turtle untuk pembagi
+demo/uji-inference-mini.ttl       uji penalaran cepat 30 aturan, 1 kasus
+web/app.py                        UI Streamlit
+web/data_kasus.py                 data kasus untuk UI
+web/ontology_model.py             pembaca metrik dan aturan
+web/konten.py                     task, CQ, protokol, rumus, glosarium
+web/surat.py                      template surat dan ekspor docx
+web/assets/athena-hero.jpg        hero Athena, duotone maroon
+tests/test_pembagi.py             11 tes pembagi waris
 ```
 
-## Menjalankan
+## Batasan
 
-```bash
-python3 demo/app.py --test                  # 9/9 deteksi + 10/10 CQ
-python3 demo/app.py                         # demo CLI
-streamlit run demo/app_streamlit.py         # demo web
-python3 -m notaris.verbalisasi              # korpus bahasa awam
-python3 -m notaris.verbalisasi --cek        # ringkasan tanpa menulis
-python3 tools/build_kamus_data.py           # kamus data, xlsx, mind map
-```
+- Pembagi v0.1 menghitung keluarga inti KHI: pasangan, ibu, ayah, dan anak.
+- Ahli waris lain, termasuk saudara, cucu, kakek/nenek, dan pengganti, ditahan
+  dengan status perlu verifikasi sampai aturannya diuji.
+- Semua aturan berstatus draf dan perlu validasi ahli hukum.
+- Surat yang dihasilkan adalah draf untuk diperiksa notaris atau PPAT.
 
-Contoh input CLI: `mau jual tanah warisan belum balik nama`.
+## Kredit gambar
 
-## Buka di Protégé
-
-1. Buka **Protégé** (5.6+), lalu **File > Open** dan pilih `data/abox.ttl`.
-   A-Box mengimpor T-Box, dan T-Box mengimpor 10 modul LKIF-Core.
-2. Import diselesaikan otomatis lewat `catalog-v001.xml` di folder `data/` dan
-   `ontology/` (pastikan kedua katalog tetap di foldernya).
-3. Jalankan **Reasoner > Pellet > Start reasoner**. Precompute A-Box penuh
-   butuh sekitar 1 sampai 4 menit karena adanya nominal, jadi tunggu sampai
-   selesai dan jangan menutup jendela.
-4. Periksa hasil di tab **Entities**, **Individuals**, dan tab **SWRL** untuk
-   aturan R1 sampai R8. Hasil inferensi ditandai kuning, bukan assertion.
-5. Uji penalaran: buka `data/uji-penalaran.ttl`, jalankan Pellet, lalu periksa
-   `:kasus_uji_waris` (R2 menurunkan status dan dokumen) dan `:kasus_uji_rantai`
-   (rantai properti menurunkan dasar kasus, nominal mengetikkannya sebagai
-   `:KasusWarisJual`).
-
-## Sumber Data
-
-Peraturan diambil dari JDIH BPK (`peraturan.bpk.go.id`) sebagai desk research.
-Pemetaan pasal ke kelas, aturan, dan CQ ada di `docs/TRACEABILITY.md`, dan setiap
-individu `AturanHukum` di A-Box membawa anotasi `:sumber` berisi kutipan resmi
-yang dipakai demo. Salinan LKIF-Core 1.0 di `ontology/external/lkif/` berlisensi
-CC BY 4.0 (lihat `LICENSE` di folder itu), disalin lokal karena IRI aslinya di
-estrellaproject.org mengembalikan 403.
-
-## Metadata
-
-Turtle hanya memuat metadata bermakna: `:sumber` pada aturan hukum,
-`:kataKunci` dan `:prioritas` pada kasus, serta label bahasa Indonesia. Arti
-istilah ontology dan proyek ada di `docs/ISTILAH.md`, dan rincian isi ontology
-per kelas ada di `docs/kamus-data/`.
-
-## Lisensi
-
-Kode proyek ini belum memakai berkas `LICENSE` tersendiri. LKIF-Core di
-`ontology/external/lkif/` tetap berlisensi CC BY 4.0 sesuai berkas lisensi
-bawaannya.
+Foto patung Athena Giustiniani, Wrest Park, Bedfordshire, domain publik,
+Wikimedia Commons. Diolah menjadi duotone maroon dan halftone.

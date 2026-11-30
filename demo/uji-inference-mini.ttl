@@ -1,0 +1,3197 @@
+@prefix : <https://example.org/kbr/legalisasi-dokumen#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix swrl: <http://www.w3.org/2003/11/swrl#> .
+@prefix swrlb: <http://www.w3.org/2003/11/swrlb#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dcterms:created a owl:AnnotationProperty .
+
+dcterms:license a owl:AnnotationProperty .
+
+<https://example.org/kbr/legalisasi-dokumen> a owl:Ontology ;
+    rdfs:label "Knowledge base layanan dokumen pertanahan dan waris"@id ;
+    dcterms:created "2026-11-30" ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:comment "Ontology untuk empat layanan: pewarisan, balik nama hak atas tanah, Akta Jual Beli oleh PPAT, dan surat kuasa notariil. Satu berkas memuat T-Box, R-Box, dan A-Box."@id ;
+    owl:versionInfo "0.1.0" .
+
+:AhliWarisCucu a owl:Class ;
+    rdfs:label "Ahli waris cucu"@id ;
+    rdfs:subClassOf :AhliWaris .
+
+:AhliWarisKakek a owl:Class ;
+    rdfs:label "Ahli waris kakek"@id ;
+    rdfs:subClassOf :AhliWaris .
+
+:AhliWarisNenek a owl:Class ;
+    rdfs:label "Ahli waris nenek"@id ;
+    rdfs:subClassOf :AhliWaris .
+
+:AhliWarisSaudaraKandung a owl:Class ;
+    rdfs:label "Ahli waris saudara kandung"@id ;
+    rdfs:subClassOf :AhliWarisSaudara .
+
+:AhliWarisSaudaraSeayah a owl:Class ;
+    rdfs:label "Ahli waris saudara seayah"@id ;
+    rdfs:subClassOf :AhliWarisSaudara .
+
+:AhliWarisYangMenggantikan a owl:Class ;
+    rdfs:label "Ahli waris yang menggantikan"@id ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :AhliWaris [ a owl:Restriction ;
+                        owl:onProperty :menggantikan ;
+                        owl:someValuesFrom :AhliWaris ] ) ] .
+
+:AktaHakTanggungan a owl:Class ;
+    rdfs:label "Akta Hak Tanggungan"@id ;
+    rdfs:subClassOf :Dokumen .
+
+:AturanDokumen a owl:Class ;
+    rdfs:label "Aturan dokumen"@id ;
+    rdfs:subClassOf :Aturan .
+
+:AturanStatus a owl:Class ;
+    rdfs:label "Aturan status"@id ;
+    rdfs:subClassOf :Aturan .
+
+:Bangunan a owl:Class ;
+    rdfs:label "Bangunan"@id ;
+    rdfs:subClassOf :ObjekHukum .
+
+:BidangTanah a owl:Class ;
+    rdfs:label "Bidang tanah"@id ;
+    rdfs:subClassOf :ObjekHukum .
+
+:DrafDokumen a owl:Class ;
+    rdfs:label "Draf dokumen"@id ;
+    rdfs:subClassOf :Dokumen .
+
+:DzawilArham a owl:Class ;
+    rdfs:label "Dzawil arham"@id ;
+    rdfs:subClassOf :GolonganAhliWaris .
+
+:HakAtasTanah a owl:Class ;
+    rdfs:label "Hak atas tanah"@id ;
+    rdfs:subClassOf :ObjekHukum .
+
+:Pasangan a owl:Class ;
+    rdfs:label "Pasangan"@id ;
+    rdfs:subClassOf :PeranDalamPerkara .
+
+:PembagianWaris a owl:Class ;
+    rdfs:label "Pembagian waris"@id ;
+    rdfs:subClassOf :Proses .
+
+:Pembeli a owl:Class ;
+    rdfs:label "Pembeli"@id ;
+    rdfs:subClassOf :PeranDalamPerkara .
+
+:PemberiKuasa a owl:Class ;
+    rdfs:label "Pemberi kuasa"@id ;
+    rdfs:subClassOf :PeranDalamPerkara .
+
+:PembuatanAkta a owl:Class ;
+    rdfs:label "Pembuatan akta"@id ;
+    rdfs:subClassOf :Proses .
+
+:PemeriksaanDokumen a owl:Class ;
+    rdfs:label "Pemeriksaan dokumen"@id ;
+    rdfs:subClassOf :Proses .
+
+:PendaftaranPeralihan a owl:Class ;
+    rdfs:label "Pendaftaran peralihan"@id ;
+    rdfs:subClassOf :Proses .
+
+:PenerimaKuasa a owl:Class ;
+    rdfs:label "Penerima kuasa"@id ;
+    rdfs:subClassOf :PeranDalamPerkara .
+
+:Penjual a owl:Class ;
+    rdfs:label "Penjual"@id ;
+    rdfs:subClassOf :PeranDalamPerkara .
+
+:PerkaraAJB a owl:Class ;
+    rdfs:label "Perkara Akta Jual Beli"@id ;
+    rdfs:subClassOf :Perkara .
+
+:PerkaraBalikNama a owl:Class ;
+    rdfs:label "Perkara balik nama"@id ;
+    rdfs:subClassOf :Perkara .
+
+:PerkaraDenganAnak a owl:Class ;
+    rdfs:label "Perkara waris dengan anak"@id ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :PerkaraWaris [ a owl:Restriction ;
+                        owl:hasValue :nilai_ya ;
+                        owl:onProperty :nilaiAdaAnak ] ) ] .
+
+:PerkaraDenganWasiat a owl:Class ;
+    rdfs:label "Perkara waris dengan wasiat"@id ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :PerkaraWaris [ a owl:Restriction ;
+                        owl:onProperty :mewasiatkan ;
+                        owl:someValuesFrom :Wasiat ] ) ] .
+
+:PerkaraDokumenBelumLengkap a owl:Class ;
+    rdfs:label "Perkara dengan dokumen tidak ada"@id ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Perkara [ a owl:Restriction ;
+                        owl:onProperty :memilikiDokumen ;
+                        owl:someValuesFrom [ a owl:Restriction ;
+                                owl:hasValue :dokumen_tidakAda ;
+                                owl:onProperty :statusDokumen ] ] ) ] .
+
+:PerkaraKHI a owl:Class ;
+    rdfs:label "Perkara waris berrezim KHI"@id ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :PerkaraWaris [ a owl:Restriction ;
+                        owl:allValuesFrom :RezimKHI ;
+                        owl:onProperty :memakaiRezim ] ) ] .
+
+:PerkaraSengketa a owl:Class ;
+    rdfs:label "Perkara bersengketa"@id ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Perkara [ a owl:Restriction ;
+                        owl:hasValue :nilai_ya ;
+                        owl:onProperty :nilaiAdaSengketa ] ) ] .
+
+:PerkaraSiapHitung a owl:Class ;
+    rdfs:label "Perkara siap dihitung"@id ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :PerkaraWaris [ a owl:Restriction ;
+                        owl:hasValue :nilai_ya ;
+                        owl:onProperty :nilaiFaktaLengkap ] [ a owl:Restriction ;
+                        owl:allValuesFrom :RezimKHI ;
+                        owl:onProperty :memakaiRezim ] ) ] .
+
+:PerkaraSuratKuasa a owl:Class ;
+    rdfs:label "Perkara surat kuasa"@id ;
+    rdfs:subClassOf :Perkara .
+
+:PerkaraTanpaAnak a owl:Class ;
+    rdfs:label "Perkara waris tanpa anak"@id ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :PerkaraWaris [ a owl:Restriction ;
+                        owl:hasValue :nilai_tidak ;
+                        owl:onProperty :nilaiAdaAnak ] ) ] .
+
+:Saksi a owl:Class ;
+    rdfs:label "Saksi"@id ;
+    rdfs:subClassOf :PeranDalamPerkara .
+
+:SuratKuasa a owl:Class ;
+    rdfs:label "Surat kuasa"@id ;
+    rdfs:subClassOf :Dokumen .
+
+:Tirkah a owl:Class ;
+    rdfs:label "Tirkah"@id ;
+    rdfs:subClassOf :ObjekHukum .
+
+:WasiatBiasa a owl:Class ;
+    rdfs:label "Wasiat biasa"@id ;
+    rdfs:subClassOf :Wasiat .
+
+:WasiatWajibah a owl:Class ;
+    rdfs:label "Wasiat wajibah"@id ;
+    rdfs:subClassOf :Wasiat .
+
+:alasanPeralihan a owl:ObjectProperty ;
+    rdfs:label "alasan peralihan"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :AlasanPeralihan .
+
+:asalMasalah a owl:DatatypeProperty ;
+    rdfs:label "asal masalah"@id ;
+    rdfs:domain :PerkaraWaris ;
+    rdfs:range xsd:integer .
+
+:bagian_tetap a owl:NamedIndividual,
+        :JenisBagian .
+
+:batasPembilang a owl:DatatypeProperty ;
+    rdfs:label "batas pembilang"@id ;
+    rdfs:range xsd:integer .
+
+:batasPenyebut a owl:DatatypeProperty ;
+    rdfs:label "batas penyebut"@id ;
+    rdfs:range xsd:integer .
+
+:catatanHukum a owl:AnnotationProperty ;
+    rdfs:label "catatan hukum"@id .
+
+:checklist_AJB a owl:NamedIndividual,
+        :Checklist .
+
+:checklist_balikNama a owl:NamedIndividual,
+        :Checklist .
+
+:checklist_suratKuasa a owl:NamedIndividual,
+        :Checklist .
+
+:checklist_waris a owl:NamedIndividual,
+        :Checklist .
+
+:dasarHukumKasus a owl:ObjectProperty ;
+    rdfs:label "dasar hukum kasus"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :SumberHukum .
+
+:diaturOleh a owl:ObjectProperty ;
+    rdfs:label "diatur oleh"@id ;
+    rdfs:domain :LayananDokumen ;
+    rdfs:range :SumberHukum .
+
+:diperankanOleh a owl:ObjectProperty ;
+    rdfs:label "diperankan oleh"@id ;
+    rdfs:domain :PeranDalamPerkara ;
+    rdfs:range :Orang .
+
+:ditanganiOleh a owl:ObjectProperty ;
+    rdfs:label "ditangani oleh"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :Lembaga .
+
+:dok_aktaHibah a owl:NamedIndividual,
+        :Dokumen ;
+    :kodeDokumen "akta-hibah" ;
+    :statusDokumen :dokumen_tidakAda .
+
+:dok_aktaPemecahan a owl:NamedIndividual,
+        :Dokumen ;
+    :kodeDokumen "akta-pemecahan" ;
+    :statusDokumen :dokumen_tidakAda .
+
+:dok_aktaPenggabungan a owl:NamedIndividual,
+        :Dokumen ;
+    :kodeDokumen "akta-penggabungan" ;
+    :statusDokumen :dokumen_tidakAda .
+
+:dok_aktaTukarMenukar a owl:NamedIndividual,
+        :Dokumen ;
+    :kodeDokumen "akta-tukar-menukar" ;
+    :statusDokumen :dokumen_tidakAda .
+
+:dok_identitasAhliWaris a owl:NamedIndividual,
+        :DokumenIdentitas ;
+    :kodeDokumen "identitas-ahli-waris" ;
+    :statusDokumen :dokumen_belumDiketahui .
+
+:dok_risalahLelang a owl:NamedIndividual,
+        :Dokumen ;
+    :kodeDokumen "risalah-lelang" ;
+    :statusDokumen :dokumen_tidakAda .
+
+:draf_suratKuasa a owl:NamedIndividual,
+        :DrafSuratKuasa .
+
+:jenisHak a owl:DatatypeProperty ;
+    rdfs:label "jenis hak"@id ;
+    rdfs:range xsd:string .
+
+:jumlahAnggota a owl:DatatypeProperty ;
+    rdfs:label "jumlah anggota kelompok bagian"@id ;
+    rdfs:range xsd:integer .
+
+:kodeAturan a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "kode aturan"@id ;
+    rdfs:range xsd:string .
+
+:kodeDokumen a owl:DatatypeProperty ;
+    rdfs:label "kode dokumen"@id ;
+    rdfs:range xsd:string .
+
+:konsepLKIF a owl:AnnotationProperty ;
+    rdfs:label "konsep LKIF"@id ;
+    rdfs:comment "Jangkar makna ke LKIF-Core. LKIF tidak diimpor."@id .
+
+:layanan_AJB a owl:NamedIndividual,
+        :LayananDokumen ;
+    :diaturOleh :sumber_PP24_1997 ;
+    :memerlukanDokumen :dok_AJB,
+        :dok_buktiPajak,
+        :dok_sertifikat ;
+    :untukTransaksi :transaksi_jualBeli .
+
+:layanan_balikNama a owl:NamedIndividual,
+        :LayananBalikNama ;
+    :diaturOleh :sumber_PP24_1997 ;
+    :memerlukanDokumen :dok_buktiPajak,
+        :dok_sertifikat .
+
+:layanan_suratKuasa a owl:NamedIndividual,
+        :LayananSuratKuasa ;
+    :diaturOleh :sumber_KUHPerdata ;
+    :memerlukanDokumen :dok_dataObjek,
+        :dok_identitas .
+
+:lembaga_BPN a owl:NamedIndividual,
+        :KantorPertanahan .
+
+:lembaga_PPAT a owl:NamedIndividual,
+        :PPAT .
+
+:lembaga_notaris a owl:NamedIndividual,
+        :Notaris .
+
+:lembaga_pengadilanAgama a owl:NamedIndividual,
+        :PengadilanAgama .
+
+:lingkupPengalihanHak a owl:ObjectProperty ;
+    rdfs:label "lingkup pengalihan hak"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta .
+
+:luasTanah a owl:DatatypeProperty ;
+    rdfs:label "luas tanah"@id ;
+    rdfs:range xsd:decimal .
+
+:membutuhkanDokumen a owl:ObjectProperty ;
+    rdfs:label "membutuhkan dokumen"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :Dokumen ;
+    owl:propertyChainAxiom ( :memintaLayanan :memerlukanDokumen ) .
+
+:memilikiTahap a owl:ObjectProperty ;
+    rdfs:label "memiliki tahap"@id ;
+    rdfs:domain :Proses ;
+    rdfs:range :TahapProses .
+
+:mendasarkanPada a owl:ObjectProperty ;
+    rdfs:label "mendasarkan pada"@id ;
+    rdfs:domain :Aturan ;
+    rdfs:range :SumberHukum .
+
+:menyangkutObjek a owl:ObjectProperty ;
+    rdfs:label "menyangkut objek"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :ObjekHukum .
+
+:nilaiAdaAhliWarisPengganti a owl:ObjectProperty ;
+    rdfs:label "nilai ada ahli waris pengganti"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta .
+
+:nilaiAdaSaudaraKandung a owl:ObjectProperty ;
+    rdfs:label "nilai ada saudara kandung"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta .
+
+:nilaiAdaSaudaraSeayah a owl:ObjectProperty ;
+    rdfs:label "nilai ada saudara seayah"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta .
+
+:nilaiAktaOlehPPAT a owl:ObjectProperty ;
+    rdfs:label "nilai akta oleh PPAT"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta .
+
+:nilaiAnakLuarKawin a owl:ObjectProperty ;
+    rdfs:label "nilai anak luar kawin"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta .
+
+:nilaiAturanTervalidasi a owl:ObjectProperty ;
+    rdfs:label "nilai aturan tervalidasi"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta .
+
+:nilaiBedaAgama a owl:ObjectProperty ;
+    rdfs:label "nilai beda agama"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta .
+
+:nilaiBlokirSita a owl:ObjectProperty ;
+    rdfs:label "nilai blokir sita"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta .
+
+:nilaiDataAhliWarisLengkap a owl:ObjectProperty ;
+    rdfs:label "nilai data ahli waris lengkap"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta .
+
+:nilaiDataPribadiNyata a owl:ObjectProperty ;
+    rdfs:label "nilai data pribadi nyata"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta .
+
+:nilaiHartaDinilai a owl:ObjectProperty ;
+    rdfs:label "nilai harta dinilai"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta .
+
+:nilaiLingkupKuasa a owl:ObjectProperty ;
+    rdfs:label "nilai lingkup kuasa"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta .
+
+:nilaiObjekSengketa a owl:ObjectProperty ;
+    rdfs:label "nilai objek sengketa"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta .
+
+:nilaiObjekWarisanDibagi a owl:ObjectProperty ;
+    rdfs:label "nilai objek warisan dibagi"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta .
+
+:nilaiPajakLengkap a owl:ObjectProperty ;
+    rdfs:label "nilai pajak lengkap"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta .
+
+:nilaiPasanganSetuju a owl:ObjectProperty ;
+    rdfs:label "nilai pasangan setuju"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta .
+
+:nilaiPembunuhPewaris a owl:ObjectProperty ;
+    rdfs:label "nilai pembunuh pewaris"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta .
+
+:nilaiPemfitnahPewaris a owl:ObjectProperty ;
+    rdfs:label "nilai pemfitnah pewaris"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta .
+
+:nilaiPenerimaKuasa a owl:ObjectProperty ;
+    rdfs:label "nilai penerima kuasa"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta .
+
+:nilaiPenjualPemilik a owl:ObjectProperty ;
+    rdfs:label "nilai penjual pemilik"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta .
+
+:nilaiPihakLengkap a owl:ObjectProperty ;
+    rdfs:label "nilai pihak lengkap"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta .
+
+:nilaiRezimDipilih a owl:ObjectProperty ;
+    rdfs:label "nilai rezim dipilih"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta .
+
+:nilaiSertifikatAda a owl:ObjectProperty ;
+    rdfs:label "nilai sertifikat ada"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta .
+
+:nilaiSubstitusiKuasa a owl:ObjectProperty ;
+    rdfs:label "nilai substitusi kuasa"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta .
+
+:nilaiTransaksi a owl:DatatypeProperty ;
+    rdfs:label "nilai transaksi"@id ;
+    rdfs:range xsd:decimal .
+
+:nilaiWasiatJelas a owl:ObjectProperty ;
+    rdfs:label "nilai wasiat jelas"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta .
+
+:nilaiWasiatWajibahAnakAngkat a owl:ObjectProperty ;
+    rdfs:label "nilai wasiat wajibah anak angkat"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta .
+
+:nilaiWasiatWajibahOrangTuaAngkat a owl:ObjectProperty ;
+    rdfs:label "nilai wasiat wajibah orang tua angkat"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta .
+
+:nomorIdentitasTersamar a owl:DatatypeProperty ;
+    rdfs:label "nomor identitas tersamar"@id ;
+    rdfs:range xsd:string .
+
+:nomorSertifikat a owl:DatatypeProperty ;
+    rdfs:label "nomor sertifikat"@id ;
+    rdfs:range xsd:string .
+
+:penerimaWasiat a owl:ObjectProperty ;
+    rdfs:label "penerima wasiat"@id ;
+    rdfs:domain :Wasiat ;
+    rdfs:range :Orang .
+
+:peralihan_belumDiketahui a owl:NamedIndividual,
+        :AlasanPeralihan .
+
+:peralihan_hibah a owl:NamedIndividual,
+        :AlasanPeralihan .
+
+:peralihan_jualBeli a owl:NamedIndividual,
+        :AlasanPeralihan .
+
+:peralihan_lelang a owl:NamedIndividual,
+        :AlasanPeralihan .
+
+:peralihan_pemecahan a owl:NamedIndividual,
+        :AlasanPeralihan .
+
+:peralihan_penggabungan a owl:NamedIndividual,
+        :AlasanPeralihan .
+
+:peralihan_tukarMenukar a owl:NamedIndividual,
+        :AlasanPeralihan .
+
+:peralihan_waris a owl:NamedIndividual,
+        :AlasanPeralihan .
+
+:peringatan_174_2 a owl:NamedIndividual,
+        :Peringatan .
+
+:peringatan_aktaBukanPPAT a owl:NamedIndividual,
+        :Peringatan .
+
+:peringatan_anakLuarKawin a owl:NamedIndividual,
+        :Peringatan .
+
+:peringatan_aturanDraf a owl:NamedIndividual,
+        :Peringatan .
+
+:peringatan_kuasaPengalihan a owl:NamedIndividual,
+        :Peringatan .
+
+:peringatan_privasi a owl:NamedIndividual,
+        :Peringatan .
+
+:peringatan_substitusi a owl:NamedIndividual,
+        :Peringatan .
+
+:peringatan_terhalang a owl:NamedIndividual,
+        :Peringatan .
+
+:perkara_waris_1 a owl:NamedIndividual,
+        :PerkaraWaris ;
+    :asalMasalah 24 ;
+    :biayaJenazah 5000000.0 ;
+    :hartaKotor 600000000.0 ;
+    :hutangPewaris 10000000.0 ;
+    :jumlahAnakLakiLaki 1 ;
+    :jumlahAnakPerempuan 1 ;
+    :jumlahPembilang 24 ;
+    :jumlahPenyebut 24 ;
+    :memakaiRezim :rezim_KHI ;
+    :memilikiAhliWaris :peran_anakLk1,
+        :peran_anakPr1,
+        :peran_ayah1,
+        :peran_ibu1,
+        :peran_janda1 ;
+    :memilikiDokumen :dok_KK,
+        :dok_SKW,
+        :dok_aktaKematian,
+        :dok_buktiPajak,
+        :dok_sertifikat ;
+    :memintaLayanan :layanan_waris ;
+    :nilaiAdaAhliWarisPengganti :nilai_tidak ;
+    :nilaiAdaAnak :nilai_ya ;
+    :nilaiAdaAshabah :nilai_ya ;
+    :nilaiAdaAyah :nilai_ya ;
+    :nilaiAdaDuda :nilai_tidak ;
+    :nilaiAdaIbu :nilai_ya ;
+    :nilaiAdaJanda :nilai_ya ;
+    :nilaiAdaPasangan :nilai_ya ;
+    :nilaiAdaSaudaraKandung :nilai_tidak ;
+    :nilaiAdaSaudaraLakiLaki :nilai_tidak ;
+    :nilaiAdaSaudaraPerempuan :nilai_tidak ;
+    :nilaiAdaSaudaraSeayah :nilai_tidak ;
+    :nilaiAdaSaudaraSeibu :nilai_tidak ;
+    :nilaiAdaSengketa :nilai_tidak ;
+    :nilaiAdaWasiat :nilai_tidak ;
+    :nilaiAturanTervalidasi :nilai_tidak ;
+    :nilaiDataAhliWarisLengkap :nilai_ya ;
+    :nilaiDokumenLengkap :nilai_tidak ;
+    :nilaiFaktaLengkap :nilai_ya ;
+    :nilaiHartaDinilai :nilai_ya ;
+    :nilaiPersetujuanSemuaAhliWaris :nilai_belumDiketahui ;
+    :nilaiRezimDipilih :nilai_ya ;
+    :nilaiWasiatJelas :nilai_belumDiketahui .
+
+:rezim_BW a owl:NamedIndividual,
+        :RezimBW .
+
+:rezim_adat a owl:NamedIndividual,
+        :RezimAdat .
+
+:ringkasan_waris a owl:NamedIndividual,
+        :RingkasanPerhitungan .
+
+:statusValidasi a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "status validasi"@id ;
+    rdfs:range xsd:string .
+
+:status_rujukProfesional a owl:NamedIndividual,
+        :RujukProfesional .
+
+:status_tidakDiketahui a owl:NamedIndividual,
+        :StatusTidakDiketahui .
+
+:sumberPasal a owl:DatatypeProperty ;
+    rdfs:label "sumber pasal"@id ;
+    rdfs:range xsd:string .
+
+:sumber_HukumAdat a owl:NamedIndividual,
+        :HukumAdat ;
+    rdfs:label "Hukum adat"@id .
+
+:sumber_UUHT a owl:NamedIndividual,
+        :SumberHukum ;
+    rdfs:label "UU No. 4 Tahun 1996 tentang Hak Tanggungan"@id .
+
+:sumber_UUPA a owl:NamedIndividual,
+        :SumberHukum ;
+    rdfs:label "UU No. 5 Tahun 1960 tentang Peraturan Dasar Pokok-Pokok Agraria"@id .
+
+:tanggalKematian a owl:DatatypeProperty ;
+    rdfs:label "tanggal kematian"@id ;
+    rdfs:range xsd:dateTime .
+
+:teksFakta a owl:DatatypeProperty ;
+    rdfs:label "teks fakta"@id ;
+    rdfs:range xsd:string .
+
+:terhijabOleh a owl:ObjectProperty ;
+    rdfs:label "terhijab oleh"@id ;
+    rdfs:domain :AhliWaris ;
+    rdfs:range :AhliWaris ;
+    owl:inverseOf :menghijab .
+
+:terkaitAturan a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "terkait aturan"@id ;
+    rdfs:domain :Aturan ;
+    rdfs:range :Aturan .
+
+:transaksi_waris a owl:NamedIndividual,
+        :Transaksi .
+
+:tujuanKuasa a owl:ObjectProperty ;
+    rdfs:label "tujuan kuasa"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :TujuanKuasa .
+
+:tujuan_AJB a owl:NamedIndividual,
+        :TujuanKuasa .
+
+:tujuan_dokumen a owl:NamedIndividual,
+        :TujuanKuasa .
+
+:tujuan_waris a owl:NamedIndividual,
+        :TujuanKuasa .
+
+:urutanTahap a owl:DatatypeProperty ;
+    rdfs:label "urutan tahap"@id ;
+    rdfs:range xsd:integer .
+
+:var_d a swrl:Variable .
+
+:var_x a swrl:Variable .
+
+:wasiatObjekMusnah a owl:ObjectProperty ;
+    rdfs:label "wasiat objek musnah"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta .
+
+:wasiatPenerimaMembunuh a owl:ObjectProperty ;
+    rdfs:label "wasiat penerima membunuh"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta .
+
+:wasiatUntukAhliWaris a owl:ObjectProperty ;
+    rdfs:label "wasiat untuk ahli waris"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta .
+
+:AhliWarisPengganti a owl:Class ;
+    rdfs:label "Ahli waris pengganti"@id ;
+    rdfs:subClassOf :AhliWaris .
+
+:AhliWarisSaudaraLakiLaki a owl:Class ;
+    rdfs:label "Ahli waris saudara laki-laki"@id ;
+    rdfs:subClassOf :AhliWarisSaudara .
+
+:AktaJualBeli a owl:Class ;
+    rdfs:label "Akta Jual Beli"@id ;
+    rdfs:subClassOf :Dokumen .
+
+:AktaKematian a owl:Class ;
+    rdfs:label "Akta kematian"@id ;
+    rdfs:subClassOf :Dokumen .
+
+:Ashabah a owl:Class ;
+    rdfs:label "Ashabah"@id ;
+    rdfs:subClassOf :GolonganAhliWaris .
+
+:BuktiAhliWaris a owl:Class ;
+    rdfs:label "Bukti ahli waris"@id ;
+    rdfs:subClassOf :Dokumen .
+
+:DokumenBelumLengkap a owl:Class ;
+    rdfs:label "Dokumen belum lengkap"@id ;
+    rdfs:subClassOf :StatusPerkara .
+
+:DokumenKeluarga a owl:Class ;
+    rdfs:label "Dokumen keluarga"@id ;
+    rdfs:subClassOf :Dokumen .
+
+:DokumenPajak a owl:Class ;
+    rdfs:label "Dokumen pajak"@id ;
+    rdfs:subClassOf :Dokumen .
+
+:DrafSuratKuasa a owl:Class ;
+    rdfs:label "Draf surat kuasa"@id ;
+    rdfs:subClassOf :Keluaran .
+
+:HukumAdat a owl:Class ;
+    rdfs:label "Hukum adat"@id ;
+    rdfs:subClassOf :SumberHukum .
+
+:KHI a owl:Class ;
+    rdfs:label "Kompilasi Hukum Islam"@id ;
+    rdfs:subClassOf :SumberHukum .
+
+:KUHPerdata a owl:Class ;
+    rdfs:label "KUHPerdata"@id ;
+    rdfs:subClassOf :SumberHukum .
+
+:KantorPertanahan a owl:Class ;
+    rdfs:label "Kantor Pertanahan"@id ;
+    rdfs:subClassOf :Lembaga .
+
+:LayananAJB a owl:Class ;
+    rdfs:label "Layanan Akta Jual Beli oleh PPAT"@id ;
+    rdfs:subClassOf :LayananDokumen ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :LayananDokumen [ a owl:Restriction ;
+                        owl:hasValue :transaksi_jualBeli ;
+                        owl:onProperty :untukTransaksi ] ) ] .
+
+:Notaris a owl:Class ;
+    rdfs:label "Notaris"@id ;
+    rdfs:subClassOf :Lembaga .
+
+:PPAT a owl:Class ;
+    rdfs:label "PPAT"@id ;
+    rdfs:subClassOf :Lembaga .
+
+:PengadilanAgama a owl:Class ;
+    rdfs:label "Pengadilan Agama"@id ;
+    rdfs:subClassOf :Lembaga .
+
+:PerluVerifikasi a owl:Class ;
+    rdfs:label "Perlu verifikasi"@id ;
+    rdfs:subClassOf :StatusPerkara .
+
+:Pewaris a owl:Class ;
+    rdfs:label "Pewaris"@id ;
+    rdfs:subClassOf :PeranDalamPerkara .
+
+:RujukProfesional a owl:Class ;
+    rdfs:label "Rujuk profesional"@id ;
+    rdfs:subClassOf :StatusPerkara .
+
+:SertifikatTanah a owl:Class ;
+    rdfs:label "Sertifikat tanah"@id ;
+    rdfs:subClassOf :Dokumen .
+
+:SiapDiperiksaProfesional a owl:Class ;
+    rdfs:label "Siap diperiksa profesional"@id ;
+    rdfs:subClassOf :StatusPerkara .
+
+:StatusAul a owl:Class ;
+    rdfs:label "Status aul"@id ;
+    rdfs:subClassOf :StatusPerhitungan .
+
+:StatusPas a owl:Class ;
+    rdfs:label "Status pas"@id ;
+    rdfs:subClassOf :StatusPerhitungan .
+
+:StatusRadd a owl:Class ;
+    rdfs:label "Status radd"@id ;
+    rdfs:subClassOf :StatusPerhitungan .
+
+:StatusSisaAshabah a owl:Class ;
+    rdfs:label "Status sisa ashabah"@id ;
+    rdfs:subClassOf :StatusPerhitungan .
+
+:StatusTidakDiketahui a owl:Class ;
+    rdfs:label "Status tidak diketahui"@id ;
+    rdfs:subClassOf :StatusPerkara .
+
+:TahapProses a owl:Class ;
+    rdfs:label "Tahap proses"@id .
+
+:aturan_RA01 a owl:NamedIndividual,
+        :AturanWaris ;
+    rdfs:label "RA01 - Jumlah bagian sama dengan penyebut, tidak ada aul atau radd"@id ;
+    :kodeAturan "RA01" ;
+    :statusValidasi "draf" ;
+    :sumberPasal "KHI 192, 193" .
+
+:aturan_RA02 a owl:NamedIndividual,
+        :AturanWaris ;
+    rdfs:label "RA02 - Pembilang lebih besar dari penyebut, berlaku aul"@id ;
+    :kodeAturan "RA02" ;
+    :statusValidasi "draf" ;
+    :sumberPasal "KHI 192" .
+
+:aturan_RA03 a owl:NamedIndividual,
+        :AturanWaris ;
+    rdfs:label "RA03 - Pembilang lebih kecil dan ada ashabah, sisa untuk ashabah"@id ;
+    :kodeAturan "RA03" ;
+    :statusValidasi "draf" ;
+    :sumberPasal "KHI 193, fikih waris" .
+
+:aturan_RA04 a owl:NamedIndividual,
+        :AturanWaris ;
+    rdfs:label "RA04 - Pembilang lebih kecil dan tidak ada ashabah, berlaku radd"@id ;
+    :kodeAturan "RA04" ;
+    :statusValidasi "draf" ;
+    :sumberPasal "KHI 193" .
+
+:aturan_RA05 a owl:NamedIndividual,
+        :AturanWaris ;
+    rdfs:label "RA05 - Pasangan tidak menerima bagian radd"@id ;
+    :kodeAturan "RA05" ;
+    :statusValidasi "draf" ;
+    :sumberPasal "KHI 193, fikih waris" .
+
+:aturan_RA06 a owl:NamedIndividual,
+        :AturanWaris ;
+    rdfs:label "RA06 - Sisa radd dibagi proporsional menurut bagian"@id ;
+    :kodeAturan "RA06" ;
+    :statusValidasi "draf" ;
+    :sumberPasal "KHI 193" .
+
+:aturan_RS07 a owl:NamedIndividual,
+        :AturanWaris ;
+    rdfs:label "RS07 - Dokumen perkara belum lengkap"@id ;
+    :kodeAturan "RS07" ;
+    :statusValidasi "draf" ;
+    :sumberPasal "kebijakan sistem" .
+
+:aturan_RS08 a owl:NamedIndividual,
+        :AturanWaris ;
+    rdfs:label "RS08 - Fakta lengkap, perkara siap diperiksa profesional"@id ;
+    :kodeAturan "RS08" ;
+    :statusValidasi "draf" ;
+    :sumberPasal "kebijakan sistem" .
+
+:aturan_RT01 a owl:NamedIndividual,
+        :AturanWaris ;
+    rdfs:label "RT01 - Tirkah adalah harta kotor dikurangi biaya jenazah dan hutang"@id ;
+    :kodeAturan "RT01" ;
+    :statusValidasi "draf" ;
+    :sumberPasal "KHI 175" .
+
+:aturan_RT02 a owl:NamedIndividual,
+        :AturanWaris ;
+    rdfs:label "RT02 - Tirkah bersih adalah tirkah dikurangi wasiat"@id ;
+    :kodeAturan "RT02" ;
+    :statusValidasi "draf" ;
+    :sumberPasal "KHI 175" .
+
+:aturan_RT03 a owl:NamedIndividual,
+        :AturanWaris ;
+    rdfs:label "RT03 - Wasiat lebih dari sepertiga dibatasi bila ada ahli waris tidak setuju"@id ;
+    :kodeAturan "RT03" ;
+    :statusValidasi "draf" ;
+    :sumberPasal "KHI 195 ayat (2), 201" .
+
+:aturan_RW01 a owl:NamedIndividual,
+        :AturanWaris ;
+    rdfs:label "RW01 - Anak perempuan tunggal mendapat 1/2"@id ;
+    :kodeAturan "RW01" ;
+    :statusValidasi "draf" ;
+    :sumberPasal "KHI 176" .
+
+:aturan_RW02 a owl:NamedIndividual,
+        :AturanWaris ;
+    rdfs:label "RW02 - Dua anak perempuan atau lebih mendapat 2/3"@id ;
+    :kodeAturan "RW02" ;
+    :statusValidasi "draf" ;
+    :sumberPasal "KHI 176" .
+
+:aturan_RW03 a owl:NamedIndividual,
+        :AturanWaris ;
+    rdfs:label "RW03 - Anak laki-laki dan perempuan mendapat 2:1 dari sisa"@id ;
+    :kodeAturan "RW03" ;
+    :statusValidasi "draf" ;
+    :sumberPasal "KHI 176" .
+
+:aturan_RW04 a owl:NamedIndividual,
+        :AturanWaris ;
+    rdfs:label "RW04 - Ayah mendapat 1/3 bila tidak ada anak"@id ;
+    :kodeAturan "RW04" ;
+    :statusValidasi "draf" ;
+    :sumberPasal "KHI 177" .
+
+:aturan_RW05 a owl:NamedIndividual,
+        :AturanWaris ;
+    rdfs:label "RW05 - Ayah mendapat 1/6 bila ada anak"@id ;
+    :kodeAturan "RW05" ;
+    :statusValidasi "draf" ;
+    :sumberPasal "KHI 177" .
+
+:aturan_RW06 a owl:NamedIndividual,
+        :AturanWaris ;
+    rdfs:label "RW06 - Ibu mendapat 1/6 bila ada anak"@id ;
+    :kodeAturan "RW06" ;
+    :statusValidasi "draf" ;
+    :sumberPasal "KHI 178 ayat (1)" .
+
+:aturan_RW07 a owl:NamedIndividual,
+        :AturanWaris ;
+    rdfs:label "RW07 - Ibu mendapat 1/6 bila ada dua saudara atau lebih"@id ;
+    :kodeAturan "RW07" ;
+    :statusValidasi "draf" ;
+    :sumberPasal "KHI 178 ayat (1)" .
+
+:aturan_RW08 a owl:NamedIndividual,
+        :AturanWaris ;
+    rdfs:label "RW08 - Ibu mendapat 1/3 bila tidak ada anak dan kurang dari dua saudara"@id ;
+    :kodeAturan "RW08" ;
+    :statusValidasi "draf" ;
+    :sumberPasal "KHI 178 ayat (1)" .
+
+:aturan_RW09 a owl:NamedIndividual,
+        :AturanWaris ;
+    rdfs:label "RW09 - Ibu mendapat 1/3 dari sisa bila bersama ayah dan pasangan"@id ;
+    :kodeAturan "RW09" ;
+    :statusValidasi "draf" ;
+    :sumberPasal "KHI 178 ayat (2)" .
+
+:aturan_RW10 a owl:NamedIndividual,
+        :AturanWaris ;
+    rdfs:label "RW10 - Duda mendapat 1/2 bila tidak ada anak"@id ;
+    :kodeAturan "RW10" ;
+    :statusValidasi "draf" ;
+    :sumberPasal "KHI 179" .
+
+:aturan_RW11 a owl:NamedIndividual,
+        :AturanWaris ;
+    rdfs:label "RW11 - Duda mendapat 1/4 bila ada anak"@id ;
+    :kodeAturan "RW11" ;
+    :statusValidasi "draf" ;
+    :sumberPasal "KHI 179" .
+
+:aturan_RW12 a owl:NamedIndividual,
+        :AturanWaris ;
+    rdfs:label "RW12 - Janda mendapat 1/4 bila tidak ada anak"@id ;
+    :kodeAturan "RW12" ;
+    :statusValidasi "draf" ;
+    :sumberPasal "KHI 180" .
+
+:aturan_RW13 a owl:NamedIndividual,
+        :AturanWaris ;
+    rdfs:label "RW13 - Janda mendapat 1/8 bila ada anak"@id ;
+    :kodeAturan "RW13" ;
+    :statusValidasi "draf" ;
+    :sumberPasal "KHI 180" .
+
+:aturan_RW14 a owl:NamedIndividual,
+        :AturanWaris ;
+    rdfs:label "RW14 - Saudara seibu tunggal mendapat 1/6"@id ;
+    :kodeAturan "RW14" ;
+    :statusValidasi "draf" ;
+    :sumberPasal "KHI 181" .
+
+:aturan_RW15 a owl:NamedIndividual,
+        :AturanWaris ;
+    rdfs:label "RW15 - Saudara seibu dua orang atau lebih mendapat 1/3"@id ;
+    :kodeAturan "RW15" ;
+    :statusValidasi "draf" ;
+    :sumberPasal "KHI 181" .
+
+:aturan_RW16 a owl:NamedIndividual,
+        :AturanWaris ;
+    rdfs:label "RW16 - Saudara perempuan tunggal mendapat 1/2"@id ;
+    :kodeAturan "RW16" ;
+    :statusValidasi "draf" ;
+    :sumberPasal "KHI 182" .
+
+:aturan_RW17 a owl:NamedIndividual,
+        :AturanWaris ;
+    rdfs:label "RW17 - Saudara perempuan dua orang atau lebih mendapat 2/3"@id ;
+    :kodeAturan "RW17" ;
+    :statusValidasi "draf" ;
+    :sumberPasal "KHI 182" .
+
+:aturan_RW18 a owl:NamedIndividual,
+        :AturanWaris ;
+    rdfs:label "RW18 - Saudara laki-laki dan perempuan mendapat 2:1"@id ;
+    :kodeAturan "RW18" ;
+    :statusValidasi "draf" ;
+    :sumberPasal "KHI 182" .
+
+:aturan_RW19 a owl:NamedIndividual,
+        :AturanWaris ;
+    rdfs:label "RW19 - Ahli waris pengganti perlu verifikasi batas bagian"@id ;
+    :kodeAturan "RW19" ;
+    :statusValidasi "draf" ;
+    :sumberPasal "KHI 185" .
+
+:bagian_anakLk1 a owl:NamedIndividual,
+        :BagianWaris ;
+    :jumlahAnggota 1 .
+
+:bagian_anakPr1 a owl:NamedIndividual,
+        :BagianWaris ;
+    :jumlahAnggota 1 .
+
+:bagian_ayah1 a owl:NamedIndividual,
+        :BagianWaris ;
+    :jumlahAnggota 1 .
+
+:bagian_ibu1 a owl:NamedIndividual,
+        :BagianWaris ;
+    :jumlahAnggota 1 .
+
+:bagian_janda1 a owl:NamedIndividual,
+        :BagianWaris ;
+    :jumlahAnggota 1 .
+
+:bagian_sisaIbu a owl:NamedIndividual,
+        :JenisBagian .
+
+:batasWasiat a owl:DatatypeProperty ;
+    rdfs:label "batas wasiat sepertiga"@id ;
+    rdfs:range xsd:decimal .
+
+:biayaJenazah a owl:DatatypeProperty ;
+    rdfs:label "biaya jenazah"@id ;
+    rdfs:range xsd:decimal .
+
+:dok_AJB a owl:NamedIndividual,
+        :AktaJualBeli ;
+    :kodeDokumen "akta-jual-beli" ;
+    :statusDokumen :dokumen_belumDiketahui .
+
+:dok_dataObjek a owl:NamedIndividual,
+        :Dokumen ;
+    :kodeDokumen "data-objek" ;
+    :statusDokumen :dokumen_belumDiketahui .
+
+:dok_identitas a owl:NamedIndividual,
+        :DokumenIdentitas ;
+    :kodeDokumen "identitas" ;
+    :statusDokumen :dokumen_ada .
+
+:hartaKotor a owl:DatatypeProperty ;
+    rdfs:label "harta kotor"@id ;
+    rdfs:range xsd:decimal .
+
+:hutangPewaris a owl:DatatypeProperty ;
+    rdfs:label "hutang pewaris"@id ;
+    rdfs:range xsd:decimal .
+
+:layanan_waris a owl:NamedIndividual,
+        :LayananWaris ;
+    :diaturOleh :sumber_KHI ;
+    :memerlukanDokumen :dok_KK,
+        :dok_SKW,
+        :dok_aktaKematian .
+
+:memerlukanDokumen a owl:ObjectProperty ;
+    rdfs:label "memerlukan dokumen"@id ;
+    rdfs:domain :LayananDokumen ;
+    rdfs:range :Dokumen .
+
+:memilikiDokumen a owl:ObjectProperty ;
+    rdfs:label "memiliki dokumen"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :Dokumen .
+
+:memintaLayanan a owl:ObjectProperty ;
+    rdfs:label "meminta layanan"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :LayananDokumen .
+
+:menggantikan a owl:ObjectProperty ;
+    rdfs:label "menggantikan"@id ;
+    rdfs:domain :AhliWaris ;
+    rdfs:range :AhliWaris .
+
+:menghijab a owl:ObjectProperty ;
+    rdfs:label "menghijab"@id ;
+    rdfs:domain :AhliWaris ;
+    rdfs:range :AhliWaris .
+
+:mewasiatkan a owl:ObjectProperty ;
+    rdfs:label "mewasiatkan"@id ;
+    rdfs:domain :Pewaris ;
+    rdfs:range :Wasiat .
+
+:nilaiAdaSaudaraLakiLaki a owl:ObjectProperty ;
+    rdfs:label "nilai ada saudara laki-laki"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta .
+
+:nilaiAdaSengketa a owl:ObjectProperty ;
+    rdfs:label "nilai ada sengketa"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta .
+
+:nilaiAdaWasiat a owl:ObjectProperty ;
+    rdfs:label "nilai ada wasiat"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta .
+
+:nilaiDokumenLengkap a owl:ObjectProperty ;
+    rdfs:label "nilai dokumen lengkap"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta .
+
+:nilaiPersetujuanSemuaAhliWaris a owl:ObjectProperty ;
+    rdfs:label "nilai persetujuan semua ahli waris"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta .
+
+:nilaiWasiatBerlaku a owl:DatatypeProperty ;
+    rdfs:label "nilai wasiat berlaku"@id ;
+    rdfs:range xsd:decimal .
+
+:orang_anakLk1 a owl:NamedIndividual,
+        :Orang .
+
+:orang_anakPr1 a owl:NamedIndividual,
+        :Orang .
+
+:orang_ayah1 a owl:NamedIndividual,
+        :Orang .
+
+:orang_ibu1 a owl:NamedIndividual,
+        :Orang .
+
+:orang_janda1 a owl:NamedIndividual,
+        :Orang .
+
+:peran_anakLk1 a owl:NamedIndividual,
+        :AhliWarisAnakLakiLaki,
+        :Ashabah ;
+    :diperankanOleh :orang_anakLk1 ;
+    :menerimaBagian :bagian_anakLk1 .
+
+:peran_anakPr1 a owl:NamedIndividual,
+        :AhliWarisAnakPerempuan,
+        :DzawilFurud ;
+    :diperankanOleh :orang_anakPr1 ;
+    :menerimaBagian :bagian_anakPr1 .
+
+:peran_ayah1 a owl:NamedIndividual,
+        :AhliWarisAyah,
+        :DzawilFurud ;
+    :diperankanOleh :orang_ayah1 ;
+    :menerimaBagian :bagian_ayah1 .
+
+:peran_ibu1 a owl:NamedIndividual,
+        :AhliWarisIbu,
+        :DzawilFurud ;
+    :diperankanOleh :orang_ibu1 ;
+    :menerimaBagian :bagian_ibu1 .
+
+:peran_janda1 a owl:NamedIndividual,
+        :AhliWarisJanda,
+        :DzawilFurud ;
+    :diperankanOleh :orang_janda1 ;
+    :menerimaBagian :bagian_janda1 .
+
+:peringatan_raddPasangan a owl:NamedIndividual,
+        :Peringatan .
+
+:ringkasan_radd a owl:NamedIndividual,
+        :RingkasanPerhitungan .
+
+:statusDokumen a owl:ObjectProperty ;
+    rdfs:label "status dokumen"@id ;
+    rdfs:domain :Dokumen ;
+    rdfs:range :StatusDokumen .
+
+:status_aul a owl:NamedIndividual,
+        :StatusAul .
+
+:status_dokumenBelumLengkap a owl:NamedIndividual,
+        :DokumenBelumLengkap .
+
+:status_pas a owl:NamedIndividual,
+        :StatusPas .
+
+:status_perluVerifikasi a owl:NamedIndividual,
+        :PerluVerifikasi .
+
+:status_siapDiperiksaProfesional a owl:NamedIndividual,
+        :SiapDiperiksaProfesional .
+
+:status_sisaAshabah a owl:NamedIndividual,
+        :StatusSisaAshabah .
+
+:sumber_KHI a owl:NamedIndividual,
+        :KHI ;
+    rdfs:label "Kompilasi Hukum Islam, Buku II"@id .
+
+:sumber_KUHPerdata a owl:NamedIndividual,
+        :KUHPerdata ;
+    rdfs:label "KUHPerdata"@id .
+
+:tirkahBersih a owl:DatatypeProperty ;
+    rdfs:label "tirkah bersih"@id ;
+    rdfs:range xsd:decimal .
+
+:untukTransaksi a owl:ObjectProperty ;
+    rdfs:label "untuk transaksi"@id ;
+    rdfs:domain :LayananDokumen ;
+    rdfs:range :Transaksi .
+
+:AhliWarisAnak a owl:Class ;
+    rdfs:label "Ahli waris anak"@id ;
+    rdfs:subClassOf :AhliWaris .
+
+:AhliWarisAnakLakiLaki a owl:Class ;
+    rdfs:label "Ahli waris anak laki-laki"@id ;
+    rdfs:subClassOf :AhliWarisAnak .
+
+:AhliWarisDuda a owl:Class ;
+    rdfs:label "Ahli waris duda"@id ;
+    rdfs:subClassOf :AhliWaris .
+
+:AhliWarisSaudaraSeibu a owl:Class ;
+    rdfs:label "Ahli waris saudara seibu"@id ;
+    rdfs:subClassOf :AhliWarisSaudara .
+
+:DokumenAda a owl:Class ;
+    rdfs:label "Dokumen ada"@id ;
+    rdfs:subClassOf :StatusDokumen .
+
+:DokumenBelumDiketahui a owl:Class ;
+    rdfs:label "Dokumen belum diketahui"@id ;
+    rdfs:subClassOf :StatusDokumen .
+
+:DokumenIdentitas a owl:Class ;
+    rdfs:label "Dokumen identitas"@id ;
+    rdfs:subClassOf :Dokumen .
+
+:DokumenTidakAda a owl:Class ;
+    rdfs:label "Dokumen tidak ada"@id ;
+    rdfs:subClassOf :StatusDokumen .
+
+:LayananBalikNama a owl:Class ;
+    rdfs:label "Layanan balik nama hak atas tanah"@id ;
+    rdfs:subClassOf :LayananDokumen .
+
+:LayananSuratKuasa a owl:Class ;
+    rdfs:label "Layanan surat kuasa notariil"@id ;
+    rdfs:subClassOf :LayananDokumen .
+
+:LayananWaris a owl:Class ;
+    rdfs:label "Layanan pewarisan"@id ;
+    rdfs:subClassOf :LayananDokumen .
+
+:RezimAdat a owl:Class ;
+    rdfs:label "Rezim hukum adat"@id ;
+    rdfs:subClassOf :RezimHukum .
+
+:RezimBW a owl:Class ;
+    rdfs:label "Rezim KUHPerdata"@id ;
+    rdfs:subClassOf :RezimHukum .
+
+:RingkasanPerhitungan a owl:Class ;
+    rdfs:label "Ringkasan perhitungan"@id ;
+    rdfs:subClassOf :Keluaran .
+
+:dok_KK a owl:NamedIndividual,
+        :DokumenKeluarga ;
+    :kodeDokumen "kartu-keluarga" ;
+    :statusDokumen :dokumen_ada .
+
+:dok_SKW a owl:NamedIndividual,
+        :BuktiAhliWaris ;
+    :kodeDokumen "surat-keterangan-waris" ;
+    :statusDokumen :dokumen_tidakAda .
+
+:dok_aktaKematian a owl:NamedIndividual,
+        :AktaKematian ;
+    :kodeDokumen "akta-kematian" ;
+    :statusDokumen :dokumen_ada .
+
+:jumlahSaudaraPerempuan a owl:DatatypeProperty ;
+    rdfs:label "jumlah saudara perempuan"@id ;
+    rdfs:range xsd:integer .
+
+:menghasilkanKeluaran a owl:ObjectProperty ;
+    rdfs:label "menghasilkan keluaran"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :Keluaran .
+
+:nilaiAdaAshabah a owl:ObjectProperty ;
+    rdfs:label "nilai ada ashabah"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta .
+
+:nilaiAdaDuda a owl:ObjectProperty ;
+    rdfs:label "nilai ada duda"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta .
+
+:nilaiAdaJanda a owl:ObjectProperty ;
+    rdfs:label "nilai ada janda"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta .
+
+:nilaiAdaPasangan a owl:ObjectProperty ;
+    rdfs:label "nilai ada pasangan"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta .
+
+:nilaiAdaSaudaraSeibu a owl:ObjectProperty ;
+    rdfs:label "nilai ada saudara seibu"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta .
+
+:nilaiFaktaLengkap a owl:ObjectProperty ;
+    rdfs:label "nilai fakta lengkap"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta .
+
+:nilaiWasiat a owl:DatatypeProperty ;
+    rdfs:label "nilai wasiat"@id ;
+    rdfs:range xsd:decimal .
+
+:nilai_belumDiketahui a owl:NamedIndividual,
+        :NilaiFakta .
+
+:sumber_PP24_1997 a owl:NamedIndividual,
+        :SumberHukum ;
+    rdfs:label "PP No. 24 Tahun 1997 tentang Pendaftaran Tanah"@id .
+
+:tirkah a owl:DatatypeProperty ;
+    rdfs:label "tirkah"@id ;
+    rdfs:range xsd:decimal .
+
+:transaksi_jualBeli a owl:NamedIndividual,
+        :Transaksi .
+
+:var_bj a swrl:Variable .
+
+:var_h a swrl:Variable .
+
+:var_hw a swrl:Variable .
+
+:var_n1 a swrl:Variable .
+
+:var_n2 a swrl:Variable .
+
+:AhliWarisAyah a owl:Class ;
+    rdfs:label "Ahli waris ayah"@id ;
+    rdfs:subClassOf :AhliWaris .
+
+:AhliWarisJanda a owl:Class ;
+    rdfs:label "Ahli waris janda"@id ;
+    rdfs:subClassOf :AhliWaris .
+
+:AhliWarisSaudaraPerempuan a owl:Class ;
+    rdfs:label "Ahli waris saudara perempuan"@id ;
+    rdfs:subClassOf :AhliWarisSaudara .
+
+:GolonganAhliWaris a owl:Class ;
+    rdfs:label "Golongan ahli waris"@id .
+
+:Status a owl:Class ;
+    rdfs:label "Status"@id .
+
+:Transaksi a owl:Class ;
+    rdfs:label "Transaksi"@id .
+
+:dok_buktiPajak a owl:NamedIndividual,
+        :DokumenPajak ;
+    :kodeDokumen "bukti-pajak" ;
+    :statusDokumen :dokumen_belumDiketahui .
+
+:dok_sertifikat a owl:NamedIndividual,
+        :SertifikatTanah ;
+    :kodeDokumen "sertifikat-tanah" ;
+    :statusDokumen :dokumen_ada .
+
+:jumlahAnakLakiLaki a owl:DatatypeProperty ;
+    rdfs:label "jumlah anak laki-laki"@id ;
+    rdfs:range xsd:integer .
+
+:jumlahAnakPerempuan a owl:DatatypeProperty ;
+    rdfs:label "jumlah anak perempuan"@id ;
+    rdfs:range xsd:integer .
+
+:memilikiStatus a owl:ObjectProperty ;
+    rdfs:label "memiliki status"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :StatusPerkara .
+
+:nilaiAdaSaudaraPerempuan a owl:ObjectProperty ;
+    rdfs:label "nilai ada saudara perempuan"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta .
+
+:status_radd a owl:NamedIndividual,
+        :StatusRadd .
+
+:var_bw a swrl:Variable .
+
+:AhliWarisAnakPerempuan a owl:Class ;
+    rdfs:label "Ahli waris anak perempuan"@id ;
+    rdfs:subClassOf :AhliWarisAnak .
+
+:Checklist a owl:Class ;
+    rdfs:label "Checklist"@id ;
+    rdfs:subClassOf :Keluaran .
+
+:DzawilFurud a owl:Class ;
+    rdfs:label "Dzawil furud"@id ;
+    rdfs:subClassOf :GolonganAhliWaris .
+
+:JenisBagian a owl:Class ;
+    rdfs:label "Jenis bagian"@id .
+
+:RezimKHI a owl:Class ;
+    rdfs:label "Rezim KHI"@id ;
+    rdfs:subClassOf :RezimHukum .
+
+:StatusDokumen a owl:Class ;
+    rdfs:label "Status dokumen"@id ;
+    rdfs:subClassOf :Status .
+
+:TujuanKuasa a owl:Class ;
+    rdfs:label "Tujuan kuasa"@id .
+
+:bagian_sisa a owl:NamedIndividual,
+        :JenisBagian .
+
+:dokumen_ada a owl:NamedIndividual,
+        :DokumenAda .
+
+:dokumen_belumDiketahui a owl:NamedIndividual,
+        :DokumenBelumDiketahui .
+
+:jumlahPembilang a owl:DatatypeProperty ;
+    rdfs:label "jumlah pembilang"@id ;
+    rdfs:domain :PerkaraWaris ;
+    rdfs:range xsd:integer .
+
+:jumlahPenyebut a owl:DatatypeProperty ;
+    rdfs:label "jumlah penyebut"@id ;
+    rdfs:domain :PerkaraWaris ;
+    rdfs:range xsd:integer .
+
+:jumlahSaudaraSeibu a owl:DatatypeProperty ;
+    rdfs:label "jumlah saudara seibu"@id ;
+    rdfs:range xsd:integer .
+
+:nilaiAdaIbu a owl:ObjectProperty ;
+    rdfs:label "nilai ada ibu"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta .
+
+:rasioBagian a owl:DatatypeProperty ;
+    rdfs:label "rasio bagian"@id ;
+    rdfs:range xsd:integer .
+
+:var_t a swrl:Variable .
+
+:var_tb a swrl:Variable .
+
+:var_w a swrl:Variable .
+
+:AhliWarisIbu a owl:Class ;
+    rdfs:label "Ahli waris ibu"@id ;
+    rdfs:subClassOf :AhliWaris .
+
+:AhliWarisSaudara a owl:Class ;
+    rdfs:label "Ahli waris saudara"@id ;
+    rdfs:subClassOf :AhliWaris .
+
+:Keluaran a owl:Class ;
+    rdfs:label "Keluaran"@id .
+
+:Lembaga a owl:Class ;
+    rdfs:label "Lembaga"@id .
+
+:ObjekHukum a owl:Class ;
+    rdfs:label "Objek hukum"@id .
+
+:Proses a owl:Class ;
+    rdfs:label "Proses"@id .
+
+:RezimHukum a owl:Class ;
+    rdfs:label "Rezim hukum"@id .
+
+:StatusPerhitungan a owl:Class ;
+    rdfs:label "Status perhitungan"@id ;
+    rdfs:subClassOf :Status .
+
+:Wasiat a owl:Class ;
+    rdfs:label "Wasiat"@id .
+
+:jenisBagian a owl:ObjectProperty ;
+    rdfs:label "jenis bagian"@id ;
+    rdfs:domain :BagianWaris ;
+    rdfs:range :JenisBagian .
+
+:StatusPerkara a owl:Class ;
+    rdfs:label "Status perkara"@id ;
+    rdfs:subClassOf :Status .
+
+:nilaiAdaAyah a owl:ObjectProperty ;
+    rdfs:label "nilai ada ayah"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta .
+
+:statusPerhitungan a owl:ObjectProperty ;
+    rdfs:label "status perhitungan"@id ;
+    rdfs:domain :PerkaraWaris ;
+    rdfs:range :StatusPerhitungan .
+
+:var_a1 a swrl:Variable .
+
+:var_a2 a swrl:Variable .
+
+:var_b1 a swrl:Variable .
+
+:var_b2 a swrl:Variable .
+
+:Aturan a owl:Class ;
+    rdfs:label "Aturan"@id .
+
+:Orang a owl:Class ;
+    rdfs:label "Orang"@id .
+
+:dokumen_tidakAda a owl:NamedIndividual,
+        :DokumenTidakAda .
+
+:var_jp a swrl:Variable .
+
+:var_js a swrl:Variable .
+
+:AlasanPeralihan a owl:Class ;
+    rdfs:label "Alasan peralihan"@id .
+
+:BagianWaris a owl:Class ;
+    rdfs:label "Bagian waris"@id .
+
+:PeranDalamPerkara a owl:Class ;
+    rdfs:label "Peran dalam perkara"@id .
+
+:Peringatan a owl:Class ;
+    rdfs:label "Peringatan"@id ;
+    rdfs:subClassOf :Keluaran .
+
+:SumberHukum a owl:Class ;
+    rdfs:label "Sumber hukum"@id .
+
+:LayananDokumen a owl:Class ;
+    rdfs:label "Layanan dokumen"@id .
+
+:var_n a swrl:Variable .
+
+:pembilang a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "pembilang bagian"@id ;
+    rdfs:domain :BagianWaris ;
+    rdfs:range xsd:integer .
+
+:penyebut a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "penyebut bagian"@id ;
+    rdfs:domain :BagianWaris ;
+    rdfs:range xsd:integer .
+
+:nilaiAdaAnak a owl:ObjectProperty ;
+    rdfs:label "nilai ada anak"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta .
+
+:AhliWaris a owl:Class ;
+    rdfs:label "Ahli waris"@id ;
+    rdfs:subClassOf :PeranDalamPerkara .
+
+:Dokumen a owl:Class ;
+    rdfs:label "Dokumen"@id .
+
+:menerimaBagian a owl:ObjectProperty ;
+    rdfs:label "menerima bagian"@id ;
+    rdfs:domain :AhliWaris ;
+    rdfs:range :BagianWaris .
+
+:rezim_KHI a owl:NamedIndividual,
+        :RezimKHI .
+
+:memilikiAhliWaris a owl:ObjectProperty ;
+    rdfs:label "memiliki ahli waris"@id ;
+    rdfs:domain :PerkaraWaris ;
+    rdfs:range :AhliWaris .
+
+:memakaiRezim a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "memakai rezim"@id ;
+    rdfs:domain :PerkaraWaris ;
+    rdfs:range :RezimHukum .
+
+:nilai_tidak a owl:NamedIndividual,
+        :NilaiFakta .
+
+:AturanWaris a owl:Class ;
+    rdfs:label "Aturan waris"@id ;
+    rdfs:subClassOf :Aturan .
+
+:terpicuAturan a owl:ObjectProperty ;
+    rdfs:label "terpicu aturan"@id ;
+    rdfs:domain :Perkara ;
+    rdfs:range :Aturan .
+
+:nilai_ya a owl:NamedIndividual,
+        :NilaiFakta .
+
+:PerkaraWaris a owl:Class ;
+    rdfs:label "Perkara waris"@id ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onClass :RezimHukum ;
+            owl:onProperty :memakaiRezim ],
+        :Perkara .
+
+:var_b a swrl:Variable .
+
+:NilaiFakta a owl:Class ;
+    rdfs:label "Nilai fakta"@id .
+
+:var_a a swrl:Variable .
+
+:Perkara a owl:Class ;
+    rdfs:label "Perkara"@id .
+
+:var_p a swrl:Variable .
+
+[] a swrl:Imp ;
+    rdfs:label "RW03 - Anak laki-laki dan perempuan mendapat 2:1 dari sisa"@id ;
+    rdfs:comment "Sumber: KHI 176. Status: draf, perlu validasi ahli."@id ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 :var_p ;
+                    swrl:classPredicate :PerkaraWaris ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 :var_p ;
+                            swrl:argument2 :rezim_KHI ;
+                            swrl:propertyPredicate :memakaiRezim ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                    swrl:argument1 :var_p ;
+                                    swrl:argument2 :var_n1 ;
+                                    swrl:propertyPredicate :jumlahAnakLakiLaki ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:BuiltinAtom ;
+                                            swrl:arguments ( :var_n1 0 ) ;
+                                            swrl:builtin swrlb:greaterThan ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                                    swrl:argument1 :var_p ;
+                                                    swrl:argument2 :var_n2 ;
+                                                    swrl:propertyPredicate :jumlahAnakPerempuan ] ;
+                                            rdf:rest [ a swrl:AtomList ;
+                                                    rdf:first [ a swrl:BuiltinAtom ;
+                                                            swrl:arguments ( :var_n2 0 ) ;
+                                                            swrl:builtin swrlb:greaterThan ] ;
+                                                    rdf:rest [ a swrl:AtomList ;
+                                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                                    swrl:argument1 :var_p ;
+                                                                    swrl:argument2 :var_a1 ;
+                                                                    swrl:propertyPredicate :memilikiAhliWaris ] ;
+                                                            rdf:rest [ a swrl:AtomList ;
+                                                                    rdf:first [ a swrl:ClassAtom ;
+                                                                            swrl:argument1 :var_a1 ;
+                                                                            swrl:classPredicate :AhliWarisAnakLakiLaki ] ;
+                                                                    rdf:rest [ a swrl:AtomList ;
+                                                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                                                    swrl:argument1 :var_a1 ;
+                                                                                    swrl:argument2 :var_b1 ;
+                                                                                    swrl:propertyPredicate :menerimaBagian ] ;
+                                                                            rdf:rest [ a swrl:AtomList ;
+                                                                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                                                            swrl:argument1 :var_p ;
+                                                                                            swrl:argument2 :var_a2 ;
+                                                                                            swrl:propertyPredicate :memilikiAhliWaris ] ;
+                                                                                    rdf:rest [ a swrl:AtomList ;
+                                                                                            rdf:first [ a swrl:ClassAtom ;
+                                                                                                    swrl:argument1 :var_a2 ;
+                                                                                                    swrl:classPredicate :AhliWarisAnakPerempuan ] ;
+                                                                                            rdf:rest [ a swrl:AtomList ;
+                                                                                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                                                                            swrl:argument1 :var_a2 ;
+                                                                                                            swrl:argument2 :var_b2 ;
+                                                                                                            swrl:propertyPredicate :menerimaBagian ] ;
+                                                                                                    rdf:rest () ] ] ] ] ] ] ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                    swrl:argument1 :var_b1 ;
+                    swrl:argument2 2 ;
+                    swrl:propertyPredicate :rasioBagian ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 :var_b2 ;
+                            swrl:argument2 1 ;
+                            swrl:propertyPredicate :rasioBagian ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 :var_b1 ;
+                                    swrl:argument2 :bagian_sisa ;
+                                    swrl:propertyPredicate :jenisBagian ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                            swrl:argument1 :var_b2 ;
+                                            swrl:argument2 :bagian_sisa ;
+                                            swrl:propertyPredicate :jenisBagian ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                    swrl:argument1 :var_p ;
+                                                    swrl:argument2 :aturan_RW03 ;
+                                                    swrl:propertyPredicate :terpicuAturan ] ;
+                                            rdf:rest () ] ] ] ] ] .
+
+[] a swrl:Imp ;
+    rdfs:label "RA01 - Jumlah bagian sama dengan penyebut, tidak ada aul atau radd"@id ;
+    rdfs:comment "Sumber: KHI 192, 193. Status: draf, perlu validasi ahli."@id ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 :var_p ;
+                    swrl:classPredicate :PerkaraWaris ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 :var_p ;
+                            swrl:argument2 :var_jp ;
+                            swrl:propertyPredicate :jumlahPembilang ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                    swrl:argument1 :var_p ;
+                                    swrl:argument2 :var_js ;
+                                    swrl:propertyPredicate :jumlahPenyebut ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:BuiltinAtom ;
+                                            swrl:arguments ( :var_jp :var_js ) ;
+                                            swrl:builtin swrlb:equal ] ;
+                                    rdf:rest () ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:IndividualPropertyAtom ;
+                    swrl:argument1 :var_p ;
+                    swrl:argument2 :status_pas ;
+                    swrl:propertyPredicate :statusPerhitungan ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 :var_p ;
+                            swrl:argument2 :aturan_RA01 ;
+                            swrl:propertyPredicate :terpicuAturan ] ;
+                    rdf:rest () ] ] .
+
+[] a swrl:Imp ;
+    rdfs:label "RA02 - Pembilang lebih besar dari penyebut, berlaku aul"@id ;
+    rdfs:comment "Sumber: KHI 192. Status: draf, perlu validasi ahli."@id ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 :var_p ;
+                    swrl:classPredicate :PerkaraWaris ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 :var_p ;
+                            swrl:argument2 :var_jp ;
+                            swrl:propertyPredicate :jumlahPembilang ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                    swrl:argument1 :var_p ;
+                                    swrl:argument2 :var_js ;
+                                    swrl:propertyPredicate :jumlahPenyebut ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:BuiltinAtom ;
+                                            swrl:arguments ( :var_jp :var_js ) ;
+                                            swrl:builtin swrlb:greaterThan ] ;
+                                    rdf:rest () ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:IndividualPropertyAtom ;
+                    swrl:argument1 :var_p ;
+                    swrl:argument2 :status_aul ;
+                    swrl:propertyPredicate :statusPerhitungan ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 :var_p ;
+                            swrl:argument2 :aturan_RA02 ;
+                            swrl:propertyPredicate :terpicuAturan ] ;
+                    rdf:rest () ] ] .
+
+[] a swrl:Imp ;
+    rdfs:label "RA03 - Pembilang lebih kecil dan ada ashabah, sisa untuk ashabah"@id ;
+    rdfs:comment "Sumber: KHI 193, fikih waris. Status: draf, perlu validasi ahli."@id ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 :var_p ;
+                    swrl:classPredicate :PerkaraWaris ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 :var_p ;
+                            swrl:argument2 :var_jp ;
+                            swrl:propertyPredicate :jumlahPembilang ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                    swrl:argument1 :var_p ;
+                                    swrl:argument2 :var_js ;
+                                    swrl:propertyPredicate :jumlahPenyebut ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:BuiltinAtom ;
+                                            swrl:arguments ( :var_jp :var_js ) ;
+                                            swrl:builtin swrlb:lessThan ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                    swrl:argument1 :var_p ;
+                                                    swrl:argument2 :nilai_ya ;
+                                                    swrl:propertyPredicate :nilaiAdaAshabah ] ;
+                                            rdf:rest () ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:IndividualPropertyAtom ;
+                    swrl:argument1 :var_p ;
+                    swrl:argument2 :status_sisaAshabah ;
+                    swrl:propertyPredicate :statusPerhitungan ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 :var_p ;
+                            swrl:argument2 :aturan_RA03 ;
+                            swrl:propertyPredicate :terpicuAturan ] ;
+                    rdf:rest () ] ] .
+
+[] a swrl:Imp ;
+    rdfs:label "RA04 - Pembilang lebih kecil dan tidak ada ashabah, berlaku radd"@id ;
+    rdfs:comment "Sumber: KHI 193. Status: draf, perlu validasi ahli."@id ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 :var_p ;
+                    swrl:classPredicate :PerkaraWaris ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 :var_p ;
+                            swrl:argument2 :var_jp ;
+                            swrl:propertyPredicate :jumlahPembilang ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                    swrl:argument1 :var_p ;
+                                    swrl:argument2 :var_js ;
+                                    swrl:propertyPredicate :jumlahPenyebut ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:BuiltinAtom ;
+                                            swrl:arguments ( :var_jp :var_js ) ;
+                                            swrl:builtin swrlb:lessThan ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                    swrl:argument1 :var_p ;
+                                                    swrl:argument2 :nilai_tidak ;
+                                                    swrl:propertyPredicate :nilaiAdaAshabah ] ;
+                                            rdf:rest () ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:IndividualPropertyAtom ;
+                    swrl:argument1 :var_p ;
+                    swrl:argument2 :status_radd ;
+                    swrl:propertyPredicate :statusPerhitungan ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 :var_p ;
+                            swrl:argument2 :aturan_RA04 ;
+                            swrl:propertyPredicate :terpicuAturan ] ;
+                    rdf:rest () ] ] .
+
+[] a swrl:Imp ;
+    rdfs:label "RA05 - Pasangan tidak menerima bagian radd"@id ;
+    rdfs:comment "Sumber: KHI 193, fikih waris. Status: draf, perlu validasi ahli."@id ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 :var_p ;
+                    swrl:classPredicate :PerkaraWaris ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 :var_p ;
+                            swrl:argument2 :status_radd ;
+                            swrl:propertyPredicate :statusPerhitungan ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 :var_p ;
+                                    swrl:argument2 :nilai_ya ;
+                                    swrl:propertyPredicate :nilaiAdaPasangan ] ;
+                            rdf:rest () ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:IndividualPropertyAtom ;
+                    swrl:argument1 :var_p ;
+                    swrl:argument2 :peringatan_raddPasangan ;
+                    swrl:propertyPredicate :menghasilkanKeluaran ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 :var_p ;
+                            swrl:argument2 :aturan_RA05 ;
+                            swrl:propertyPredicate :terpicuAturan ] ;
+                    rdf:rest () ] ] .
+
+[] a swrl:Imp ;
+    rdfs:label "RA06 - Sisa radd dibagi proporsional menurut bagian"@id ;
+    rdfs:comment "Sumber: KHI 193. Status: draf, perlu validasi ahli."@id ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 :var_p ;
+                    swrl:classPredicate :PerkaraWaris ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 :var_p ;
+                            swrl:argument2 :status_radd ;
+                            swrl:propertyPredicate :statusPerhitungan ] ;
+                    rdf:rest () ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:IndividualPropertyAtom ;
+                    swrl:argument1 :var_p ;
+                    swrl:argument2 :ringkasan_radd ;
+                    swrl:propertyPredicate :menghasilkanKeluaran ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 :var_p ;
+                            swrl:argument2 :aturan_RA06 ;
+                            swrl:propertyPredicate :terpicuAturan ] ;
+                    rdf:rest () ] ] .
+
+[] a swrl:Imp ;
+    rdfs:label "RT01 - Tirkah adalah harta kotor dikurangi biaya jenazah dan hutang"@id ;
+    rdfs:comment "Sumber: KHI 175. Status: draf, perlu validasi ahli."@id ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 :var_p ;
+                    swrl:classPredicate :PerkaraWaris ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 :var_p ;
+                            swrl:argument2 :var_h ;
+                            swrl:propertyPredicate :hartaKotor ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                    swrl:argument1 :var_p ;
+                                    swrl:argument2 :var_bj ;
+                                    swrl:propertyPredicate :biayaJenazah ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                            swrl:argument1 :var_p ;
+                                            swrl:argument2 :var_hw ;
+                                            swrl:propertyPredicate :hutangPewaris ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:BuiltinAtom ;
+                                                    swrl:arguments ( :var_t :var_h :var_bj ) ;
+                                                    swrl:builtin swrlb:subtract ] ;
+                                            rdf:rest [ a swrl:AtomList ;
+                                                    rdf:first [ a swrl:BuiltinAtom ;
+                                                            swrl:arguments ( :var_tb :var_t :var_hw ) ;
+                                                            swrl:builtin swrlb:subtract ] ;
+                                                    rdf:rest () ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                    swrl:argument1 :var_p ;
+                    swrl:argument2 :var_tb ;
+                    swrl:propertyPredicate :tirkah ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 :var_p ;
+                            swrl:argument2 :aturan_RT01 ;
+                            swrl:propertyPredicate :terpicuAturan ] ;
+                    rdf:rest () ] ] .
+
+[] a swrl:Imp ;
+    rdfs:label "RW02 - Dua anak perempuan atau lebih mendapat 2/3"@id ;
+    rdfs:comment "Sumber: KHI 176. Status: draf, perlu validasi ahli."@id ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 :var_p ;
+                    swrl:classPredicate :PerkaraWaris ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 :var_p ;
+                            swrl:argument2 :rezim_KHI ;
+                            swrl:propertyPredicate :memakaiRezim ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 :var_p ;
+                                    swrl:argument2 :nilai_ya ;
+                                    swrl:propertyPredicate :nilaiAdaAnak ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                            swrl:argument1 :var_p ;
+                                            swrl:argument2 0 ;
+                                            swrl:propertyPredicate :jumlahAnakLakiLaki ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                                    swrl:argument1 :var_p ;
+                                                    swrl:argument2 :var_n ;
+                                                    swrl:propertyPredicate :jumlahAnakPerempuan ] ;
+                                            rdf:rest [ a swrl:AtomList ;
+                                                    rdf:first [ a swrl:BuiltinAtom ;
+                                                            swrl:arguments ( :var_n 1 ) ;
+                                                            swrl:builtin swrlb:greaterThan ] ;
+                                                    rdf:rest [ a swrl:AtomList ;
+                                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                                    swrl:argument1 :var_p ;
+                                                                    swrl:argument2 :var_a ;
+                                                                    swrl:propertyPredicate :memilikiAhliWaris ] ;
+                                                            rdf:rest [ a swrl:AtomList ;
+                                                                    rdf:first [ a swrl:ClassAtom ;
+                                                                            swrl:argument1 :var_a ;
+                                                                            swrl:classPredicate :AhliWarisAnakPerempuan ] ;
+                                                                    rdf:rest [ a swrl:AtomList ;
+                                                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                                                    swrl:argument1 :var_a ;
+                                                                                    swrl:argument2 :var_b ;
+                                                                                    swrl:propertyPredicate :menerimaBagian ] ;
+                                                                            rdf:rest () ] ] ] ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                    swrl:argument1 :var_b ;
+                    swrl:argument2 16 ;
+                    swrl:propertyPredicate :pembilang ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 :var_b ;
+                            swrl:argument2 24 ;
+                            swrl:propertyPredicate :penyebut ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 :var_p ;
+                                    swrl:argument2 :aturan_RW02 ;
+                                    swrl:propertyPredicate :terpicuAturan ] ;
+                            rdf:rest () ] ] ] .
+
+[] a swrl:Imp ;
+    rdfs:label "RT02 - Tirkah bersih adalah tirkah dikurangi wasiat"@id ;
+    rdfs:comment "Sumber: KHI 175. Status: draf, perlu validasi ahli."@id ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 :var_p ;
+                    swrl:classPredicate :PerkaraWaris ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 :var_p ;
+                            swrl:argument2 :var_t ;
+                            swrl:propertyPredicate :tirkah ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                    swrl:argument1 :var_p ;
+                                    swrl:argument2 :var_w ;
+                                    swrl:propertyPredicate :nilaiWasiat ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:BuiltinAtom ;
+                                            swrl:arguments ( :var_tb :var_t :var_w ) ;
+                                            swrl:builtin swrlb:subtract ] ;
+                                    rdf:rest () ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                    swrl:argument1 :var_p ;
+                    swrl:argument2 :var_tb ;
+                    swrl:propertyPredicate :tirkahBersih ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 :var_p ;
+                            swrl:argument2 :aturan_RT02 ;
+                            swrl:propertyPredicate :terpicuAturan ] ;
+                    rdf:rest () ] ] .
+
+[] a swrl:Imp ;
+    rdfs:label "RT03 - Wasiat lebih dari sepertiga dibatasi bila ada ahli waris tidak setuju"@id ;
+    rdfs:comment "Sumber: KHI 195 ayat (2), 201. Status: draf, perlu validasi ahli."@id ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 :var_p ;
+                    swrl:classPredicate :PerkaraWaris ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 :var_p ;
+                            swrl:argument2 :nilai_ya ;
+                            swrl:propertyPredicate :nilaiAdaWasiat ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 :var_p ;
+                                    swrl:argument2 :nilai_tidak ;
+                                    swrl:propertyPredicate :nilaiPersetujuanSemuaAhliWaris ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                            swrl:argument1 :var_p ;
+                                            swrl:argument2 :var_w ;
+                                            swrl:propertyPredicate :nilaiWasiat ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                                    swrl:argument1 :var_p ;
+                                                    swrl:argument2 :var_bw ;
+                                                    swrl:propertyPredicate :batasWasiat ] ;
+                                            rdf:rest [ a swrl:AtomList ;
+                                                    rdf:first [ a swrl:BuiltinAtom ;
+                                                            swrl:arguments ( :var_w :var_bw ) ;
+                                                            swrl:builtin swrlb:greaterThan ] ;
+                                                    rdf:rest () ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                    swrl:argument1 :var_p ;
+                    swrl:argument2 :var_bw ;
+                    swrl:propertyPredicate :nilaiWasiatBerlaku ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 :var_p ;
+                            swrl:argument2 :aturan_RT03 ;
+                            swrl:propertyPredicate :terpicuAturan ] ;
+                    rdf:rest () ] ] .
+
+[] a swrl:Imp ;
+    rdfs:label "RS07 - Dokumen perkara belum lengkap"@id ;
+    rdfs:comment "Sumber: kebijakan sistem. Status: draf, perlu validasi ahli."@id ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 :var_p ;
+                    swrl:classPredicate :PerkaraWaris ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 :var_p ;
+                            swrl:argument2 :nilai_tidak ;
+                            swrl:propertyPredicate :nilaiDokumenLengkap ] ;
+                    rdf:rest () ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:IndividualPropertyAtom ;
+                    swrl:argument1 :var_p ;
+                    swrl:argument2 :status_dokumenBelumLengkap ;
+                    swrl:propertyPredicate :memilikiStatus ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 :var_p ;
+                            swrl:argument2 :aturan_RS07 ;
+                            swrl:propertyPredicate :terpicuAturan ] ;
+                    rdf:rest () ] ] .
+
+[] a swrl:Imp ;
+    rdfs:label "RS08 - Fakta lengkap, perkara siap diperiksa profesional"@id ;
+    rdfs:comment "Sumber: kebijakan sistem. Status: draf, perlu validasi ahli."@id ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 :var_p ;
+                    swrl:classPredicate :PerkaraWaris ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 :var_p ;
+                            swrl:argument2 :nilai_ya ;
+                            swrl:propertyPredicate :nilaiFaktaLengkap ] ;
+                    rdf:rest () ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:IndividualPropertyAtom ;
+                    swrl:argument1 :var_p ;
+                    swrl:argument2 :status_siapDiperiksaProfesional ;
+                    swrl:propertyPredicate :memilikiStatus ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 :var_p ;
+                            swrl:argument2 :aturan_RS08 ;
+                            swrl:propertyPredicate :terpicuAturan ] ;
+                    rdf:rest () ] ] .
+
+[] a swrl:Imp ;
+    rdfs:label "RW04 - Ayah mendapat 1/3 bila tidak ada anak"@id ;
+    rdfs:comment "Sumber: KHI 177. Status: draf, perlu validasi ahli."@id ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 :var_p ;
+                    swrl:classPredicate :PerkaraWaris ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 :var_p ;
+                            swrl:argument2 :rezim_KHI ;
+                            swrl:propertyPredicate :memakaiRezim ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 :var_p ;
+                                    swrl:argument2 :nilai_ya ;
+                                    swrl:propertyPredicate :nilaiAdaAyah ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                            swrl:argument1 :var_p ;
+                                            swrl:argument2 :nilai_tidak ;
+                                            swrl:propertyPredicate :nilaiAdaAnak ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                    swrl:argument1 :var_p ;
+                                                    swrl:argument2 :var_a ;
+                                                    swrl:propertyPredicate :memilikiAhliWaris ] ;
+                                            rdf:rest [ a swrl:AtomList ;
+                                                    rdf:first [ a swrl:ClassAtom ;
+                                                            swrl:argument1 :var_a ;
+                                                            swrl:classPredicate :AhliWarisAyah ] ;
+                                                    rdf:rest [ a swrl:AtomList ;
+                                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                                    swrl:argument1 :var_a ;
+                                                                    swrl:argument2 :var_b ;
+                                                                    swrl:propertyPredicate :menerimaBagian ] ;
+                                                            rdf:rest () ] ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                    swrl:argument1 :var_b ;
+                    swrl:argument2 8 ;
+                    swrl:propertyPredicate :pembilang ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 :var_b ;
+                            swrl:argument2 24 ;
+                            swrl:propertyPredicate :penyebut ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 :var_p ;
+                                    swrl:argument2 :aturan_RW04 ;
+                                    swrl:propertyPredicate :terpicuAturan ] ;
+                            rdf:rest () ] ] ] .
+
+[] a swrl:Imp ;
+    rdfs:label "RW05 - Ayah mendapat 1/6 bila ada anak"@id ;
+    rdfs:comment "Sumber: KHI 177. Status: draf, perlu validasi ahli."@id ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 :var_p ;
+                    swrl:classPredicate :PerkaraWaris ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 :var_p ;
+                            swrl:argument2 :rezim_KHI ;
+                            swrl:propertyPredicate :memakaiRezim ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 :var_p ;
+                                    swrl:argument2 :nilai_ya ;
+                                    swrl:propertyPredicate :nilaiAdaAyah ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                            swrl:argument1 :var_p ;
+                                            swrl:argument2 :nilai_ya ;
+                                            swrl:propertyPredicate :nilaiAdaAnak ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                    swrl:argument1 :var_p ;
+                                                    swrl:argument2 :var_a ;
+                                                    swrl:propertyPredicate :memilikiAhliWaris ] ;
+                                            rdf:rest [ a swrl:AtomList ;
+                                                    rdf:first [ a swrl:ClassAtom ;
+                                                            swrl:argument1 :var_a ;
+                                                            swrl:classPredicate :AhliWarisAyah ] ;
+                                                    rdf:rest [ a swrl:AtomList ;
+                                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                                    swrl:argument1 :var_a ;
+                                                                    swrl:argument2 :var_b ;
+                                                                    swrl:propertyPredicate :menerimaBagian ] ;
+                                                            rdf:rest () ] ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                    swrl:argument1 :var_b ;
+                    swrl:argument2 4 ;
+                    swrl:propertyPredicate :pembilang ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 :var_b ;
+                            swrl:argument2 24 ;
+                            swrl:propertyPredicate :penyebut ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 :var_p ;
+                                    swrl:argument2 :aturan_RW05 ;
+                                    swrl:propertyPredicate :terpicuAturan ] ;
+                            rdf:rest () ] ] ] .
+
+[] a swrl:Imp ;
+    rdfs:label "RW06 - Ibu mendapat 1/6 bila ada anak"@id ;
+    rdfs:comment "Sumber: KHI 178 ayat (1). Status: draf, perlu validasi ahli."@id ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 :var_p ;
+                    swrl:classPredicate :PerkaraWaris ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 :var_p ;
+                            swrl:argument2 :rezim_KHI ;
+                            swrl:propertyPredicate :memakaiRezim ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 :var_p ;
+                                    swrl:argument2 :nilai_ya ;
+                                    swrl:propertyPredicate :nilaiAdaIbu ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                            swrl:argument1 :var_p ;
+                                            swrl:argument2 :nilai_ya ;
+                                            swrl:propertyPredicate :nilaiAdaAnak ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                    swrl:argument1 :var_p ;
+                                                    swrl:argument2 :var_a ;
+                                                    swrl:propertyPredicate :memilikiAhliWaris ] ;
+                                            rdf:rest [ a swrl:AtomList ;
+                                                    rdf:first [ a swrl:ClassAtom ;
+                                                            swrl:argument1 :var_a ;
+                                                            swrl:classPredicate :AhliWarisIbu ] ;
+                                                    rdf:rest [ a swrl:AtomList ;
+                                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                                    swrl:argument1 :var_a ;
+                                                                    swrl:argument2 :var_b ;
+                                                                    swrl:propertyPredicate :menerimaBagian ] ;
+                                                            rdf:rest () ] ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                    swrl:argument1 :var_b ;
+                    swrl:argument2 4 ;
+                    swrl:propertyPredicate :pembilang ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 :var_b ;
+                            swrl:argument2 24 ;
+                            swrl:propertyPredicate :penyebut ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 :var_p ;
+                                    swrl:argument2 :aturan_RW06 ;
+                                    swrl:propertyPredicate :terpicuAturan ] ;
+                            rdf:rest () ] ] ] .
+
+[] a swrl:Imp ;
+    rdfs:label "RW07 - Ibu mendapat 1/6 bila ada dua saudara atau lebih"@id ;
+    rdfs:comment "Sumber: KHI 178 ayat (1). Status: draf, perlu validasi ahli."@id ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 :var_p ;
+                    swrl:classPredicate :PerkaraWaris ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 :var_p ;
+                            swrl:argument2 :rezim_KHI ;
+                            swrl:propertyPredicate :memakaiRezim ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 :var_p ;
+                                    swrl:argument2 :nilai_ya ;
+                                    swrl:propertyPredicate :nilaiAdaIbu ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                            swrl:argument1 :var_p ;
+                                            swrl:argument2 :nilai_tidak ;
+                                            swrl:propertyPredicate :nilaiAdaAnak ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                                    swrl:argument1 :var_p ;
+                                                    swrl:argument2 :var_n ;
+                                                    swrl:propertyPredicate :jumlahSaudaraSeibu ] ;
+                                            rdf:rest [ a swrl:AtomList ;
+                                                    rdf:first [ a swrl:BuiltinAtom ;
+                                                            swrl:arguments ( :var_n 2 ) ;
+                                                            swrl:builtin swrlb:greaterThanOrEqual ] ;
+                                                    rdf:rest [ a swrl:AtomList ;
+                                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                                    swrl:argument1 :var_p ;
+                                                                    swrl:argument2 :var_a ;
+                                                                    swrl:propertyPredicate :memilikiAhliWaris ] ;
+                                                            rdf:rest [ a swrl:AtomList ;
+                                                                    rdf:first [ a swrl:ClassAtom ;
+                                                                            swrl:argument1 :var_a ;
+                                                                            swrl:classPredicate :AhliWarisIbu ] ;
+                                                                    rdf:rest [ a swrl:AtomList ;
+                                                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                                                    swrl:argument1 :var_a ;
+                                                                                    swrl:argument2 :var_b ;
+                                                                                    swrl:propertyPredicate :menerimaBagian ] ;
+                                                                            rdf:rest () ] ] ] ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                    swrl:argument1 :var_b ;
+                    swrl:argument2 4 ;
+                    swrl:propertyPredicate :pembilang ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 :var_b ;
+                            swrl:argument2 24 ;
+                            swrl:propertyPredicate :penyebut ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 :var_p ;
+                                    swrl:argument2 :aturan_RW07 ;
+                                    swrl:propertyPredicate :terpicuAturan ] ;
+                            rdf:rest () ] ] ] .
+
+[] a swrl:Imp ;
+    rdfs:label "RW08 - Ibu mendapat 1/3 bila tidak ada anak dan kurang dari dua saudara"@id ;
+    rdfs:comment "Sumber: KHI 178 ayat (1). Status: draf, perlu validasi ahli."@id ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 :var_p ;
+                    swrl:classPredicate :PerkaraWaris ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 :var_p ;
+                            swrl:argument2 :rezim_KHI ;
+                            swrl:propertyPredicate :memakaiRezim ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 :var_p ;
+                                    swrl:argument2 :nilai_ya ;
+                                    swrl:propertyPredicate :nilaiAdaIbu ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                            swrl:argument1 :var_p ;
+                                            swrl:argument2 :nilai_tidak ;
+                                            swrl:propertyPredicate :nilaiAdaAnak ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                                    swrl:argument1 :var_p ;
+                                                    swrl:argument2 :var_n ;
+                                                    swrl:propertyPredicate :jumlahSaudaraSeibu ] ;
+                                            rdf:rest [ a swrl:AtomList ;
+                                                    rdf:first [ a swrl:BuiltinAtom ;
+                                                            swrl:arguments ( :var_n 2 ) ;
+                                                            swrl:builtin swrlb:lessThan ] ;
+                                                    rdf:rest [ a swrl:AtomList ;
+                                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                                    swrl:argument1 :var_p ;
+                                                                    swrl:argument2 :var_a ;
+                                                                    swrl:propertyPredicate :memilikiAhliWaris ] ;
+                                                            rdf:rest [ a swrl:AtomList ;
+                                                                    rdf:first [ a swrl:ClassAtom ;
+                                                                            swrl:argument1 :var_a ;
+                                                                            swrl:classPredicate :AhliWarisIbu ] ;
+                                                                    rdf:rest [ a swrl:AtomList ;
+                                                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                                                    swrl:argument1 :var_a ;
+                                                                                    swrl:argument2 :var_b ;
+                                                                                    swrl:propertyPredicate :menerimaBagian ] ;
+                                                                            rdf:rest () ] ] ] ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                    swrl:argument1 :var_b ;
+                    swrl:argument2 8 ;
+                    swrl:propertyPredicate :pembilang ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 :var_b ;
+                            swrl:argument2 24 ;
+                            swrl:propertyPredicate :penyebut ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 :var_p ;
+                                    swrl:argument2 :aturan_RW08 ;
+                                    swrl:propertyPredicate :terpicuAturan ] ;
+                            rdf:rest () ] ] ] .
+
+[] a swrl:Imp ;
+    rdfs:label "RW09 - Ibu mendapat 1/3 dari sisa bila bersama ayah dan pasangan"@id ;
+    rdfs:comment "Sumber: KHI 178 ayat (2). Status: draf, perlu validasi ahli."@id ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 :var_p ;
+                    swrl:classPredicate :PerkaraWaris ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 :var_p ;
+                            swrl:argument2 :rezim_KHI ;
+                            swrl:propertyPredicate :memakaiRezim ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 :var_p ;
+                                    swrl:argument2 :nilai_ya ;
+                                    swrl:propertyPredicate :nilaiAdaIbu ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                            swrl:argument1 :var_p ;
+                                            swrl:argument2 :nilai_tidak ;
+                                            swrl:propertyPredicate :nilaiAdaAnak ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                    swrl:argument1 :var_p ;
+                                                    swrl:argument2 :nilai_ya ;
+                                                    swrl:propertyPredicate :nilaiAdaAyah ] ;
+                                            rdf:rest [ a swrl:AtomList ;
+                                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                            swrl:argument1 :var_p ;
+                                                            swrl:argument2 :nilai_ya ;
+                                                            swrl:propertyPredicate :nilaiAdaPasangan ] ;
+                                                    rdf:rest [ a swrl:AtomList ;
+                                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                                    swrl:argument1 :var_p ;
+                                                                    swrl:argument2 :var_a ;
+                                                                    swrl:propertyPredicate :memilikiAhliWaris ] ;
+                                                            rdf:rest [ a swrl:AtomList ;
+                                                                    rdf:first [ a swrl:ClassAtom ;
+                                                                            swrl:argument1 :var_a ;
+                                                                            swrl:classPredicate :AhliWarisIbu ] ;
+                                                                    rdf:rest [ a swrl:AtomList ;
+                                                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                                                    swrl:argument1 :var_a ;
+                                                                                    swrl:argument2 :var_b ;
+                                                                                    swrl:propertyPredicate :menerimaBagian ] ;
+                                                                            rdf:rest () ] ] ] ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:IndividualPropertyAtom ;
+                    swrl:argument1 :var_b ;
+                    swrl:argument2 :bagian_sisaIbu ;
+                    swrl:propertyPredicate :jenisBagian ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 :var_p ;
+                            swrl:argument2 :aturan_RW09 ;
+                            swrl:propertyPredicate :terpicuAturan ] ;
+                    rdf:rest () ] ] .
+
+[] a swrl:Imp ;
+    rdfs:label "RW10 - Duda mendapat 1/2 bila tidak ada anak"@id ;
+    rdfs:comment "Sumber: KHI 179. Status: draf, perlu validasi ahli."@id ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 :var_p ;
+                    swrl:classPredicate :PerkaraWaris ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 :var_p ;
+                            swrl:argument2 :rezim_KHI ;
+                            swrl:propertyPredicate :memakaiRezim ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 :var_p ;
+                                    swrl:argument2 :nilai_ya ;
+                                    swrl:propertyPredicate :nilaiAdaDuda ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                            swrl:argument1 :var_p ;
+                                            swrl:argument2 :nilai_tidak ;
+                                            swrl:propertyPredicate :nilaiAdaAnak ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                    swrl:argument1 :var_p ;
+                                                    swrl:argument2 :var_a ;
+                                                    swrl:propertyPredicate :memilikiAhliWaris ] ;
+                                            rdf:rest [ a swrl:AtomList ;
+                                                    rdf:first [ a swrl:ClassAtom ;
+                                                            swrl:argument1 :var_a ;
+                                                            swrl:classPredicate :AhliWarisDuda ] ;
+                                                    rdf:rest [ a swrl:AtomList ;
+                                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                                    swrl:argument1 :var_a ;
+                                                                    swrl:argument2 :var_b ;
+                                                                    swrl:propertyPredicate :menerimaBagian ] ;
+                                                            rdf:rest () ] ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                    swrl:argument1 :var_b ;
+                    swrl:argument2 12 ;
+                    swrl:propertyPredicate :pembilang ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 :var_b ;
+                            swrl:argument2 24 ;
+                            swrl:propertyPredicate :penyebut ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 :var_p ;
+                                    swrl:argument2 :aturan_RW10 ;
+                                    swrl:propertyPredicate :terpicuAturan ] ;
+                            rdf:rest () ] ] ] .
+
+[] a swrl:Imp ;
+    rdfs:label "RW11 - Duda mendapat 1/4 bila ada anak"@id ;
+    rdfs:comment "Sumber: KHI 179. Status: draf, perlu validasi ahli."@id ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 :var_p ;
+                    swrl:classPredicate :PerkaraWaris ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 :var_p ;
+                            swrl:argument2 :rezim_KHI ;
+                            swrl:propertyPredicate :memakaiRezim ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 :var_p ;
+                                    swrl:argument2 :nilai_ya ;
+                                    swrl:propertyPredicate :nilaiAdaDuda ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                            swrl:argument1 :var_p ;
+                                            swrl:argument2 :nilai_ya ;
+                                            swrl:propertyPredicate :nilaiAdaAnak ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                    swrl:argument1 :var_p ;
+                                                    swrl:argument2 :var_a ;
+                                                    swrl:propertyPredicate :memilikiAhliWaris ] ;
+                                            rdf:rest [ a swrl:AtomList ;
+                                                    rdf:first [ a swrl:ClassAtom ;
+                                                            swrl:argument1 :var_a ;
+                                                            swrl:classPredicate :AhliWarisDuda ] ;
+                                                    rdf:rest [ a swrl:AtomList ;
+                                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                                    swrl:argument1 :var_a ;
+                                                                    swrl:argument2 :var_b ;
+                                                                    swrl:propertyPredicate :menerimaBagian ] ;
+                                                            rdf:rest () ] ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                    swrl:argument1 :var_b ;
+                    swrl:argument2 6 ;
+                    swrl:propertyPredicate :pembilang ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 :var_b ;
+                            swrl:argument2 24 ;
+                            swrl:propertyPredicate :penyebut ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 :var_p ;
+                                    swrl:argument2 :aturan_RW11 ;
+                                    swrl:propertyPredicate :terpicuAturan ] ;
+                            rdf:rest () ] ] ] .
+
+[] a swrl:Imp ;
+    rdfs:label "RW12 - Janda mendapat 1/4 bila tidak ada anak"@id ;
+    rdfs:comment "Sumber: KHI 180. Status: draf, perlu validasi ahli."@id ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 :var_p ;
+                    swrl:classPredicate :PerkaraWaris ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 :var_p ;
+                            swrl:argument2 :rezim_KHI ;
+                            swrl:propertyPredicate :memakaiRezim ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 :var_p ;
+                                    swrl:argument2 :nilai_ya ;
+                                    swrl:propertyPredicate :nilaiAdaJanda ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                            swrl:argument1 :var_p ;
+                                            swrl:argument2 :nilai_tidak ;
+                                            swrl:propertyPredicate :nilaiAdaAnak ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                    swrl:argument1 :var_p ;
+                                                    swrl:argument2 :var_a ;
+                                                    swrl:propertyPredicate :memilikiAhliWaris ] ;
+                                            rdf:rest [ a swrl:AtomList ;
+                                                    rdf:first [ a swrl:ClassAtom ;
+                                                            swrl:argument1 :var_a ;
+                                                            swrl:classPredicate :AhliWarisJanda ] ;
+                                                    rdf:rest [ a swrl:AtomList ;
+                                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                                    swrl:argument1 :var_a ;
+                                                                    swrl:argument2 :var_b ;
+                                                                    swrl:propertyPredicate :menerimaBagian ] ;
+                                                            rdf:rest () ] ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                    swrl:argument1 :var_b ;
+                    swrl:argument2 6 ;
+                    swrl:propertyPredicate :pembilang ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 :var_b ;
+                            swrl:argument2 24 ;
+                            swrl:propertyPredicate :penyebut ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 :var_p ;
+                                    swrl:argument2 :aturan_RW12 ;
+                                    swrl:propertyPredicate :terpicuAturan ] ;
+                            rdf:rest () ] ] ] .
+
+[] a swrl:Imp ;
+    rdfs:label "RW13 - Janda mendapat 1/8 bila ada anak"@id ;
+    rdfs:comment "Sumber: KHI 180. Status: draf, perlu validasi ahli."@id ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 :var_p ;
+                    swrl:classPredicate :PerkaraWaris ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 :var_p ;
+                            swrl:argument2 :rezim_KHI ;
+                            swrl:propertyPredicate :memakaiRezim ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 :var_p ;
+                                    swrl:argument2 :nilai_ya ;
+                                    swrl:propertyPredicate :nilaiAdaJanda ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                            swrl:argument1 :var_p ;
+                                            swrl:argument2 :nilai_ya ;
+                                            swrl:propertyPredicate :nilaiAdaAnak ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                    swrl:argument1 :var_p ;
+                                                    swrl:argument2 :var_a ;
+                                                    swrl:propertyPredicate :memilikiAhliWaris ] ;
+                                            rdf:rest [ a swrl:AtomList ;
+                                                    rdf:first [ a swrl:ClassAtom ;
+                                                            swrl:argument1 :var_a ;
+                                                            swrl:classPredicate :AhliWarisJanda ] ;
+                                                    rdf:rest [ a swrl:AtomList ;
+                                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                                    swrl:argument1 :var_a ;
+                                                                    swrl:argument2 :var_b ;
+                                                                    swrl:propertyPredicate :menerimaBagian ] ;
+                                                            rdf:rest () ] ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                    swrl:argument1 :var_b ;
+                    swrl:argument2 3 ;
+                    swrl:propertyPredicate :pembilang ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 :var_b ;
+                            swrl:argument2 24 ;
+                            swrl:propertyPredicate :penyebut ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 :var_p ;
+                                    swrl:argument2 :aturan_RW13 ;
+                                    swrl:propertyPredicate :terpicuAturan ] ;
+                            rdf:rest () ] ] ] .
+
+[] a swrl:Imp ;
+    rdfs:label "RW14 - Saudara seibu tunggal mendapat 1/6"@id ;
+    rdfs:comment "Sumber: KHI 181. Status: draf, perlu validasi ahli."@id ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 :var_p ;
+                    swrl:classPredicate :PerkaraWaris ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 :var_p ;
+                            swrl:argument2 :rezim_KHI ;
+                            swrl:propertyPredicate :memakaiRezim ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 :var_p ;
+                                    swrl:argument2 :nilai_ya ;
+                                    swrl:propertyPredicate :nilaiAdaSaudaraSeibu ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                            swrl:argument1 :var_p ;
+                                            swrl:argument2 1 ;
+                                            swrl:propertyPredicate :jumlahSaudaraSeibu ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                    swrl:argument1 :var_p ;
+                                                    swrl:argument2 :var_a ;
+                                                    swrl:propertyPredicate :memilikiAhliWaris ] ;
+                                            rdf:rest [ a swrl:AtomList ;
+                                                    rdf:first [ a swrl:ClassAtom ;
+                                                            swrl:argument1 :var_a ;
+                                                            swrl:classPredicate :AhliWarisSaudaraSeibu ] ;
+                                                    rdf:rest [ a swrl:AtomList ;
+                                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                                    swrl:argument1 :var_a ;
+                                                                    swrl:argument2 :var_b ;
+                                                                    swrl:propertyPredicate :menerimaBagian ] ;
+                                                            rdf:rest () ] ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                    swrl:argument1 :var_b ;
+                    swrl:argument2 4 ;
+                    swrl:propertyPredicate :pembilang ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 :var_b ;
+                            swrl:argument2 24 ;
+                            swrl:propertyPredicate :penyebut ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 :var_p ;
+                                    swrl:argument2 :aturan_RW14 ;
+                                    swrl:propertyPredicate :terpicuAturan ] ;
+                            rdf:rest () ] ] ] .
+
+[] a swrl:Imp ;
+    rdfs:label "RW15 - Saudara seibu dua orang atau lebih mendapat 1/3"@id ;
+    rdfs:comment "Sumber: KHI 181. Status: draf, perlu validasi ahli."@id ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 :var_p ;
+                    swrl:classPredicate :PerkaraWaris ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 :var_p ;
+                            swrl:argument2 :rezim_KHI ;
+                            swrl:propertyPredicate :memakaiRezim ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 :var_p ;
+                                    swrl:argument2 :nilai_ya ;
+                                    swrl:propertyPredicate :nilaiAdaSaudaraSeibu ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                            swrl:argument1 :var_p ;
+                                            swrl:argument2 :var_n ;
+                                            swrl:propertyPredicate :jumlahSaudaraSeibu ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:BuiltinAtom ;
+                                                    swrl:arguments ( :var_n 2 ) ;
+                                                    swrl:builtin swrlb:greaterThanOrEqual ] ;
+                                            rdf:rest [ a swrl:AtomList ;
+                                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                            swrl:argument1 :var_p ;
+                                                            swrl:argument2 :var_a ;
+                                                            swrl:propertyPredicate :memilikiAhliWaris ] ;
+                                                    rdf:rest [ a swrl:AtomList ;
+                                                            rdf:first [ a swrl:ClassAtom ;
+                                                                    swrl:argument1 :var_a ;
+                                                                    swrl:classPredicate :AhliWarisSaudaraSeibu ] ;
+                                                            rdf:rest [ a swrl:AtomList ;
+                                                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                                            swrl:argument1 :var_a ;
+                                                                            swrl:argument2 :var_b ;
+                                                                            swrl:propertyPredicate :menerimaBagian ] ;
+                                                                    rdf:rest () ] ] ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                    swrl:argument1 :var_b ;
+                    swrl:argument2 8 ;
+                    swrl:propertyPredicate :pembilang ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 :var_b ;
+                            swrl:argument2 24 ;
+                            swrl:propertyPredicate :penyebut ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 :var_p ;
+                                    swrl:argument2 :aturan_RW15 ;
+                                    swrl:propertyPredicate :terpicuAturan ] ;
+                            rdf:rest () ] ] ] .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( :LayananWaris :LayananBalikNama :LayananAJB :LayananSuratKuasa ) .
+
+[] a swrl:Imp ;
+    rdfs:label "RW16 - Saudara perempuan tunggal mendapat 1/2"@id ;
+    rdfs:comment "Sumber: KHI 182. Status: draf, perlu validasi ahli."@id ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 :var_p ;
+                    swrl:classPredicate :PerkaraWaris ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 :var_p ;
+                            swrl:argument2 :rezim_KHI ;
+                            swrl:propertyPredicate :memakaiRezim ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 :var_p ;
+                                    swrl:argument2 :nilai_ya ;
+                                    swrl:propertyPredicate :nilaiAdaSaudaraPerempuan ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                            swrl:argument1 :var_p ;
+                                            swrl:argument2 1 ;
+                                            swrl:propertyPredicate :jumlahSaudaraPerempuan ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                    swrl:argument1 :var_p ;
+                                                    swrl:argument2 :nilai_tidak ;
+                                                    swrl:propertyPredicate :nilaiAdaAnak ] ;
+                                            rdf:rest [ a swrl:AtomList ;
+                                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                            swrl:argument1 :var_p ;
+                                                            swrl:argument2 :nilai_tidak ;
+                                                            swrl:propertyPredicate :nilaiAdaAyah ] ;
+                                                    rdf:rest [ a swrl:AtomList ;
+                                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                                    swrl:argument1 :var_p ;
+                                                                    swrl:argument2 :var_a ;
+                                                                    swrl:propertyPredicate :memilikiAhliWaris ] ;
+                                                            rdf:rest [ a swrl:AtomList ;
+                                                                    rdf:first [ a swrl:ClassAtom ;
+                                                                            swrl:argument1 :var_a ;
+                                                                            swrl:classPredicate :AhliWarisSaudaraPerempuan ] ;
+                                                                    rdf:rest [ a swrl:AtomList ;
+                                                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                                                    swrl:argument1 :var_a ;
+                                                                                    swrl:argument2 :var_b ;
+                                                                                    swrl:propertyPredicate :menerimaBagian ] ;
+                                                                            rdf:rest () ] ] ] ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                    swrl:argument1 :var_b ;
+                    swrl:argument2 12 ;
+                    swrl:propertyPredicate :pembilang ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 :var_b ;
+                            swrl:argument2 24 ;
+                            swrl:propertyPredicate :penyebut ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 :var_p ;
+                                    swrl:argument2 :aturan_RW16 ;
+                                    swrl:propertyPredicate :terpicuAturan ] ;
+                            rdf:rest () ] ] ] .
+
+[] a swrl:Imp ;
+    rdfs:label "RW17 - Saudara perempuan dua orang atau lebih mendapat 2/3"@id ;
+    rdfs:comment "Sumber: KHI 182. Status: draf, perlu validasi ahli."@id ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 :var_p ;
+                    swrl:classPredicate :PerkaraWaris ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 :var_p ;
+                            swrl:argument2 :rezim_KHI ;
+                            swrl:propertyPredicate :memakaiRezim ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 :var_p ;
+                                    swrl:argument2 :nilai_ya ;
+                                    swrl:propertyPredicate :nilaiAdaSaudaraPerempuan ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                            swrl:argument1 :var_p ;
+                                            swrl:argument2 :var_n ;
+                                            swrl:propertyPredicate :jumlahSaudaraPerempuan ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:BuiltinAtom ;
+                                                    swrl:arguments ( :var_n 1 ) ;
+                                                    swrl:builtin swrlb:greaterThan ] ;
+                                            rdf:rest [ a swrl:AtomList ;
+                                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                            swrl:argument1 :var_p ;
+                                                            swrl:argument2 :nilai_tidak ;
+                                                            swrl:propertyPredicate :nilaiAdaAnak ] ;
+                                                    rdf:rest [ a swrl:AtomList ;
+                                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                                    swrl:argument1 :var_p ;
+                                                                    swrl:argument2 :nilai_tidak ;
+                                                                    swrl:propertyPredicate :nilaiAdaAyah ] ;
+                                                            rdf:rest [ a swrl:AtomList ;
+                                                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                                            swrl:argument1 :var_p ;
+                                                                            swrl:argument2 :var_a ;
+                                                                            swrl:propertyPredicate :memilikiAhliWaris ] ;
+                                                                    rdf:rest [ a swrl:AtomList ;
+                                                                            rdf:first [ a swrl:ClassAtom ;
+                                                                                    swrl:argument1 :var_a ;
+                                                                                    swrl:classPredicate :AhliWarisSaudaraPerempuan ] ;
+                                                                            rdf:rest [ a swrl:AtomList ;
+                                                                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                                                            swrl:argument1 :var_a ;
+                                                                                            swrl:argument2 :var_b ;
+                                                                                            swrl:propertyPredicate :menerimaBagian ] ;
+                                                                                    rdf:rest () ] ] ] ] ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                    swrl:argument1 :var_b ;
+                    swrl:argument2 16 ;
+                    swrl:propertyPredicate :pembilang ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 :var_b ;
+                            swrl:argument2 24 ;
+                            swrl:propertyPredicate :penyebut ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 :var_p ;
+                                    swrl:argument2 :aturan_RW17 ;
+                                    swrl:propertyPredicate :terpicuAturan ] ;
+                            rdf:rest () ] ] ] .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( :RezimKHI :RezimBW :RezimAdat ) .
+
+[] a swrl:Imp ;
+    rdfs:label "RW18 - Saudara laki-laki dan perempuan mendapat 2:1"@id ;
+    rdfs:comment "Sumber: KHI 182. Status: draf, perlu validasi ahli."@id ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 :var_p ;
+                    swrl:classPredicate :PerkaraWaris ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 :var_p ;
+                            swrl:argument2 :rezim_KHI ;
+                            swrl:propertyPredicate :memakaiRezim ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 :var_p ;
+                                    swrl:argument2 :nilai_ya ;
+                                    swrl:propertyPredicate :nilaiAdaSaudaraLakiLaki ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                            swrl:argument1 :var_p ;
+                                            swrl:argument2 :nilai_ya ;
+                                            swrl:propertyPredicate :nilaiAdaSaudaraPerempuan ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                    swrl:argument1 :var_p ;
+                                                    swrl:argument2 :nilai_tidak ;
+                                                    swrl:propertyPredicate :nilaiAdaAnak ] ;
+                                            rdf:rest [ a swrl:AtomList ;
+                                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                            swrl:argument1 :var_p ;
+                                                            swrl:argument2 :nilai_tidak ;
+                                                            swrl:propertyPredicate :nilaiAdaAyah ] ;
+                                                    rdf:rest [ a swrl:AtomList ;
+                                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                                    swrl:argument1 :var_p ;
+                                                                    swrl:argument2 :var_a1 ;
+                                                                    swrl:propertyPredicate :memilikiAhliWaris ] ;
+                                                            rdf:rest [ a swrl:AtomList ;
+                                                                    rdf:first [ a swrl:ClassAtom ;
+                                                                            swrl:argument1 :var_a1 ;
+                                                                            swrl:classPredicate :AhliWarisSaudaraLakiLaki ] ;
+                                                                    rdf:rest [ a swrl:AtomList ;
+                                                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                                                    swrl:argument1 :var_a1 ;
+                                                                                    swrl:argument2 :var_b1 ;
+                                                                                    swrl:propertyPredicate :menerimaBagian ] ;
+                                                                            rdf:rest [ a swrl:AtomList ;
+                                                                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                                                            swrl:argument1 :var_p ;
+                                                                                            swrl:argument2 :var_a2 ;
+                                                                                            swrl:propertyPredicate :memilikiAhliWaris ] ;
+                                                                                    rdf:rest [ a swrl:AtomList ;
+                                                                                            rdf:first [ a swrl:ClassAtom ;
+                                                                                                    swrl:argument1 :var_a2 ;
+                                                                                                    swrl:classPredicate :AhliWarisSaudaraPerempuan ] ;
+                                                                                            rdf:rest [ a swrl:AtomList ;
+                                                                                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                                                                            swrl:argument1 :var_a2 ;
+                                                                                                            swrl:argument2 :var_b2 ;
+                                                                                                            swrl:propertyPredicate :menerimaBagian ] ;
+                                                                                                    rdf:rest () ] ] ] ] ] ] ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                    swrl:argument1 :var_b1 ;
+                    swrl:argument2 2 ;
+                    swrl:propertyPredicate :rasioBagian ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 :var_b2 ;
+                            swrl:argument2 1 ;
+                            swrl:propertyPredicate :rasioBagian ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 :var_b1 ;
+                                    swrl:argument2 :bagian_sisa ;
+                                    swrl:propertyPredicate :jenisBagian ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                            swrl:argument1 :var_b2 ;
+                                            swrl:argument2 :bagian_sisa ;
+                                            swrl:propertyPredicate :jenisBagian ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                    swrl:argument1 :var_p ;
+                                                    swrl:argument2 :aturan_RW18 ;
+                                                    swrl:propertyPredicate :terpicuAturan ] ;
+                                            rdf:rest () ] ] ] ] ] .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( :DokumenAda :DokumenTidakAda :DokumenBelumDiketahui ) .
+
+[] a swrl:Imp ;
+    rdfs:label "RW19 - Ahli waris pengganti perlu verifikasi batas bagian"@id ;
+    rdfs:comment "Sumber: KHI 185. Status: draf, perlu validasi ahli."@id ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 :var_p ;
+                    swrl:classPredicate :PerkaraWaris ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 :var_p ;
+                            swrl:argument2 :rezim_KHI ;
+                            swrl:propertyPredicate :memakaiRezim ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 :var_p ;
+                                    swrl:argument2 :var_a ;
+                                    swrl:propertyPredicate :memilikiAhliWaris ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:ClassAtom ;
+                                            swrl:argument1 :var_a ;
+                                            swrl:classPredicate :AhliWarisPengganti ] ;
+                                    rdf:rest () ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:IndividualPropertyAtom ;
+                    swrl:argument1 :var_p ;
+                    swrl:argument2 :status_perluVerifikasi ;
+                    swrl:propertyPredicate :memilikiStatus ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 :var_p ;
+                            swrl:argument2 :aturan_RW19 ;
+                            swrl:propertyPredicate :terpicuAturan ] ;
+                    rdf:rest () ] ] .
+
+[] a swrl:Imp ;
+    rdfs:label "RW01 - Anak perempuan tunggal mendapat 1/2"@id ;
+    rdfs:comment "Sumber: KHI 176. Status: draf, perlu validasi ahli."@id ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 :var_p ;
+                    swrl:classPredicate :PerkaraWaris ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 :var_p ;
+                            swrl:argument2 :rezim_KHI ;
+                            swrl:propertyPredicate :memakaiRezim ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 :var_p ;
+                                    swrl:argument2 :nilai_ya ;
+                                    swrl:propertyPredicate :nilaiAdaAnak ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                            swrl:argument1 :var_p ;
+                                            swrl:argument2 0 ;
+                                            swrl:propertyPredicate :jumlahAnakLakiLaki ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                                    swrl:argument1 :var_p ;
+                                                    swrl:argument2 1 ;
+                                                    swrl:propertyPredicate :jumlahAnakPerempuan ] ;
+                                            rdf:rest [ a swrl:AtomList ;
+                                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                            swrl:argument1 :var_p ;
+                                                            swrl:argument2 :var_a ;
+                                                            swrl:propertyPredicate :memilikiAhliWaris ] ;
+                                                    rdf:rest [ a swrl:AtomList ;
+                                                            rdf:first [ a swrl:ClassAtom ;
+                                                                    swrl:argument1 :var_a ;
+                                                                    swrl:classPredicate :AhliWarisAnakPerempuan ] ;
+                                                            rdf:rest [ a swrl:AtomList ;
+                                                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                                            swrl:argument1 :var_a ;
+                                                                            swrl:argument2 :var_b ;
+                                                                            swrl:propertyPredicate :menerimaBagian ] ;
+                                                                    rdf:rest () ] ] ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                    swrl:argument1 :var_b ;
+                    swrl:argument2 12 ;
+                    swrl:propertyPredicate :pembilang ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 :var_b ;
+                            swrl:argument2 24 ;
+                            swrl:propertyPredicate :penyebut ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 :var_p ;
+                                    swrl:argument2 :aturan_RW01 ;
+                                    swrl:propertyPredicate :terpicuAturan ] ;
+                            rdf:rest () ] ] ] .
+
