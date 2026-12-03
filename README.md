@@ -4,9 +4,9 @@ Knowledge base dan sistem pakar untuk legalisasi dokumen: pewarisan, balik nama
 hak atas tanah, Akta Jual Beli oleh PPAT, dan surat kuasa notariil.
 
 Web memakai palet 60% parchment #F0E7D5, 30% hijau hukum #1F4D36, dan
-10% emas #B08A46: sidebar hijau hukum, latar parchment dengan sentuhan emas,
-aksen hijau, serta hero Themis/Lady Justice duotone hijau dan tipografi
-Times New Roman.
+10% emas #B08A46: navbar parchment dengan garis tipis, latar parchment
+dengan sentuhan emas, aksen hijau, serta hero Themis/Lady Justice duotone
+hijau dan tipografi Times New Roman.
 
 ## Fitur
 

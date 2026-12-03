@@ -46,7 +46,7 @@ st.set_page_config(
     page_title="NotExpert · Themis",
     page_icon="§",
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="collapsed",
 )
 
 CSS = """
@@ -59,7 +59,6 @@ CSS = """
   --line: #dccdb4;
   --line2: #c4af8f;
   --leather: #1f4d36;
-  --leather-light: #2e6b4a;
   --leather-soft: #e4ede6;
   --accent: #1f4d36;
   --accent-deep: #153726;
@@ -68,12 +67,10 @@ CSS = """
   --cream2: #e4d5bc;
   --gold: #b08a46;
   --gold-soft: #e8d6a8;
-  --brown: #153726;
   --red: #9b3b34;
   --red-soft: #f2ddd8;
   --green: #1f4d36;
   --green-deep: #153726;
-  --green-soft: #e4ede6;
   --aegean: #1f4d36;
   --aegean-soft: #e4ede6;
   --terracotta: #1f4d36;
@@ -96,67 +93,100 @@ CSS = """
   color: var(--ink);
   box-shadow: inset 0 0 0 1px rgba(176,138,70,.28);
 }
-.stApp::before {
-  content: ""; position: fixed; top: 0; left: 0; right: 0; height: 3px;
-  background: linear-gradient(90deg, var(--gold), var(--gold-soft), var(--gold));
-  z-index: 9999; pointer-events: none;
-}
 #MainMenu, footer, header[data-testid="stHeader"] { visibility: hidden; }
-[data-testid="stExpandSidebarButton"] {
-  display: flex !important; visibility: visible !important;
-  position: fixed !important; top: 10px !important; left: 10px !important;
-  z-index: 10000 !important; width: 34px !important; height: 34px !important;
-  background: var(--leather) !important; color: #ffffff !important;
-  border: 1px solid var(--gold) !important; border-radius: 0 !important;
-  align-items: center !important; justify-content: center !important;
-}
-[data-testid="stExpandSidebarButton"] svg { fill: #ffffff !important; color: #ffffff !important; }
-[data-testid="stSidebarCollapseButton"] { visibility: visible !important; }
-[data-testid="stSidebarCollapseButton"] button { color: #fff6e8 !important; }
-[data-testid="stSidebarCollapseButton"] [data-testid="stIconMaterial"],
-[data-testid="stExpandSidebarButton"] [data-testid="stIconMaterial"] { color: #fff6e8 !important; }
+[data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"],
+[data-testid="stExpandSidebarButton"], [data-testid="stSidebarCollapseButton"] { display: none !important; }
 .block-container { max-width: 1280px; padding: 0 2rem 3.5rem 2rem; }
 html, body, [class*="css"], .stMarkdown, p, div, span, label, button, input { font-family: var(--body); }
 h1, h2, h3, .display, .page-title, .hero-title, .rp-title, .why-title,
 .layanan-title, .portal-heading, .module-title { font-family: var(--display); font-weight: 700; letter-spacing: -.015em; }
 * { text-transform: none !important; }
 
-/* sidebar */
-[data-testid="stSidebar"] { background: var(--leather); border-right: 1px solid var(--gold); }
-[data-testid="stSidebar"] .block-container { padding: 1rem .9rem 1.5rem .9rem; }
-[data-testid="stSidebar"] .stButton > button {
-  background: transparent; border: none; box-shadow: none;
-  text-align: left !important; justify-content: flex-start !important;
-  color: #f4efe2; font-family: var(--body); font-size: 14.5px; font-weight: 500;
-  padding: 7px 12px; min-height: 34px; border-radius: 0;
+/* navbar */
+[data-testid="stLayoutWrapper"]:has(> .st-key-navbar) {
+  position: sticky; top: 0; z-index: 1000;
+  margin-top: -16px;
+  width: 100vw;
+  min-width: 100vw;
+  max-width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
 }
-[data-testid="stSidebar"] .stButton > button p,
-[data-testid="stSidebar"] .stButton > button div {
-  text-align: left !important; width: 100%; justify-content: flex-start !important;
+.st-key-navbar {
+  position: relative;
+  background: rgba(240,231,213,.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line2);
+  border-radius: 0 !important;
+  padding: 14px 1.5rem 12px 1.5rem;
+  margin: 0 0 24px 0;
+  box-shadow: none;
 }
-[data-testid="stSidebar"] .stButton > button[kind="primary"] p { color: var(--accent) !important; text-align: center !important; }
-[data-testid="stSidebar"] .stButton > button:hover { background: var(--leather-light); color: #fff6e8; }
-[data-testid="stSidebar"] .stButton > button[kind="primary"] { background: var(--cream); color: var(--accent); font-weight: 700; border: 1px solid var(--accent); }
-[data-testid="stSidebar"] .stButton > button[kind="primary"]:hover {
-  background: var(--cream2); color: var(--accent); border-color: var(--accent);
+.st-key-navbar [data-testid="stHorizontalBlock"] { gap: .45rem; align-items: center; }
+.st-key-navbar .stButton > button,
+.st-key-navbar [data-testid="stMenuButtonButton"] {
+  background: transparent; color: var(--ink); border: 1px solid transparent;
+  box-shadow: none; border-radius: 0; font-family: var(--mono);
+  font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  min-height: 40px; padding: 8px 12px; white-space: nowrap;
 }
-[data-testid="stSidebar"] .stButton > button[kind="primary"]:hover p { color: var(--accent) !important; }
-.side-brand { display: flex; gap: 14px; align-items: center; padding: 6px 6px 18px 6px; }
-.side-mark { width: 68px; height: 68px; background: transparent; border: none;
-  display: flex; align-items: center; justify-content: center; }
-.side-mark svg { width: 68px; height: 68px; }
-.side-word { font-family: var(--display); font-size: 31px; line-height: 1; color: #fff6e8; letter-spacing: .01em; font-weight: 800; }
-.side-sub { font-family: var(--mono); font-size: 9.5px; letter-spacing: .16em; color: #d6e5da; margin-top: 3px; }
-.side-section { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; color: #d6e5da;
-  font-weight: 600; text-transform: uppercase; margin: 17px 8px 6px 8px; padding-bottom: 6px;
-  border-bottom: 1px dotted #4e7a63; }
-.side-foot { font-family: var(--mono); font-size: 10px; color: #b7cdbd; padding: 18px 8px 0 8px; letter-spacing: .06em; }
-.st-key-sidemode .stButton > button { font-size: 12px; border: 1px solid #4e7a63; padding: 4px 6px; min-height: 28px; color: #f4efe2; }
-.st-key-sidemode .stButton > button[kind="primary"] { background: var(--cream); color: var(--accent); border-color: var(--accent); font-weight: 700; }
-.st-key-sidemode .stButton > button[kind="primary"]:hover {
-  background: var(--cream2); color: var(--accent); border-color: var(--accent);
+.st-key-navbar .stButton > button p,
+.st-key-navbar [data-testid="stMenuButtonButton"] p { color: inherit !important; }
+.st-key-navbar .stButton > button:hover,
+.st-key-navbar [data-testid="stMenuButtonButton"]:hover {
+  background: var(--leather-soft); color: var(--leather);
+  border-color: transparent;
 }
-.side-caption { font-size: 11px; color: #d6e5da; line-height: 1.45; padding: 4px 8px 2px 8px; }
+.st-key-navbar .stButton > button[kind="primary"] {
+  background: transparent; color: var(--green); border-color: transparent;
+  font-weight: 700; box-shadow: inset 0 -2px 0 var(--green);
+}
+.st-key-navbar .stButton > button[kind="primary"] p { color: var(--green) !important; }
+.st-key-navbar .stButton > button[kind="primary"]:hover {
+  background: var(--leather-soft); color: var(--leather); box-shadow: inset 0 -2px 0 var(--leather);
+}
+.st-key-navbar .stButton > button[kind="primary"]:hover p { color: var(--leather) !important; }
+.st-key-nav_start .stButton > button {
+  background: var(--gold) !important; color: #1b2a22 !important;
+  border-color: var(--gold) !important; font-weight: 700; box-shadow: none;
+}
+.st-key-nav_start .stButton > button p { color: #1b2a22 !important; }
+.st-key-nav_start .stButton > button:hover {
+  background: var(--gold-soft) !important; border-color: var(--gold-soft) !important;
+}
+.st-key-nav_start .stButton > button:hover p { color: #1b2a22 !important; }
+.st-key-navbar [data-testid="stMenuButtonButton"][kind="primary"] {
+  background: transparent; color: var(--green); border-color: transparent;
+  font-weight: 700; box-shadow: inset 0 -2px 0 var(--green);
+}
+.st-key-navbar [data-testid="stMenuButtonButton"][kind="primary"] p { color: var(--green) !important; }
+[data-testid="stMenuButtonBody"] {
+  background: var(--panel) !important; border: 1px solid var(--gold) !important;
+  box-shadow: 0 10px 24px rgba(21,55,38,.16) !important;
+}
+[data-testid="stMenuButtonBody"] * { color: var(--ink) !important; }
+[data-testid="stMenuButtonBody"] [role="menuitem"]:hover { background: var(--accent-soft) !important; }
+.nav-brand { display: flex; gap: 12px; align-items: center; transform: translateY(-8px); }
+.nav-mark { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: var(--green); }
+.nav-mark svg { width: 48px; height: 48px; }
+.nav-word { font-family: var(--display); font-size: 28px; line-height: 1; color: var(--green); letter-spacing: .01em; font-weight: 800; }
+.nav-sub { font-family: var(--mono); font-size: 9.5px; letter-spacing: .14em; color: var(--muted); margin-top: 3px; text-transform: uppercase; }
+@media (max-width: 1100px) {
+  .nav-word { font-size: 20px; }
+  .nav-sub { display: none; }
+  .nav-mark, .nav-mark svg { width: 36px; height: 36px; }
+  .nav-brand { transform: translateY(-5px); }
+  .st-key-navbar .stButton > button,
+  .st-key-navbar [data-testid="stMenuButtonButton"] {
+    font-size: 10px; padding: 6px 7px; letter-spacing: .04em;
+  }
+}
+@media (max-width: 900px) {
+  .nav-word { display: none; }
+  .nav-brand { gap: 0; transform: translateY(-4px); }
+  .st-key-nav_surat { display: none !important; }
+}
 
 /* portal bar removed */
 
@@ -173,7 +203,7 @@ h1, h2, h3, .display, .page-title, .hero-title, .rp-title, .why-title,
 .ornament, .meander { display: none; }
 
 /* hero */
-.hero-spacer { height: 64px; }
+.hero-spacer { height: 4px; }
 .hero-title { font-family: var(--display); font-size: clamp(44px, 5vw, 64px); line-height: .98;
   font-weight: 700; color: var(--ink); margin: 8px 0 14px 0; letter-spacing: -.02em; }
 .hero-title .accent { color: var(--green); }
@@ -461,66 +491,81 @@ def goto(page: str):
 
 SCALES_SVG = (
     '<svg width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">'
-    '<path d="M24 8v30M14 42h20M8 15h32" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>'
-    '<path d="M8 15l-5 11h10L8 15zM40 15l-5 11h10l-5-11z" stroke="#ffffff" stroke-width="2.2"/>'
-    '<path d="M3 26c3 4 10 4 13 0M32 26c3 4 10 4 13 0" stroke="#ffffff" stroke-width="1.8"/>'
-    '<circle cx="24" cy="8" r="2.6" fill="#ffffff"/>'
+    '<path d="M24 8v30M14 42h20M8 15h32" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>'
+    '<path d="M8 15l-5 11h10L8 15zM40 15l-5 11h10l-5-11z" stroke="currentColor" stroke-width="2.2"/>'
+    '<path d="M3 26c3 4 10 4 13 0M32 26c3 4 10 4 13 0" stroke="currentColor" stroke-width="1.8"/>'
+    '<circle cx="24" cy="8" r="2.6" fill="currentColor"/>'
     '</svg>'
 )
 
 
-def sidebar_nav():
-    with st.sidebar:
-        st.markdown(
-            f'<div class="side-brand"><div class="side-mark">{SCALES_SVG}</div>'
-            f'<div><div class="side-word">NotExpert</div>'
-            f'<div class="side-sub">Themis / Law</div></div></div>',
-            unsafe_allow_html=True)
+def top_nav():
+    page = st.session_state.page
+    with st.container(key="navbar"):
+        brand_col, nav_col, action_col = st.columns([1.5, 4.1, 2.0], vertical_alignment="center")
 
-        if st.button("Mulai kasus", key="side_start", use_container_width=True, type="primary"):
-            goto("modul:waris")
+        with brand_col:
+            st.markdown(
+                f'<div class="nav-brand"><div class="nav-mark">{SCALES_SVG}</div>'
+                f'<div><div class="nav-word">NotExpert</div>'
+                f'<div class="nav-sub">Themis / Law</div></div></div>',
+                unsafe_allow_html=True)
 
-        st.markdown('<div class="side-section">Explore</div>', unsafe_allow_html=True)
-        for label, page in [("Beranda", "beranda"), ("Portal", "portal"), ("Generator Surat", "surat")]:
-            if st.button(label, key=f"side_{page}", use_container_width=True,
-                         type="primary" if st.session_state.page == page else "secondary"):
-                goto(page)
+        with nav_col:
+            n1, n2, n3, n4, n5 = st.columns([1, 1, 1.35, 1, 1.05], vertical_alignment="center")
+            with n1:
+                if st.button("Beranda", key="nav_beranda", use_container_width=True,
+                             type="primary" if page == "beranda" else "secondary"):
+                    goto("beranda")
+            with n2:
+                if st.button("Portal", key="nav_portal", use_container_width=True,
+                             type="primary" if page == "portal" else "secondary"):
+                    goto("portal")
+            with n3:
+                if st.button("Generator Surat", key="nav_surat", use_container_width=True,
+                             type="primary" if page == "surat" else "secondary"):
+                    goto("surat")
+            with n4:
+                modul = {t["nama"]: f"modul:{t['id']}" for t in TASKS}
+                pilihan = st.menu_button(
+                    "Modul", list(modul), key="nav_modul", width="stretch",
+                    type="primary" if page.startswith("modul:") else "secondary")
+                if pilihan:
+                    goto(modul[pilihan])
+            with n5:
+                if st.session_state.mode == "pakar":
+                    resources = {"Ontologi": "ontologi", "Aturan SWRL": "aturan",
+                                 "Competency question": "cq", "Rumus & ambang": "rumus",
+                                 "Glosarium": "glosarium", "KB & formalisme": "kb"}
+                    pilihan = st.menu_button(
+                        "Resources", list(resources), key="nav_resources", width="stretch",
+                        type="primary" if page in resources.values() else "secondary")
+                    if pilihan:
+                        goto(resources[pilihan])
+                else:
+                    st.button("Resources", key="nav_resources_locked",
+                              use_container_width=True, disabled=True)
 
-        st.markdown('<div class="side-section">Modul</div>', unsafe_allow_html=True)
-        for t in TASKS:
-            if st.button(t["nama"], key=f"side_mod_{t['id']}", use_container_width=True,
-                         type="primary" if st.session_state.page == f"modul:{t['id']}" else "secondary"):
-                goto(f"modul:{t['id']}")
-
-        if st.session_state.mode == "pakar":
-            st.markdown('<div class="side-section">Resources</div>', unsafe_allow_html=True)
-            for label, page in [("Ontologi", "ontologi"), ("Aturan SWRL", "aturan"),
-                                ("Competency question", "cq"), ("Rumus & ambang", "rumus"),
-                                ("Glosarium", "glosarium"), ("KB & formalisme", "kb")]:
-                if st.button(label, key=f"side_{page}", use_container_width=True,
-                             type="primary" if st.session_state.page == page else "secondary"):
-                    goto(page)
-
-        st.markdown('<div class="side-section">Account</div>', unsafe_allow_html=True)
-        with st.container(key="sidemode"):
-            m1, m2 = st.columns(2)
-            with m1:
-                if st.button("Klien", use_container_width=True,
+        with action_col:
+            a1, a2, a3 = st.columns([1.35, .8, .8], vertical_alignment="center")
+            with a1:
+                if st.button("Mulai kasus", key="nav_start", use_container_width=True):
+                    goto("modul:waris")
+            with a2:
+                if st.button("Klien", key="nav_klien", use_container_width=True,
                              type="primary" if st.session_state.mode == "klien" else "secondary"):
                     st.session_state.mode = "klien"
                     st.session_state.page = "beranda"
                     st.rerun()
-            with m2:
-                if st.button("Pakar", use_container_width=True,
+            with a3:
+                if st.button("Pakar", key="nav_pakar", use_container_width=True,
                              type="primary" if st.session_state.mode == "pakar" else "secondary"):
                     st.session_state.mode = "pakar"
                     st.session_state.page = "beranda"
                     st.rerun()
-        st.markdown(f'<div class="side-foot">v0.1.0 · SROIQ(D)<br>{len(Rules)} aturan · LKIF</div>',
-                    unsafe_allow_html=True)
 
 
-sidebar_nav()
+top_nav()
 
 
 # ---------------------------------------------------------------- beranda

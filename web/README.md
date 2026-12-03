@@ -1,6 +1,6 @@
 # NOTEXPERT · Mother of Law
 
-UI editorial berbasis task, bukan chatbot. Palet 60% parchment #F0E7D5, 30% hijau hukum #1F4D36, dan 10% emas #B08A46: sidebar hijau hukum, latar parchment dengan sentuhan emas, aksen hijau, hero Themis duotone hijau, dan satu jenis huruf, Times New Roman. Tidak ada input percakapan bebas. Pengguna
+UI editorial berbasis task, bukan chatbot. Palet 60% parchment #F0E7D5, 30% hijau hukum #1F4D36, dan 10% emas #B08A46: navbar parchment dengan garis tipis, latar parchment dengan sentuhan emas, aksen hijau, hero Themis duotone hijau, dan satu jenis huruf, Times New Roman. Tidak ada input percakapan bebas. Pengguna
 memilih task, memuat kasus contoh, mengisi data, lalu melihat hasil penalaran.
 
 ## Jalankan
