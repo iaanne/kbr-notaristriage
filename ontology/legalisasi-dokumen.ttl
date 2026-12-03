@@ -1190,6 +1190,89 @@
     rdfs:range :NilaiFakta ;
     rdfs:label "nilai anak luar kawin"@id .
 
+:nilaiIdentitasLengkap a owl:ObjectProperty ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta ;
+    rdfs:label "nilai identitas pihak lengkap"@id ;
+    rdfs:comment "Fakta masukan untuk pemeriksaan kelengkapan identitas."@id .
+
+:nilaiDokumenDasarAda a owl:ObjectProperty ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta ;
+    rdfs:label "nilai dokumen dasar tersedia"@id ;
+    rdfs:comment "Fakta masukan tentang bukti dasar peralihan, bukan kesimpulan hukum."@id .
+
+:nilaiDataObjekCocok a owl:ObjectProperty ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta ;
+    rdfs:label "nilai data objek cocok"@id ;
+    rdfs:comment "Fakta masukan tentang kecocokan data objek yang perlu diperiksa terhadap bukti."@id .
+
+:nilaiObjekWarisan a owl:ObjectProperty ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta ;
+    rdfs:label "nilai objek berasal dari warisan"@id .
+
+:nilaiWarisanSelesai a owl:ObjectProperty ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta ;
+    rdfs:label "nilai penyelesaian hak waris"@id .
+
+:nilaiPersetujuanDiperlukan a owl:ObjectProperty ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta ;
+    rdfs:label "nilai persetujuan pasangan diperlukan"@id .
+
+:nilaiIdentitasPemberiLengkap a owl:ObjectProperty ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta ;
+    rdfs:label "nilai identitas pemberi kuasa lengkap"@id .
+
+:nilaiIdentitasPenerimaLengkap a owl:ObjectProperty ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta ;
+    rdfs:label "nilai identitas penerima kuasa lengkap"@id .
+
+:nilaiObjekKuasaJelas a owl:ObjectProperty ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta ;
+    rdfs:label "nilai objek kuasa jelas"@id .
+
+:nilaiTujuanKuasaJelas a owl:ObjectProperty ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta ;
+    rdfs:label "nilai tujuan kuasa jelas"@id .
+
+:nilaiMasaBerlakuJelas a owl:ObjectProperty ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta ;
+    rdfs:label "nilai masa berlaku kuasa jelas"@id .
+
+:nilaiPPATDipastikan a owl:ObjectProperty ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta ;
+    rdfs:label "nilai kewenangan PPAT dipastikan"@id .
+
+:nilaiKeluaranSebelumnyaTersedia a owl:ObjectProperty ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta ;
+    rdfs:label "nilai keluaran tahap sebelumnya tersedia"@id .
+
+:nilaiPerkaraSama a owl:ObjectProperty ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta ;
+    rdfs:label "nilai layanan merujuk perkara sama"@id .
+
+:nilaiHubunganLayananDiketahui a owl:ObjectProperty ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta ;
+    rdfs:label "nilai hubungan antar layanan diketahui"@id .
+
+:nilaiLayananCukupDipilih a owl:ObjectProperty ;
+    rdfs:domain :Perkara ;
+    rdfs:range :NilaiFakta ;
+    rdfs:label "nilai layanan terkait cukup dipilih"@id .
+
 :terkaitAturan a owl:ObjectProperty , owl:TransitiveProperty ;
     rdfs:domain :Aturan ;
     rdfs:range :Aturan ;
@@ -1484,6 +1567,8 @@ dcterms:license a owl:AnnotationProperty .
 :peringatan_kuasaPengalihan a owl:NamedIndividual , :Peringatan .
 :peringatan_aktaBukanPPAT a owl:NamedIndividual , :Peringatan .
 :peringatan_aturanDraf a owl:NamedIndividual , :Peringatan .
+:peringatan_klasifikasiSaudara a owl:NamedIndividual , :Peringatan ;
+    rdfs:label "Klasifikasi seluruh saudara belum lengkap"@id .
 
 ### Objek hukum
 :objek_tanah1 a owl:NamedIndividual , :BidangTanah ;
@@ -1723,7 +1808,7 @@ dcterms:license a owl:AnnotationProperty .
 
 
 #################################################################
-# R-BOX: 100 aturan SWRL
+# R-BOX: 200 aturan SWRL
 #################################################################
 
 
@@ -1902,17 +1987,17 @@ dcterms:license a owl:AnnotationProperty .
 
 
 
-### RW04 Ayah mendapat 1/3 bila tidak ada anak
+### RW04 Ayah tanpa keturunan ditandai sebagai penerima sisa, bukan bagian tetap
 
 :aturan_RW04 a owl:NamedIndividual , :AturanWaris ;
     :kodeAturan "RW04" ;
     :sumberPasal "KHI 177" ;
     :statusValidasi "draf" ;
-    rdfs:label "RW04 - Ayah mendapat 1/3 bila tidak ada anak"@id .
+    rdfs:label "RW04 - Ayah tanpa keturunan ditandai sebagai penerima sisa, bukan bagian tetap"@id .
 
 [ a swrl:Imp ;
-    rdfs:label "RW04 - Ayah mendapat 1/3 bila tidak ada anak"@id ;
-    rdfs:comment "Sumber: KHI 177. Status: draf, perlu validasi ahli."@id ;
+    rdfs:label "RW04 - Ayah tanpa keturunan ditandai sebagai penerima sisa, bukan bagian tetap"@id ;
+    rdfs:comment "KHI 177 tidak menetapkan angka 1/3 sebagai bagian tetap untuk kondisi ini. Nilai sisa dihitung dari komposisi ahli waris. Status draf."@id ;
     swrl:body [ a swrl:AtomList ;
         rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraWaris ; swrl:argument1 :var_p ] ;
         rdf:rest [ a swrl:AtomList ;
@@ -1929,12 +2014,10 @@ dcterms:license a owl:AnnotationProperty .
         rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :menerimaBagian ; swrl:argument1 :var_a ; swrl:argument2 :var_b ] ;
         rdf:rest rdf:nil ] ] ] ] ] ] ] ;
     swrl:head [ a swrl:AtomList ;
-        rdf:first [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :pembilang ; swrl:argument1 :var_b ; swrl:argument2 "8"^^xsd:integer ] ;
-        rdf:rest [ a swrl:AtomList ;
-        rdf:first [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :penyebut ; swrl:argument1 :var_b ; swrl:argument2 "24"^^xsd:integer ] ;
+        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :jenisBagian ; swrl:argument1 :var_b ; swrl:argument2 :bagian_sisa ] ;
         rdf:rest [ a swrl:AtomList ;
         rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RW04 ] ;
-        rdf:rest rdf:nil ] ] ] ] .
+        rdf:rest rdf:nil ] ] ] .
 
 
 
@@ -2050,17 +2133,17 @@ dcterms:license a owl:AnnotationProperty .
 
 
 
-### RW08 Ibu mendapat 1/3 bila tidak ada anak dan kurang dari dua saudara
+### RW08 Jumlah saudara seibu kurang dari dua belum membuktikan total saudara
 
 :aturan_RW08 a owl:NamedIndividual , :AturanWaris ;
     :kodeAturan "RW08" ;
     :sumberPasal "KHI 178 ayat (1)" ;
     :statusValidasi "draf" ;
-    rdfs:label "RW08 - Ibu mendapat 1/3 bila tidak ada anak dan kurang dari dua saudara"@id .
+    rdfs:label "RW08 - Jumlah saudara seibu kurang dari dua belum membuktikan total saudara"@id .
 
 [ a swrl:Imp ;
-    rdfs:label "RW08 - Ibu mendapat 1/3 bila tidak ada anak dan kurang dari dua saudara"@id ;
-    rdfs:comment "Sumber: KHI 178 ayat (1). Status: draf, perlu validasi ahli."@id ;
+    rdfs:label "RW08 - Jumlah saudara seibu kurang dari dua belum membuktikan total saudara"@id ;
+    rdfs:comment "Klasifikasi jumlah seluruh saudara belum lengkap; jangan tetapkan bagian ibu dari jumlah saudara seibu saja. Status draf."@id ;
     swrl:body [ a swrl:AtomList ;
         rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraWaris ; swrl:argument1 :var_p ] ;
         rdf:rest [ a swrl:AtomList ;
@@ -2081,9 +2164,9 @@ dcterms:license a owl:AnnotationProperty .
         rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :menerimaBagian ; swrl:argument1 :var_a ; swrl:argument2 :var_b ] ;
         rdf:rest rdf:nil ] ] ] ] ] ] ] ] ] ;
     swrl:head [ a swrl:AtomList ;
-        rdf:first [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :pembilang ; swrl:argument1 :var_b ; swrl:argument2 "8"^^xsd:integer ] ;
+        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ;
         rdf:rest [ a swrl:AtomList ;
-        rdf:first [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :penyebut ; swrl:argument1 :var_b ; swrl:argument2 "24"^^xsd:integer ] ;
+        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :menghasilkanKeluaran ; swrl:argument1 :var_p ; swrl:argument2 :peringatan_klasifikasiSaudara ] ;
         rdf:rest [ a swrl:AtomList ;
         rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RW08 ] ;
         rdf:rest rdf:nil ] ] ] ] .
@@ -3170,17 +3253,17 @@ dcterms:license a owl:AnnotationProperty .
 
 
 
-### RT05 Wasiat wajibah anak angkat paling banyak sepertiga
+### RT05 Wasiat wajibah anak angkat perlu penetapan nilai, batas bukan nilai otomatis
 
 :aturan_RT05 a owl:NamedIndividual , :AturanWaris ;
     :kodeAturan "RT05" ;
     :sumberPasal "KHI 209 ayat (1)" ;
     :statusValidasi "draf" ;
-    rdfs:label "RT05 - Wasiat wajibah anak angkat paling banyak sepertiga"@id .
+    rdfs:label "RT05 - Wasiat wajibah anak angkat perlu penetapan nilai, batas bukan nilai otomatis"@id .
 
 [ a swrl:Imp ;
-    rdfs:label "RT05 - Wasiat wajibah anak angkat paling banyak sepertiga"@id ;
-    rdfs:comment "Sumber: KHI 209 ayat (1). Status: draf, perlu validasi ahli."@id ;
+    rdfs:label "RT05 - Wasiat wajibah anak angkat perlu penetapan nilai, batas bukan nilai otomatis"@id ;
+    rdfs:comment "KHI 209 ayat (1) memuat batas maksimum; aturan ini tidak menetapkan nilai otomatis. Status draf."@id ;
     swrl:body [ a swrl:AtomList ;
         rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraWaris ; swrl:argument1 :var_p ] ;
         rdf:rest [ a swrl:AtomList ;
@@ -3189,24 +3272,24 @@ dcterms:license a owl:AnnotationProperty .
         rdf:first [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :batasWasiat ; swrl:argument1 :var_p ; swrl:argument2 :var_bw ] ;
         rdf:rest rdf:nil ] ] ] ;
     swrl:head [ a swrl:AtomList ;
-        rdf:first [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :nilaiWasiatBerlaku ; swrl:argument1 :var_p ; swrl:argument2 :var_bw ] ;
+        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ;
         rdf:rest [ a swrl:AtomList ;
         rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RT05 ] ;
         rdf:rest rdf:nil ] ] ] .
 
 
 
-### RT06 Wasiat wajibah orang tua angkat paling banyak sepertiga
+### RT06 Wasiat wajibah orang tua angkat perlu penetapan nilai, batas bukan nilai otomatis
 
 :aturan_RT06 a owl:NamedIndividual , :AturanWaris ;
     :kodeAturan "RT06" ;
     :sumberPasal "KHI 209 ayat (2)" ;
     :statusValidasi "draf" ;
-    rdfs:label "RT06 - Wasiat wajibah orang tua angkat paling banyak sepertiga"@id .
+    rdfs:label "RT06 - Wasiat wajibah orang tua angkat perlu penetapan nilai, batas bukan nilai otomatis"@id .
 
 [ a swrl:Imp ;
-    rdfs:label "RT06 - Wasiat wajibah orang tua angkat paling banyak sepertiga"@id ;
-    rdfs:comment "Sumber: KHI 209 ayat (2). Status: draf, perlu validasi ahli."@id ;
+    rdfs:label "RT06 - Wasiat wajibah orang tua angkat perlu penetapan nilai, batas bukan nilai otomatis"@id ;
+    rdfs:comment "KHI 209 ayat (2) memuat batas maksimum; aturan ini tidak menetapkan nilai otomatis. Status draf."@id ;
     swrl:body [ a swrl:AtomList ;
         rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraWaris ; swrl:argument1 :var_p ] ;
         rdf:rest [ a swrl:AtomList ;
@@ -3215,7 +3298,7 @@ dcterms:license a owl:AnnotationProperty .
         rdf:first [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :batasWasiat ; swrl:argument1 :var_p ; swrl:argument2 :var_bw ] ;
         rdf:rest rdf:nil ] ] ] ;
     swrl:head [ a swrl:AtomList ;
-        rdf:first [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :nilaiWasiatBerlaku ; swrl:argument1 :var_p ; swrl:argument2 :var_bw ] ;
+        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ;
         rdf:rest [ a swrl:AtomList ;
         rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RT06 ] ;
         rdf:rest rdf:nil ] ] ] .
@@ -3444,22 +3527,26 @@ dcterms:license a owl:AnnotationProperty .
 
 
 
-### RS08 Fakta lengkap, perkara siap diperiksa profesional
+### RS08 Fakta dan dokumen lengkap tanpa sengketa, siap untuk tinjauan profesional
 
 :aturan_RS08 a owl:NamedIndividual , :AturanWaris ;
     :kodeAturan "RS08" ;
     :sumberPasal "kebijakan sistem" ;
     :statusValidasi "draf" ;
-    rdfs:label "RS08 - Fakta lengkap, perkara siap diperiksa profesional"@id .
+    rdfs:label "RS08 - Fakta dan dokumen lengkap tanpa sengketa, siap untuk tinjauan profesional"@id .
 
 [ a swrl:Imp ;
-    rdfs:label "RS08 - Fakta lengkap, perkara siap diperiksa profesional"@id ;
+    rdfs:label "RS08 - Fakta dan dokumen lengkap tanpa sengketa, siap untuk tinjauan profesional"@id ;
     rdfs:comment "Sumber: kebijakan sistem. Status: draf, perlu validasi ahli."@id ;
     swrl:body [ a swrl:AtomList ;
         rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraWaris ; swrl:argument1 :var_p ] ;
         rdf:rest [ a swrl:AtomList ;
         rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiFaktaLengkap ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ;
-        rdf:rest rdf:nil ] ] ;
+        rdf:rest [ a swrl:AtomList ;
+        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiDokumenLengkap ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ;
+        rdf:rest [ a swrl:AtomList ;
+        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiAdaSengketa ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ;
+        rdf:rest rdf:nil ] ] ] ] ;
     swrl:head [ a swrl:AtomList ;
         rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_siapDiperiksaProfesional ] ;
         rdf:rest [ a swrl:AtomList ;
@@ -3662,16 +3749,16 @@ dcterms:license a owl:AnnotationProperty .
 
 
 
-### RB09 Sertifikat belum ada, tandai perlu verifikasi
+### RB09 Sertifikat belum ada, dokumen belum lengkap
 
 :aturan_RB09 a owl:NamedIndividual , :AturanDokumen ;
     :kodeAturan "RB09" ;
     :sumberPasal "PP 24/1997" ;
     :statusValidasi "draf" ;
-    rdfs:label "RB09 - Sertifikat belum ada, tandai perlu verifikasi"@id .
+    rdfs:label "RB09 - Sertifikat belum ada, dokumen belum lengkap"@id .
 
 [ a swrl:Imp ;
-    rdfs:label "RB09 - Sertifikat belum ada, tandai perlu verifikasi"@id ;
+    rdfs:label "RB09 - Sertifikat belum ada, dokumen belum lengkap"@id ;
     rdfs:comment "Sumber: PP 24/1997. Status: draf, perlu validasi ahli."@id ;
     swrl:body [ a swrl:AtomList ;
         rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraBalikNama ; swrl:argument1 :var_p ] ;
@@ -3679,7 +3766,7 @@ dcterms:license a owl:AnnotationProperty .
         rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiSertifikatAda ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ;
         rdf:rest rdf:nil ] ] ;
     swrl:head [ a swrl:AtomList ;
-        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ;
+        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_dokumenBelumLengkap ] ;
         rdf:rest [ a swrl:AtomList ;
         rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :membutuhkanDokumen ; swrl:argument1 :var_p ; swrl:argument2 :dok_sertifikat ] ;
         rdf:rest [ a swrl:AtomList ;
@@ -3808,17 +3895,17 @@ dcterms:license a owl:AnnotationProperty .
 
 
 
-### RB15 Dokumen dan pajak lengkap, siap ke Kantor Pertanahan
+### RB15 Dokumen lengkap dan hambatan diketahui, siap untuk tinjauan Kantor Pertanahan
 
 :aturan_RB15 a owl:NamedIndividual , :AturanDokumen ;
     :kodeAturan "RB15" ;
     :sumberPasal "PP 24/1997" ;
     :statusValidasi "draf" ;
-    rdfs:label "RB15 - Dokumen dan pajak lengkap, siap ke Kantor Pertanahan"@id .
+    rdfs:label "RB15 - Dokumen lengkap dan hambatan diketahui, siap untuk tinjauan Kantor Pertanahan"@id .
 
 [ a swrl:Imp ;
-    rdfs:label "RB15 - Dokumen dan pajak lengkap, siap ke Kantor Pertanahan"@id ;
-    rdfs:comment "Sumber: PP 24/1997. Status: draf, perlu validasi ahli."@id ;
+    rdfs:label "RB15 - Dokumen lengkap dan hambatan diketahui, siap untuk tinjauan Kantor Pertanahan"@id ;
+    rdfs:comment "Hasil hanya gerbang pemeriksaan awal dan bukan keputusan pendaftaran hak. Status draf."@id ;
     swrl:body [ a swrl:AtomList ;
         rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraBalikNama ; swrl:argument1 :var_p ] ;
         rdf:rest [ a swrl:AtomList ;
@@ -3827,7 +3914,19 @@ dcterms:license a owl:AnnotationProperty .
         rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiPajakLengkap ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ;
         rdf:rest [ a swrl:AtomList ;
         rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiSertifikatAda ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ;
-        rdf:rest rdf:nil ] ] ] ] ;
+        rdf:rest [ a swrl:AtomList ;
+        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiIdentitasLengkap ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ;
+        rdf:rest [ a swrl:AtomList ;
+        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiDokumenDasarAda ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ;
+        rdf:rest [ a swrl:AtomList ;
+        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiDataObjekCocok ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ;
+        rdf:rest [ a swrl:AtomList ;
+        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiBlokirSita ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ;
+        rdf:rest [ a swrl:AtomList ;
+        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiAdaSengketa ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ;
+        rdf:rest [ a swrl:AtomList ;
+        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiObjekWarisan ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ;
+        rdf:rest rdf:nil ] ] ] ] ] ] ] ] ] ] ;
     swrl:head [ a swrl:AtomList ;
         rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_siapDiperiksaProfesional ] ;
         rdf:rest [ a swrl:AtomList ;
@@ -3862,16 +3961,16 @@ dcterms:license a owl:AnnotationProperty .
 
 
 
-### RJ02 Penjual bukan pemilik, tandai perlu verifikasi
+### RJ02 Penjual bukan pemilik terdaftar, rujuk profesional
 
 :aturan_RJ02 a owl:NamedIndividual , :AturanDokumen ;
     :kodeAturan "RJ02" ;
     :sumberPasal "KUHPerdata, PP 24/1997" ;
     :statusValidasi "draf" ;
-    rdfs:label "RJ02 - Penjual bukan pemilik, tandai perlu verifikasi"@id .
+    rdfs:label "RJ02 - Penjual bukan pemilik terdaftar, rujuk profesional"@id .
 
 [ a swrl:Imp ;
-    rdfs:label "RJ02 - Penjual bukan pemilik, tandai perlu verifikasi"@id ;
+    rdfs:label "RJ02 - Penjual bukan pemilik terdaftar, rujuk profesional"@id ;
     rdfs:comment "Sumber: KUHPerdata, PP 24/1997. Status: draf, perlu validasi ahli."@id ;
     swrl:body [ a swrl:AtomList ;
         rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraAJB ; swrl:argument1 :var_p ] ;
@@ -3879,23 +3978,23 @@ dcterms:license a owl:AnnotationProperty .
         rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiPenjualPemilik ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ;
         rdf:rest rdf:nil ] ] ;
     swrl:head [ a swrl:AtomList ;
-        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ;
+        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_rujukProfesional ] ;
         rdf:rest [ a swrl:AtomList ;
         rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RJ02 ] ;
         rdf:rest rdf:nil ] ] ] .
 
 
 
-### RJ03 Sertifikat belum ada, tandai perlu verifikasi
+### RJ03 Sertifikat belum ada, dokumen belum lengkap
 
 :aturan_RJ03 a owl:NamedIndividual , :AturanDokumen ;
     :kodeAturan "RJ03" ;
     :sumberPasal "PP 24/1997" ;
     :statusValidasi "draf" ;
-    rdfs:label "RJ03 - Sertifikat belum ada, tandai perlu verifikasi"@id .
+    rdfs:label "RJ03 - Sertifikat belum ada, dokumen belum lengkap"@id .
 
 [ a swrl:Imp ;
-    rdfs:label "RJ03 - Sertifikat belum ada, tandai perlu verifikasi"@id ;
+    rdfs:label "RJ03 - Sertifikat belum ada, dokumen belum lengkap"@id ;
     rdfs:comment "Sumber: PP 24/1997. Status: draf, perlu validasi ahli."@id ;
     swrl:body [ a swrl:AtomList ;
         rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraAJB ; swrl:argument1 :var_p ] ;
@@ -3903,7 +4002,7 @@ dcterms:license a owl:AnnotationProperty .
         rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiSertifikatAda ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ;
         rdf:rest rdf:nil ] ] ;
     swrl:head [ a swrl:AtomList ;
-        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ;
+        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_dokumenBelumLengkap ] ;
         rdf:rest [ a swrl:AtomList ;
         rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RJ03 ] ;
         rdf:rest rdf:nil ] ] ] .
@@ -4030,17 +4129,17 @@ dcterms:license a owl:AnnotationProperty .
 
 
 
-### RJ09 Syarat AJB lengkap, siap diperiksa PPAT
+### RJ09 Data dasar AJB lengkap dan risiko tersaring, siap untuk tinjauan PPAT
 
 :aturan_RJ09 a owl:NamedIndividual , :AturanDokumen ;
     :kodeAturan "RJ09" ;
     :sumberPasal "PP 24/1997" ;
     :statusValidasi "draf" ;
-    rdfs:label "RJ09 - Syarat AJB lengkap, siap diperiksa PPAT"@id .
+    rdfs:label "RJ09 - Data dasar AJB lengkap dan risiko tersaring, siap untuk tinjauan PPAT"@id .
 
 [ a swrl:Imp ;
-    rdfs:label "RJ09 - Syarat AJB lengkap, siap diperiksa PPAT"@id ;
-    rdfs:comment "Sumber: PP 24/1997. Status: draf, perlu validasi ahli."@id ;
+    rdfs:label "RJ09 - Data dasar AJB lengkap dan risiko tersaring, siap untuk tinjauan PPAT"@id ;
+    rdfs:comment "Aturan penyaringan sistem, bukan penetapan bahwa AJB sah atau dapat dibuat. Status draf."@id ;
     swrl:body [ a swrl:AtomList ;
         rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraAJB ; swrl:argument1 :var_p ] ;
         rdf:rest [ a swrl:AtomList ;
@@ -4051,7 +4150,19 @@ dcterms:license a owl:AnnotationProperty .
         rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiPajakLengkap ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ;
         rdf:rest [ a swrl:AtomList ;
         rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiObjekSengketa ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ;
-        rdf:rest rdf:nil ] ] ] ] ] ;
+        rdf:rest [ a swrl:AtomList ;
+        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiPenjualPemilik ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ;
+        rdf:rest [ a swrl:AtomList ;
+        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiDataObjekCocok ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ;
+        rdf:rest [ a swrl:AtomList ;
+        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiObjekWarisan ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ;
+        rdf:rest [ a swrl:AtomList ;
+        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiPersetujuanDiperlukan ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ;
+        rdf:rest [ a swrl:AtomList ;
+        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiPPATDipastikan ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ;
+        rdf:rest [ a swrl:AtomList ;
+        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiBlokirSita ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ;
+        rdf:rest rdf:nil ] ] ] ] ] ] ] ] ] ] ] ;
     swrl:head [ a swrl:AtomList ;
         rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_siapDiperiksaProfesional ] ;
         rdf:rest [ a swrl:AtomList ;
@@ -4062,24 +4173,24 @@ dcterms:license a owl:AnnotationProperty .
 
 
 
-### RJ10 Dokumen AJB lengkap, siap diperiksa PPAT
+### RJ10 Dokumen AJB belum diketahui, minta verifikasi
 
 :aturan_RJ10 a owl:NamedIndividual , :AturanDokumen ;
     :kodeAturan "RJ10" ;
     :sumberPasal "PP 24/1997" ;
     :statusValidasi "draf" ;
-    rdfs:label "RJ10 - Dokumen AJB lengkap, siap diperiksa PPAT"@id .
+    rdfs:label "RJ10 - Dokumen AJB belum diketahui, minta verifikasi"@id .
 
 [ a swrl:Imp ;
-    rdfs:label "RJ10 - Dokumen AJB lengkap, siap diperiksa PPAT"@id ;
-    rdfs:comment "Sumber: PP 24/1997. Status: draf, perlu validasi ahli."@id ;
+    rdfs:label "RJ10 - Dokumen AJB belum diketahui, minta verifikasi"@id ;
+    rdfs:comment "Status dokumen yang tidak diketahui tidak boleh dianggap lengkap. Status draf."@id ;
     swrl:body [ a swrl:AtomList ;
         rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraAJB ; swrl:argument1 :var_p ] ;
         rdf:rest [ a swrl:AtomList ;
-        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiDokumenLengkap ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ;
+        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiDokumenLengkap ; swrl:argument1 :var_p ; swrl:argument2 :nilai_belumDiketahui ] ;
         rdf:rest rdf:nil ] ] ;
     swrl:head [ a swrl:AtomList ;
-        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_siapDiperiksaProfesional ] ;
+        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ;
         rdf:rest [ a swrl:AtomList ;
         rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RJ10 ] ;
         rdf:rest rdf:nil ] ] ] .
@@ -4408,24 +4519,26 @@ dcterms:license a owl:AnnotationProperty .
 
 
 
-### RO06 Fakta lengkap membuat perkara siap diperiksa profesional
+### RO06 Fakta lengkap tetapi dokumen belum diketahui, perlu verifikasi
 
 :aturan_RO06 a owl:NamedIndividual , :AturanStatus ;
     :kodeAturan "RO06" ;
     :sumberPasal "kebijakan sistem" ;
     :statusValidasi "draf" ;
-    rdfs:label "RO06 - Fakta lengkap membuat perkara siap diperiksa profesional"@id .
+    rdfs:label "RO06 - Fakta lengkap tetapi dokumen belum diketahui, perlu verifikasi"@id .
 
 [ a swrl:Imp ;
-    rdfs:label "RO06 - Fakta lengkap membuat perkara siap diperiksa profesional"@id ;
+    rdfs:label "RO06 - Fakta lengkap tetapi dokumen belum diketahui, perlu verifikasi"@id ;
     rdfs:comment "Sumber: kebijakan sistem. Status: draf, perlu validasi ahli."@id ;
     swrl:body [ a swrl:AtomList ;
         rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :Perkara ; swrl:argument1 :var_p ] ;
         rdf:rest [ a swrl:AtomList ;
         rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiFaktaLengkap ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ;
-        rdf:rest rdf:nil ] ] ;
+        rdf:rest [ a swrl:AtomList ;
+        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiDokumenLengkap ; swrl:argument1 :var_p ; swrl:argument2 :nilai_belumDiketahui ] ;
+        rdf:rest rdf:nil ] ] ] ;
     swrl:head [ a swrl:AtomList ;
-        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_siapDiperiksaProfesional ] ;
+        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ;
         rdf:rest [ a swrl:AtomList ;
         rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RO06 ] ;
         rdf:rest rdf:nil ] ] ] .
@@ -4601,3 +4714,1415 @@ dcterms:license a owl:AnnotationProperty .
         rdf:rest rdf:nil ] ] ] .
 
 
+### R-BOX: tambahan 100 aturan pemeriksaan bertahap
+
+
+### RW20 - Rezim belum dipilih, tahan perhitungan
+
+:aturan_RW20 a owl:NamedIndividual , :AturanWaris ;
+    :kodeAturan "RW20" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RW20 - Rezim belum dipilih, tahan perhitungan"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RW20 - Rezim belum dipilih, tahan perhitungan"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraWaris ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiRezimDipilih ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RW20 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RW21 - Perhitungan KHI tidak digunakan untuk rezim KUHPerdata
+
+:aturan_RW21 a owl:NamedIndividual , :AturanWaris ;
+    :kodeAturan "RW21" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RW21 - Perhitungan KHI tidak digunakan untuk rezim KUHPerdata"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RW21 - Perhitungan KHI tidak digunakan untuk rezim KUHPerdata"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraWaris ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memakaiRezim ; swrl:argument1 :var_p ; swrl:argument2 :rezim_BW ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RW21 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RW22 - Perhitungan KHI tidak digunakan untuk hukum adat
+
+:aturan_RW22 a owl:NamedIndividual , :AturanWaris ;
+    :kodeAturan "RW22" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RW22 - Perhitungan KHI tidak digunakan untuk hukum adat"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RW22 - Perhitungan KHI tidak digunakan untuk hukum adat"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraWaris ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memakaiRezim ; swrl:argument1 :var_p ; swrl:argument2 :rezim_adat ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_rujukProfesional ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RW22 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RW23 - Data pasangan bertentangan, suami dan janda tercatat bersama
+
+:aturan_RW23 a owl:NamedIndividual , :AturanWaris ;
+    :kodeAturan "RW23" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RW23 - Data pasangan bertentangan, suami dan janda tercatat bersama"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RW23 - Data pasangan bertentangan, suami dan janda tercatat bersama"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraWaris ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiAdaDuda ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiAdaJanda ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ; rdf:rest rdf:nil ] ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RW23 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RW24 - Ahli waris pengganti berada di luar lingkup hitung otomatis
+
+:aturan_RW24 a owl:NamedIndividual , :AturanWaris ;
+    :kodeAturan "RW24" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RW24 - Ahli waris pengganti berada di luar lingkup hitung otomatis"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RW24 - Ahli waris pengganti berada di luar lingkup hitung otomatis"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraWaris ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiAdaAhliWarisPengganti ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RW24 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RW25 - Saudara seibu perlu klasifikasi dan hitung khusus
+
+:aturan_RW25 a owl:NamedIndividual , :AturanWaris ;
+    :kodeAturan "RW25" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RW25 - Saudara seibu perlu klasifikasi dan hitung khusus"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RW25 - Saudara seibu perlu klasifikasi dan hitung khusus"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraWaris ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiAdaSaudaraSeibu ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RW25 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RW26 - Saudara kandung perlu klasifikasi dan hitung khusus
+
+:aturan_RW26 a owl:NamedIndividual , :AturanWaris ;
+    :kodeAturan "RW26" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RW26 - Saudara kandung perlu klasifikasi dan hitung khusus"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RW26 - Saudara kandung perlu klasifikasi dan hitung khusus"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraWaris ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiAdaSaudaraKandung ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RW26 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RW27 - Saudara seayah perlu klasifikasi dan hitung khusus
+
+:aturan_RW27 a owl:NamedIndividual , :AturanWaris ;
+    :kodeAturan "RW27" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RW27 - Saudara seayah perlu klasifikasi dan hitung khusus"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RW27 - Saudara seayah perlu klasifikasi dan hitung khusus"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraWaris ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiAdaSaudaraSeayah ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RW27 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RW28 - Dugaan penghalang waris harus diperiksa profesional
+
+:aturan_RW28 a owl:NamedIndividual , :AturanWaris ;
+    :kodeAturan "RW28" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RW28 - Dugaan penghalang waris harus diperiksa profesional"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RW28 - Dugaan penghalang waris harus diperiksa profesional"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraWaris ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiPembunuhPewaris ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RW28 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RW29 - Perbedaan agama memerlukan pemeriksaan hukum
+
+:aturan_RW29 a owl:NamedIndividual , :AturanWaris ;
+    :kodeAturan "RW29" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RW29 - Perbedaan agama memerlukan pemeriksaan hukum"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RW29 - Perbedaan agama memerlukan pemeriksaan hukum"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraWaris ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiBedaAgama ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RW29 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RW30 - Status anak luar kawin memerlukan pemeriksaan hukum khusus
+
+:aturan_RW30 a owl:NamedIndividual , :AturanWaris ;
+    :kodeAturan "RW30" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RW30 - Status anak luar kawin memerlukan pemeriksaan hukum khusus"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RW30 - Status anak luar kawin memerlukan pemeriksaan hukum khusus"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraWaris ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiAnakLuarKawin ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RW30 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RW31 - Klasifikasi saudara tidak cukup untuk menetapkan bagian ibu
+
+:aturan_RW31 a owl:NamedIndividual , :AturanWaris ;
+    :kodeAturan "RW31" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RW31 - Klasifikasi saudara tidak cukup untuk menetapkan bagian ibu"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RW31 - Klasifikasi saudara tidak cukup untuk menetapkan bagian ibu"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraWaris ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiAdaIbu ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiAdaAnak ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :jumlahSaudaraSeibu ; swrl:argument1 :var_p ; swrl:argument2 :var_n ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:BuiltinAtom ; swrl:builtin swrlb:lessThan ; swrl:arguments ( :var_n "2"^^xsd:integer ) ] ; rdf:rest rdf:nil ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :menghasilkanKeluaran ; swrl:argument1 :var_p ; swrl:argument2 :peringatan_klasifikasiSaudara ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RW31 ] ; rdf:rest rdf:nil ] ] ] ] .
+
+### RT09 - Nilai harta kotor negatif perlu koreksi sumber data
+
+:aturan_RT09 a owl:NamedIndividual , :AturanWaris ;
+    :kodeAturan "RT09" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RT09 - Nilai harta kotor negatif perlu koreksi sumber data"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RT09 - Nilai harta kotor negatif perlu koreksi sumber data"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraWaris ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :hartaKotor ; swrl:argument1 :var_p ; swrl:argument2 :var_x ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:BuiltinAtom ; swrl:builtin swrlb:lessThan ; swrl:arguments ( :var_x "0"^^xsd:decimal ) ] ; rdf:rest rdf:nil ] ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RT09 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RT10 - Biaya jenazah negatif perlu koreksi sumber data
+
+:aturan_RT10 a owl:NamedIndividual , :AturanWaris ;
+    :kodeAturan "RT10" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RT10 - Biaya jenazah negatif perlu koreksi sumber data"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RT10 - Biaya jenazah negatif perlu koreksi sumber data"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraWaris ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :biayaJenazah ; swrl:argument1 :var_p ; swrl:argument2 :var_x ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:BuiltinAtom ; swrl:builtin swrlb:lessThan ; swrl:arguments ( :var_x "0"^^xsd:decimal ) ] ; rdf:rest rdf:nil ] ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RT10 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RT11 - Utang negatif perlu koreksi sumber data
+
+:aturan_RT11 a owl:NamedIndividual , :AturanWaris ;
+    :kodeAturan "RT11" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RT11 - Utang negatif perlu koreksi sumber data"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RT11 - Utang negatif perlu koreksi sumber data"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraWaris ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :hutangPewaris ; swrl:argument1 :var_p ; swrl:argument2 :var_x ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:BuiltinAtom ; swrl:builtin swrlb:lessThan ; swrl:arguments ( :var_x "0"^^xsd:decimal ) ] ; rdf:rest rdf:nil ] ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RT11 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RT12 - Nilai wasiat negatif perlu koreksi sumber data
+
+:aturan_RT12 a owl:NamedIndividual , :AturanWaris ;
+    :kodeAturan "RT12" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RT12 - Nilai wasiat negatif perlu koreksi sumber data"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RT12 - Nilai wasiat negatif perlu koreksi sumber data"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraWaris ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :nilaiWasiat ; swrl:argument1 :var_p ; swrl:argument2 :var_x ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:BuiltinAtom ; swrl:builtin swrlb:lessThan ; swrl:arguments ( :var_x "0"^^xsd:decimal ) ] ; rdf:rest rdf:nil ] ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RT12 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RT13 - Tirkah negatif setelah biaya dan utang, tahan pembagian
+
+:aturan_RT13 a owl:NamedIndividual , :AturanWaris ;
+    :kodeAturan "RT13" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RT13 - Tirkah negatif setelah biaya dan utang, tahan pembagian"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RT13 - Tirkah negatif setelah biaya dan utang, tahan pembagian"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraWaris ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :hartaKotor ; swrl:argument1 :var_p ; swrl:argument2 :var_h ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :biayaJenazah ; swrl:argument1 :var_p ; swrl:argument2 :var_bj ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :hutangPewaris ; swrl:argument1 :var_p ; swrl:argument2 :var_hw ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:BuiltinAtom ; swrl:builtin swrlb:subtract ; swrl:arguments ( :var_t :var_h :var_bj ) ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:BuiltinAtom ; swrl:builtin swrlb:subtract ; swrl:arguments ( :var_tb :var_t :var_hw ) ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:BuiltinAtom ; swrl:builtin swrlb:lessThan ; swrl:arguments ( :var_tb "0"^^xsd:decimal ) ] ; rdf:rest rdf:nil ] ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RT13 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RT14 - Nilai harta belum dinilai, jangan hitung nominal bagian
+
+:aturan_RT14 a owl:NamedIndividual , :AturanWaris ;
+    :kodeAturan "RT14" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RT14 - Nilai harta belum dinilai, jangan hitung nominal bagian"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RT14 - Nilai harta belum dinilai, jangan hitung nominal bagian"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraWaris ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiHartaDinilai ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RT14 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RT15 - Isi atau penerima wasiat belum jelas, tahan penetapan
+
+:aturan_RT15 a owl:NamedIndividual , :AturanWaris ;
+    :kodeAturan "RT15" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RT15 - Isi atau penerima wasiat belum jelas, tahan penetapan"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RT15 - Isi atau penerima wasiat belum jelas, tahan penetapan"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraWaris ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiWasiatJelas ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RT15 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RT16 - Wasiat kepada ahli waris tanpa persetujuan perlu pemeriksaan
+
+:aturan_RT16 a owl:NamedIndividual , :AturanWaris ;
+    :kodeAturan "RT16" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RT16 - Wasiat kepada ahli waris tanpa persetujuan perlu pemeriksaan"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RT16 - Wasiat kepada ahli waris tanpa persetujuan perlu pemeriksaan"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraWaris ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiAdaWasiat ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :wasiatUntukAhliWaris ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiPersetujuanSemuaAhliWaris ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ; rdf:rest rdf:nil ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RT16 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RS09 - Rezim hukum tidak diketahui, tahan hitungan
+
+:aturan_RS09 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RS09" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RS09 - Rezim hukum tidak diketahui, tahan hitungan"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RS09 - Rezim hukum tidak diketahui, tahan hitungan"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraWaris ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiRezimDipilih ; swrl:argument1 :var_p ; swrl:argument2 :nilai_belumDiketahui ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RS09 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RS10 - Data ahli waris belum diketahui
+
+:aturan_RS10 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RS10" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RS10 - Data ahli waris belum diketahui"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RS10 - Data ahli waris belum diketahui"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraWaris ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiDataAhliWarisLengkap ; swrl:argument1 :var_p ; swrl:argument2 :nilai_belumDiketahui ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RS10 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RS11 - Status akta kematian belum diketahui
+
+:aturan_RS11 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RS11" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RS11 - Status akta kematian belum diketahui"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RS11 - Status akta kematian belum diketahui"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraWaris ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiDokumen ; swrl:argument1 :var_p ; swrl:argument2 :dok_aktaKematian ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :statusDokumen ; swrl:argument1 :var_d ; swrl:argument2 :dokumen_belumDiketahui ] ; rdf:rest rdf:nil ] ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RS11 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RS12 - Status bukti keluarga belum diketahui
+
+:aturan_RS12 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RS12" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RS12 - Status bukti keluarga belum diketahui"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RS12 - Status bukti keluarga belum diketahui"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraWaris ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiDokumen ; swrl:argument1 :var_p ; swrl:argument2 :dok_KK ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :statusDokumen ; swrl:argument1 :var_d ; swrl:argument2 :dokumen_belumDiketahui ] ; rdf:rest rdf:nil ] ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RS12 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RS13 - Penilaian harta belum diketahui
+
+:aturan_RS13 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RS13" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RS13 - Penilaian harta belum diketahui"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RS13 - Penilaian harta belum diketahui"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraWaris ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiHartaDinilai ; swrl:argument1 :var_p ; swrl:argument2 :nilai_belumDiketahui ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RS13 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RS14 - Kejelasan wasiat belum diketahui
+
+:aturan_RS14 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RS14" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RS14 - Kejelasan wasiat belum diketahui"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RS14 - Kejelasan wasiat belum diketahui"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraWaris ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiWasiatJelas ; swrl:argument1 :var_p ; swrl:argument2 :nilai_belumDiketahui ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RS14 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RS15 - Dokumen dinyatakan belum lengkap
+
+:aturan_RS15 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RS15" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RS15 - Dokumen dinyatakan belum lengkap"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RS15 - Dokumen dinyatakan belum lengkap"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraWaris ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiDokumenLengkap ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_dokumenBelumLengkap ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RS15 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RS16 - Kelengkapan dokumen belum diketahui
+
+:aturan_RS16 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RS16" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RS16 - Kelengkapan dokumen belum diketahui"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RS16 - Kelengkapan dokumen belum diketahui"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraWaris ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiDokumenLengkap ; swrl:argument1 :var_p ; swrl:argument2 :nilai_belumDiketahui ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RS16 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RS17 - Fakta lengkap tetapi dokumen belum lengkap
+
+:aturan_RS17 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RS17" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RS17 - Fakta lengkap tetapi dokumen belum lengkap"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RS17 - Fakta lengkap tetapi dokumen belum lengkap"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraWaris ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiFaktaLengkap ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiDokumenLengkap ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ; rdf:rest rdf:nil ] ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_dokumenBelumLengkap ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RS17 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RS18 - Fakta dan dokumen lengkap tanpa sengketa untuk tinjauan profesional
+
+:aturan_RS18 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RS18" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RS18 - Fakta dan dokumen lengkap tanpa sengketa untuk tinjauan profesional"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RS18 - Fakta dan dokumen lengkap tanpa sengketa untuk tinjauan profesional"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraWaris ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiFaktaLengkap ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiDokumenLengkap ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiAdaSengketa ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ; rdf:rest rdf:nil ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_siapDiperiksaProfesional ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RS18 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RB16 - Identitas pihak belum lengkap
+
+:aturan_RB16 a owl:NamedIndividual , :AturanDokumen ;
+    :kodeAturan "RB16" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RB16 - Identitas pihak belum lengkap"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RB16 - Identitas pihak belum lengkap"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraBalikNama ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiIdentitasLengkap ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_dokumenBelumLengkap ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :membutuhkanDokumen ; swrl:argument1 :var_p ; swrl:argument2 :dok_identitas ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RB16 ] ; rdf:rest rdf:nil ] ] ] ] .
+
+### RB17 - Identitas pihak belum diketahui
+
+:aturan_RB17 a owl:NamedIndividual , :AturanDokumen ;
+    :kodeAturan "RB17" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RB17 - Identitas pihak belum diketahui"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RB17 - Identitas pihak belum diketahui"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraBalikNama ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiIdentitasLengkap ; swrl:argument1 :var_p ; swrl:argument2 :nilai_belumDiketahui ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RB17 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RB18 - Dokumen dasar peralihan belum tersedia
+
+:aturan_RB18 a owl:NamedIndividual , :AturanDokumen ;
+    :kodeAturan "RB18" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RB18 - Dokumen dasar peralihan belum tersedia"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RB18 - Dokumen dasar peralihan belum tersedia"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraBalikNama ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiDokumenDasarAda ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_dokumenBelumLengkap ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RB18 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RB19 - Status dokumen dasar peralihan belum diketahui
+
+:aturan_RB19 a owl:NamedIndividual , :AturanDokumen ;
+    :kodeAturan "RB19" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RB19 - Status dokumen dasar peralihan belum diketahui"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RB19 - Status dokumen dasar peralihan belum diketahui"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraBalikNama ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiDokumenDasarAda ; swrl:argument1 :var_p ; swrl:argument2 :nilai_belumDiketahui ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RB19 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RB20 - Sertifikat belum tersedia
+
+:aturan_RB20 a owl:NamedIndividual , :AturanDokumen ;
+    :kodeAturan "RB20" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RB20 - Sertifikat belum tersedia"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RB20 - Sertifikat belum tersedia"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraBalikNama ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiSertifikatAda ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_dokumenBelumLengkap ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :membutuhkanDokumen ; swrl:argument1 :var_p ; swrl:argument2 :dok_sertifikat ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RB20 ] ; rdf:rest rdf:nil ] ] ] ] .
+
+### RB21 - Status sertifikat belum diketahui
+
+:aturan_RB21 a owl:NamedIndividual , :AturanDokumen ;
+    :kodeAturan "RB21" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RB21 - Status sertifikat belum diketahui"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RB21 - Status sertifikat belum diketahui"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraBalikNama ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiSertifikatAda ; swrl:argument1 :var_p ; swrl:argument2 :nilai_belumDiketahui ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RB21 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RB22 - Data objek tidak cocok
+
+:aturan_RB22 a owl:NamedIndividual , :AturanDokumen ;
+    :kodeAturan "RB22" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RB22 - Data objek tidak cocok"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RB22 - Data objek tidak cocok"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraBalikNama ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiDataObjekCocok ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RB22 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RB23 - Kecocokan data objek belum diketahui
+
+:aturan_RB23 a owl:NamedIndividual , :AturanDokumen ;
+    :kodeAturan "RB23" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RB23 - Kecocokan data objek belum diketahui"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RB23 - Kecocokan data objek belum diketahui"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraBalikNama ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiDataObjekCocok ; swrl:argument1 :var_p ; swrl:argument2 :nilai_belumDiketahui ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RB23 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RB24 - Kewajiban pajak belum lengkap
+
+:aturan_RB24 a owl:NamedIndividual , :AturanDokumen ;
+    :kodeAturan "RB24" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RB24 - Kewajiban pajak belum lengkap"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RB24 - Kewajiban pajak belum lengkap"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraBalikNama ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiPajakLengkap ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_dokumenBelumLengkap ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :membutuhkanDokumen ; swrl:argument1 :var_p ; swrl:argument2 :dok_buktiPajak ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RB24 ] ; rdf:rest rdf:nil ] ] ] ] .
+
+### RB25 - Status kewajiban pajak belum diketahui
+
+:aturan_RB25 a owl:NamedIndividual , :AturanDokumen ;
+    :kodeAturan "RB25" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RB25 - Status kewajiban pajak belum diketahui"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RB25 - Status kewajiban pajak belum diketahui"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraBalikNama ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiPajakLengkap ; swrl:argument1 :var_p ; swrl:argument2 :nilai_belumDiketahui ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RB25 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RB26 - Blokir atau sita terindikasi
+
+:aturan_RB26 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RB26" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RB26 - Blokir atau sita terindikasi"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RB26 - Blokir atau sita terindikasi"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraBalikNama ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiBlokirSita ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_rujukProfesional ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RB26 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RB27 - Status blokir atau sita belum diketahui
+
+:aturan_RB27 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RB27" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RB27 - Status blokir atau sita belum diketahui"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RB27 - Status blokir atau sita belum diketahui"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraBalikNama ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiBlokirSita ; swrl:argument1 :var_p ; swrl:argument2 :nilai_belumDiketahui ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RB27 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RB28 - Sengketa terindikasi pada balik nama
+
+:aturan_RB28 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RB28" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RB28 - Sengketa terindikasi pada balik nama"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RB28 - Sengketa terindikasi pada balik nama"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraBalikNama ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiAdaSengketa ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_rujukProfesional ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RB28 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RB29 - Status sengketa belum diketahui
+
+:aturan_RB29 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RB29" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RB29 - Status sengketa belum diketahui"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RB29 - Status sengketa belum diketahui"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraBalikNama ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiAdaSengketa ; swrl:argument1 :var_p ; swrl:argument2 :nilai_belumDiketahui ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RB29 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RB30 - Hak waris atas objek belum selesai
+
+:aturan_RB30 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RB30" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RB30 - Hak waris atas objek belum selesai"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RB30 - Hak waris atas objek belum selesai"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraBalikNama ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiObjekWarisan ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiWarisanSelesai ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ; rdf:rest rdf:nil ] ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_rujukProfesional ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RB30 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RB31 - Status penyelesaian hak waris belum diketahui
+
+:aturan_RB31 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RB31" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RB31 - Status penyelesaian hak waris belum diketahui"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RB31 - Status penyelesaian hak waris belum diketahui"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraBalikNama ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiObjekWarisan ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiWarisanSelesai ; swrl:argument1 :var_p ; swrl:argument2 :nilai_belumDiketahui ] ; rdf:rest rdf:nil ] ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RB31 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RB32 - Alasan peralihan belum diketahui
+
+:aturan_RB32 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RB32" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RB32 - Alasan peralihan belum diketahui"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RB32 - Alasan peralihan belum diketahui"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraBalikNama ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :alasanPeralihan ; swrl:argument1 :var_p ; swrl:argument2 :peralihan_belumDiketahui ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RB32 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RB33 - Alasan jual beli membutuhkan dokumen AJB
+
+:aturan_RB33 a owl:NamedIndividual , :AturanDokumen ;
+    :kodeAturan "RB33" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RB33 - Alasan jual beli membutuhkan dokumen AJB"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RB33 - Alasan jual beli membutuhkan dokumen AJB"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraBalikNama ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :alasanPeralihan ; swrl:argument1 :var_p ; swrl:argument2 :peralihan_jualBeli ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :membutuhkanDokumen ; swrl:argument1 :var_p ; swrl:argument2 :dok_AJB ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :menghasilkanKeluaran ; swrl:argument1 :var_p ; swrl:argument2 :checklist_balikNama ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RB33 ] ; rdf:rest rdf:nil ] ] ] ] .
+
+### RB34 - Data dasar lengkap dan risiko diketahui, ajukan tinjauan profesional
+
+:aturan_RB34 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RB34" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RB34 - Data dasar lengkap dan risiko diketahui, ajukan tinjauan profesional"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RB34 - Data dasar lengkap dan risiko diketahui, ajukan tinjauan profesional"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraBalikNama ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiIdentitasLengkap ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiDokumenDasarAda ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiSertifikatAda ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiPajakLengkap ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiDataObjekCocok ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiBlokirSita ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiAdaSengketa ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiObjekWarisan ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ; rdf:rest rdf:nil ] ] ] ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_siapDiperiksaProfesional ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RB34 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RB35 - Hak waris selesai dan dokumen dasar tersedia untuk tinjauan
+
+:aturan_RB35 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RB35" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RB35 - Hak waris selesai dan dokumen dasar tersedia untuk tinjauan"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RB35 - Hak waris selesai dan dokumen dasar tersedia untuk tinjauan"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraBalikNama ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiObjekWarisan ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiWarisanSelesai ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiIdentitasLengkap ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiDokumenDasarAda ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiSertifikatAda ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiPajakLengkap ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiDataObjekCocok ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiBlokirSita ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiAdaSengketa ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ; rdf:rest rdf:nil ] ] ] ] ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_siapDiperiksaProfesional ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RB35 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RJ11 - Data pihak belum lengkap
+
+:aturan_RJ11 a owl:NamedIndividual , :AturanDokumen ;
+    :kodeAturan "RJ11" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RJ11 - Data pihak belum lengkap"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RJ11 - Data pihak belum lengkap"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraAJB ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiPihakLengkap ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_dokumenBelumLengkap ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RJ11 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RJ12 - Kelengkapan pihak belum diketahui
+
+:aturan_RJ12 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RJ12" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RJ12 - Kelengkapan pihak belum diketahui"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RJ12 - Kelengkapan pihak belum diketahui"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraAJB ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiPihakLengkap ; swrl:argument1 :var_p ; swrl:argument2 :nilai_belumDiketahui ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RJ12 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RJ13 - Penjual bukan pemilik terdaftar
+
+:aturan_RJ13 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RJ13" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RJ13 - Penjual bukan pemilik terdaftar"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RJ13 - Penjual bukan pemilik terdaftar"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraAJB ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiPenjualPemilik ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_rujukProfesional ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RJ13 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RJ14 - Kewenangan penjual belum diketahui
+
+:aturan_RJ14 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RJ14" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RJ14 - Kewenangan penjual belum diketahui"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RJ14 - Kewenangan penjual belum diketahui"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraAJB ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiPenjualPemilik ; swrl:argument1 :var_p ; swrl:argument2 :nilai_belumDiketahui ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RJ14 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RJ15 - Sertifikat atau bukti hak belum tersedia
+
+:aturan_RJ15 a owl:NamedIndividual , :AturanDokumen ;
+    :kodeAturan "RJ15" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RJ15 - Sertifikat atau bukti hak belum tersedia"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RJ15 - Sertifikat atau bukti hak belum tersedia"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraAJB ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiSertifikatAda ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_dokumenBelumLengkap ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :membutuhkanDokumen ; swrl:argument1 :var_p ; swrl:argument2 :dok_sertifikat ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RJ15 ] ; rdf:rest rdf:nil ] ] ] ] .
+
+### RJ16 - Status sertifikat belum diketahui
+
+:aturan_RJ16 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RJ16" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RJ16 - Status sertifikat belum diketahui"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RJ16 - Status sertifikat belum diketahui"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraAJB ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiSertifikatAda ; swrl:argument1 :var_p ; swrl:argument2 :nilai_belumDiketahui ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RJ16 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RJ17 - Data objek tidak cocok
+
+:aturan_RJ17 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RJ17" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RJ17 - Data objek tidak cocok"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RJ17 - Data objek tidak cocok"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraAJB ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiDataObjekCocok ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RJ17 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RJ18 - Kecocokan data objek belum diketahui
+
+:aturan_RJ18 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RJ18" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RJ18 - Kecocokan data objek belum diketahui"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RJ18 - Kecocokan data objek belum diketahui"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraAJB ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiDataObjekCocok ; swrl:argument1 :var_p ; swrl:argument2 :nilai_belumDiketahui ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RJ18 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RJ19 - Status pajak belum lengkap
+
+:aturan_RJ19 a owl:NamedIndividual , :AturanDokumen ;
+    :kodeAturan "RJ19" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RJ19 - Status pajak belum lengkap"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RJ19 - Status pajak belum lengkap"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraAJB ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiPajakLengkap ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_dokumenBelumLengkap ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :membutuhkanDokumen ; swrl:argument1 :var_p ; swrl:argument2 :dok_buktiPajak ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RJ19 ] ; rdf:rest rdf:nil ] ] ] ] .
+
+### RJ20 - Status pajak belum diketahui
+
+:aturan_RJ20 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RJ20" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RJ20 - Status pajak belum diketahui"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RJ20 - Status pajak belum diketahui"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraAJB ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiPajakLengkap ; swrl:argument1 :var_p ; swrl:argument2 :nilai_belumDiketahui ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RJ20 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RJ21 - Sengketa objek menahan pemeriksaan otomatis
+
+:aturan_RJ21 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RJ21" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RJ21 - Sengketa objek menahan pemeriksaan otomatis"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RJ21 - Sengketa objek menahan pemeriksaan otomatis"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraAJB ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiObjekSengketa ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_rujukProfesional ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RJ21 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RJ22 - Status sengketa objek belum diketahui
+
+:aturan_RJ22 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RJ22" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RJ22 - Status sengketa objek belum diketahui"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RJ22 - Status sengketa objek belum diketahui"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraAJB ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiObjekSengketa ; swrl:argument1 :var_p ; swrl:argument2 :nilai_belumDiketahui ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RJ22 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RJ23 - Asal objek dari warisan belum diketahui
+
+:aturan_RJ23 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RJ23" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RJ23 - Asal objek dari warisan belum diketahui"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RJ23 - Asal objek dari warisan belum diketahui"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraAJB ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiObjekWarisan ; swrl:argument1 :var_p ; swrl:argument2 :nilai_belumDiketahui ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RJ23 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RJ24 - Objek warisan belum diselesaikan
+
+:aturan_RJ24 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RJ24" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RJ24 - Objek warisan belum diselesaikan"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RJ24 - Objek warisan belum diselesaikan"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraAJB ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiObjekWarisan ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiWarisanSelesai ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ; rdf:rest rdf:nil ] ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_rujukProfesional ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RJ24 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RJ25 - Penyelesaian warisan belum diketahui
+
+:aturan_RJ25 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RJ25" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RJ25 - Penyelesaian warisan belum diketahui"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RJ25 - Penyelesaian warisan belum diketahui"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraAJB ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiObjekWarisan ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiWarisanSelesai ; swrl:argument1 :var_p ; swrl:argument2 :nilai_belumDiketahui ] ; rdf:rest rdf:nil ] ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RJ25 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RJ26 - Kebutuhan persetujuan pasangan belum diketahui
+
+:aturan_RJ26 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RJ26" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RJ26 - Kebutuhan persetujuan pasangan belum diketahui"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RJ26 - Kebutuhan persetujuan pasangan belum diketahui"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraAJB ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiPersetujuanDiperlukan ; swrl:argument1 :var_p ; swrl:argument2 :nilai_belumDiketahui ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RJ26 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RJ27 - Persetujuan yang dinyatakan perlu belum tersedia
+
+:aturan_RJ27 a owl:NamedIndividual , :AturanDokumen ;
+    :kodeAturan "RJ27" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RJ27 - Persetujuan yang dinyatakan perlu belum tersedia"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RJ27 - Persetujuan yang dinyatakan perlu belum tersedia"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraAJB ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiPersetujuanDiperlukan ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiPasanganSetuju ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ; rdf:rest rdf:nil ] ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_dokumenBelumLengkap ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RJ27 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RJ28 - Kewenangan atau keterlibatan PPAT belum diketahui
+
+:aturan_RJ28 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RJ28" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RJ28 - Kewenangan atau keterlibatan PPAT belum diketahui"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RJ28 - Kewenangan atau keterlibatan PPAT belum diketahui"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraAJB ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiPPATDipastikan ; swrl:argument1 :var_p ; swrl:argument2 :nilai_belumDiketahui ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RJ28 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RJ29 - Status persetujuan pasangan belum diketahui
+
+:aturan_RJ29 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RJ29" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RJ29 - Status persetujuan pasangan belum diketahui"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RJ29 - Status persetujuan pasangan belum diketahui"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ;
+        rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraAJB ; swrl:argument1 :var_p ] ;
+        rdf:rest [ a swrl:AtomList ;
+        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiPersetujuanDiperlukan ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ;
+        rdf:rest [ a swrl:AtomList ;
+        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiPasanganSetuju ; swrl:argument1 :var_p ; swrl:argument2 :nilai_belumDiketahui ] ;
+        rdf:rest rdf:nil ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ;
+        rdf:rest [ a swrl:AtomList ;
+        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RJ29 ] ;
+        rdf:rest rdf:nil ] ] ] .
+
+### RJ30 - Objek warisan selesai dan persetujuan tersedia, minta tinjauan PPAT
+
+:aturan_RJ30 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RJ30" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RJ30 - Objek warisan selesai dan persetujuan tersedia, minta tinjauan PPAT"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RJ30 - Objek warisan selesai dan persetujuan tersedia, minta tinjauan PPAT"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraAJB ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiPihakLengkap ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiPenjualPemilik ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiSertifikatAda ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiDataObjekCocok ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiPajakLengkap ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiObjekSengketa ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiObjekWarisan ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiWarisanSelesai ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiPersetujuanDiperlukan ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiPasanganSetuju ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiPPATDipastikan ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ; rdf:rest rdf:nil ] ] ] ] ] ] ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_siapDiperiksaProfesional ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RJ30 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RK09 - Identitas pemberi kuasa belum lengkap
+
+:aturan_RK09 a owl:NamedIndividual , :AturanDokumen ;
+    :kodeAturan "RK09" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RK09 - Identitas pemberi kuasa belum lengkap"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RK09 - Identitas pemberi kuasa belum lengkap"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraSuratKuasa ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiIdentitasPemberiLengkap ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_dokumenBelumLengkap ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RK09 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RK10 - Identitas pemberi kuasa belum diketahui
+
+:aturan_RK10 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RK10" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RK10 - Identitas pemberi kuasa belum diketahui"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RK10 - Identitas pemberi kuasa belum diketahui"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraSuratKuasa ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiIdentitasPemberiLengkap ; swrl:argument1 :var_p ; swrl:argument2 :nilai_belumDiketahui ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RK10 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RK11 - Identitas penerima kuasa belum lengkap
+
+:aturan_RK11 a owl:NamedIndividual , :AturanDokumen ;
+    :kodeAturan "RK11" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RK11 - Identitas penerima kuasa belum lengkap"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RK11 - Identitas penerima kuasa belum lengkap"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraSuratKuasa ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiIdentitasPenerimaLengkap ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_dokumenBelumLengkap ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RK11 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RK12 - Identitas penerima kuasa belum diketahui
+
+:aturan_RK12 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RK12" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RK12 - Identitas penerima kuasa belum diketahui"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RK12 - Identitas penerima kuasa belum diketahui"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraSuratKuasa ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiIdentitasPenerimaLengkap ; swrl:argument1 :var_p ; swrl:argument2 :nilai_belumDiketahui ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RK12 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RK13 - Tujuan kuasa belum dirumuskan
+
+:aturan_RK13 a owl:NamedIndividual , :AturanDokumen ;
+    :kodeAturan "RK13" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RK13 - Tujuan kuasa belum dirumuskan"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RK13 - Tujuan kuasa belum dirumuskan"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraSuratKuasa ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiTujuanKuasaJelas ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_dokumenBelumLengkap ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RK13 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RK14 - Tujuan kuasa belum diketahui
+
+:aturan_RK14 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RK14" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RK14 - Tujuan kuasa belum diketahui"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RK14 - Tujuan kuasa belum diketahui"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraSuratKuasa ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiTujuanKuasaJelas ; swrl:argument1 :var_p ; swrl:argument2 :nilai_belumDiketahui ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RK14 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RK15 - Lingkup dan batas tindakan kuasa belum lengkap
+
+:aturan_RK15 a owl:NamedIndividual , :AturanDokumen ;
+    :kodeAturan "RK15" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RK15 - Lingkup dan batas tindakan kuasa belum lengkap"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RK15 - Lingkup dan batas tindakan kuasa belum lengkap"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraSuratKuasa ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiLingkupKuasa ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_dokumenBelumLengkap ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RK15 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RK16 - Lingkup kuasa belum diketahui
+
+:aturan_RK16 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RK16" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RK16 - Lingkup kuasa belum diketahui"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RK16 - Lingkup kuasa belum diketahui"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraSuratKuasa ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiLingkupKuasa ; swrl:argument1 :var_p ; swrl:argument2 :nilai_belumDiketahui ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RK16 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RK17 - Objek atau dokumen dalam kuasa belum jelas
+
+:aturan_RK17 a owl:NamedIndividual , :AturanDokumen ;
+    :kodeAturan "RK17" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RK17 - Objek atau dokumen dalam kuasa belum jelas"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RK17 - Objek atau dokumen dalam kuasa belum jelas"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraSuratKuasa ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiObjekKuasaJelas ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_dokumenBelumLengkap ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RK17 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RK18 - Objek kuasa belum diketahui
+
+:aturan_RK18 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RK18" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RK18 - Objek kuasa belum diketahui"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RK18 - Objek kuasa belum diketahui"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraSuratKuasa ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiObjekKuasaJelas ; swrl:argument1 :var_p ; swrl:argument2 :nilai_belumDiketahui ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RK18 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RK19 - Kuasa meliputi pengalihan hak, perlu tinjauan profesional
+
+:aturan_RK19 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RK19" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RK19 - Kuasa meliputi pengalihan hak, perlu tinjauan profesional"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RK19 - Kuasa meliputi pengalihan hak, perlu tinjauan profesional"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraSuratKuasa ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :lingkupPengalihanHak ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_rujukProfesional ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RK19 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RK20 - Cakupan pengalihan hak belum diketahui
+
+:aturan_RK20 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RK20" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RK20 - Cakupan pengalihan hak belum diketahui"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RK20 - Cakupan pengalihan hak belum diketahui"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraSuratKuasa ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :lingkupPengalihanHak ; swrl:argument1 :var_p ; swrl:argument2 :nilai_belumDiketahui ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RK20 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RK21 - Masa berlaku kuasa belum dinyatakan
+
+:aturan_RK21 a owl:NamedIndividual , :AturanDokumen ;
+    :kodeAturan "RK21" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RK21 - Masa berlaku kuasa belum dinyatakan"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RK21 - Masa berlaku kuasa belum dinyatakan"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraSuratKuasa ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiMasaBerlakuJelas ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_dokumenBelumLengkap ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RK21 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RK22 - Masa berlaku kuasa belum diketahui
+
+:aturan_RK22 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RK22" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RK22 - Masa berlaku kuasa belum diketahui"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RK22 - Masa berlaku kuasa belum diketahui"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraSuratKuasa ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiMasaBerlakuJelas ; swrl:argument1 :var_p ; swrl:argument2 :nilai_belumDiketahui ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RK22 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RK23 - Substitusi dinyatakan ada, ruang lingkup perlu ditinjau
+
+:aturan_RK23 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RK23" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RK23 - Substitusi dinyatakan ada, ruang lingkup perlu ditinjau"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RK23 - Substitusi dinyatakan ada, ruang lingkup perlu ditinjau"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :PerkaraSuratKuasa ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiSubstitusiKuasa ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :menghasilkanKeluaran ; swrl:argument1 :var_p ; swrl:argument2 :peringatan_substitusi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RK23 ] ; rdf:rest rdf:nil ] ] ] ] .
+
+### RO14 - Keluaran tahap sebelumnya tidak tersedia
+
+:aturan_RO14 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RO14" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RO14 - Keluaran tahap sebelumnya tidak tersedia"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RO14 - Keluaran tahap sebelumnya tidak tersedia"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :Perkara ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiKeluaranSebelumnyaTersedia ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_dokumenBelumLengkap ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RO14 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RO15 - Keluaran tahap sebelumnya belum diketahui
+
+:aturan_RO15 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RO15" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RO15 - Keluaran tahap sebelumnya belum diketahui"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RO15 - Keluaran tahap sebelumnya belum diketahui"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :Perkara ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiKeluaranSebelumnyaTersedia ; swrl:argument1 :var_p ; swrl:argument2 :nilai_belumDiketahui ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RO15 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RO16 - Layanan berada pada perkara terpisah, tahan penggabungan hasil
+
+:aturan_RO16 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RO16" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RO16 - Layanan berada pada perkara terpisah, tahan penggabungan hasil"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RO16 - Layanan berada pada perkara terpisah, tahan penggabungan hasil"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :Perkara ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiPerkaraSama ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RO16 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RO17 - Keterkaitan perkara belum diketahui
+
+:aturan_RO17 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RO17" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RO17 - Keterkaitan perkara belum diketahui"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RO17 - Keterkaitan perkara belum diketahui"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :Perkara ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiPerkaraSama ; swrl:argument1 :var_p ; swrl:argument2 :nilai_belumDiketahui ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RO17 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RO18 - Hubungan antar layanan belum diketahui
+
+:aturan_RO18 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RO18" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RO18 - Hubungan antar layanan belum diketahui"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RO18 - Hubungan antar layanan belum diketahui"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :Perkara ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiHubunganLayananDiketahui ; swrl:argument1 :var_p ; swrl:argument2 :nilai_belumDiketahui ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RO18 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RO19 - Fakta perkara dinyatakan belum lengkap
+
+:aturan_RO19 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RO19" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RO19 - Fakta perkara dinyatakan belum lengkap"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RO19 - Fakta perkara dinyatakan belum lengkap"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :Perkara ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiFaktaLengkap ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RO19 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RO20 - Kelengkapan fakta perkara belum diketahui
+
+:aturan_RO20 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RO20" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RO20 - Kelengkapan fakta perkara belum diketahui"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RO20 - Kelengkapan fakta perkara belum diketahui"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :Perkara ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiFaktaLengkap ; swrl:argument1 :var_p ; swrl:argument2 :nilai_belumDiketahui ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RO20 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RO21 - Dokumen perkara dinyatakan belum lengkap
+
+:aturan_RO21 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RO21" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RO21 - Dokumen perkara dinyatakan belum lengkap"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RO21 - Dokumen perkara dinyatakan belum lengkap"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :Perkara ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiDokumenLengkap ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_dokumenBelumLengkap ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RO21 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RO22 - Kelengkapan dokumen perkara belum diketahui
+
+:aturan_RO22 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RO22" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RO22 - Kelengkapan dokumen perkara belum diketahui"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RO22 - Kelengkapan dokumen perkara belum diketahui"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :Perkara ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiDokumenLengkap ; swrl:argument1 :var_p ; swrl:argument2 :nilai_belumDiketahui ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RO22 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RO23 - Aturan belum divalidasi ahli, hasil tetap draf
+
+:aturan_RO23 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RO23" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RO23 - Aturan belum divalidasi ahli, hasil tetap draf"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RO23 - Aturan belum divalidasi ahli, hasil tetap draf"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :Perkara ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiAturanTervalidasi ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :menghasilkanKeluaran ; swrl:argument1 :var_p ; swrl:argument2 :peringatan_aturanDraf ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RO23 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RO24 - Data pribadi nyata ditandai, cegah penggunaan demo
+
+:aturan_RO24 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RO24" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RO24 - Data pribadi nyata ditandai, cegah penggunaan demo"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RO24 - Data pribadi nyata ditandai, cegah penggunaan demo"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :Perkara ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiDataPribadiNyata ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :menghasilkanKeluaran ; swrl:argument1 :var_p ; swrl:argument2 :peringatan_privasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RO24 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RO25 - Layanan waris menghasilkan daftar pemeriksaan awal
+
+:aturan_RO25 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RO25" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RO25 - Layanan waris menghasilkan daftar pemeriksaan awal"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RO25 - Layanan waris menghasilkan daftar pemeriksaan awal"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :Perkara ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memintaLayanan ; swrl:argument1 :var_p ; swrl:argument2 :layanan_waris ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :menghasilkanKeluaran ; swrl:argument1 :var_p ; swrl:argument2 :checklist_waris ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RO25 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RO26 - Layanan balik nama menghasilkan daftar pemeriksaan awal
+
+:aturan_RO26 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RO26" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RO26 - Layanan balik nama menghasilkan daftar pemeriksaan awal"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RO26 - Layanan balik nama menghasilkan daftar pemeriksaan awal"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :Perkara ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memintaLayanan ; swrl:argument1 :var_p ; swrl:argument2 :layanan_balikNama ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :menghasilkanKeluaran ; swrl:argument1 :var_p ; swrl:argument2 :checklist_balikNama ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RO26 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RO27 - Layanan AJB menghasilkan daftar pemeriksaan awal
+
+:aturan_RO27 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RO27" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RO27 - Layanan AJB menghasilkan daftar pemeriksaan awal"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RO27 - Layanan AJB menghasilkan daftar pemeriksaan awal"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :Perkara ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memintaLayanan ; swrl:argument1 :var_p ; swrl:argument2 :layanan_AJB ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :menghasilkanKeluaran ; swrl:argument1 :var_p ; swrl:argument2 :checklist_AJB ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RO27 ] ; rdf:rest rdf:nil ] ] ] .
+
+### RO28 - Layanan terkait belum cukup dipilih
+
+:aturan_RO28 a owl:NamedIndividual , :AturanStatus ;
+    :kodeAturan "RO28" ;
+    :sumberPasal "kebijakan keselamatan sistem" ;
+    :statusValidasi "draf" ;
+    rdfs:label "RO28 - Layanan terkait belum cukup dipilih"@id .
+
+[ a swrl:Imp ;
+    rdfs:label "RO28 - Layanan terkait belum cukup dipilih"@id ;
+    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :Perkara ; swrl:argument1 :var_p ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :nilaiLayananCukupDipilih ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ] ; rdf:rest rdf:nil ] ] ;
+    swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiStatus ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :terpicuAturan ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RO28 ] ; rdf:rest rdf:nil ] ] ] .

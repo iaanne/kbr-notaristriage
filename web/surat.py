@@ -22,8 +22,8 @@ def _rp(x) -> str:
 
 def _kop() -> str:
     return (
-        "DRAF UNTUK DIPERIKSA NOTARIS / PPAT\n"
-        "BUKAN AKTA FINAL\n"
+        "Draf untuk diperiksa notaris / PPAT\n"
+        "Bukan akta final\n"
         "Dokumen ini dihasilkan dari knowledge base dan belum mempunyai kekuatan hukum.\n"
     )
 
@@ -41,7 +41,7 @@ def surat_kuasa(kasus: dict) -> str:
     )
     hak_substitusi = "dengan hak substitusi" if substitusi == "Ya" else "tanpa hak substitusi"
     return f"""{_kop()}
-SURAT KUASA
+Surat Kuasa
 
 Nomor: [NOMOR AKTA / NOMOR DRAF]
 
@@ -73,12 +73,12 @@ PEMBERI KUASA menyatakan bahwa pemberian kuasa ini dilakukan secara sadar, tanpa
 
 Dibuat di [KOTA], pada tanggal [TANGGAL].
 
-PEMBERI KUASA                         PENERIMA KUASA
+Pemberi kuasa                         Penerima kuasa
 
 [NAMA PEMBERI KUASA]                  [NAMA PENERIMA KUASA]
 
 
-CATATAN UNTUK PEMERIKSA:
+Catatan untuk pemeriksa:
 - Kuasa untuk mengalihkan hak memerlukan kuasa khusus dan pemeriksaan notaris atau PPAT.
 - Draf ini belum memuat data identitas nyata.
 - Isi, batas kewenangan, dan jangka waktu wajib ditinjau sebelum ditandatangani.
@@ -88,7 +88,7 @@ CATATAN UNTUK PEMERIKSA:
 def surat_keterangan_waris(kasus: dict, hasil: dict | None) -> str:
     if not hasil or hasil.get("status") not in {"pas", "aul", "radd"}:
         return f"""{_kop()}
-SURAT KETERANGAN WARIS (DRAF)
+Surat Keterangan Waris (Draf)
 
 Perhitungan belum dapat dibuat karena:
 {chr(10).join("- " + a for a in (hasil or {}).get("alasan", ["Data waris belum lengkap."]))}
@@ -102,7 +102,7 @@ Lengkapi data ahli waris, harta, utang, dan dokumen terlebih dahulu.
             f"- [NAMA AHLI WARIS] — {b['ahli'].replace('_', ' ').title()} — {b['bagian']} — {b['dasar']}"
         )
     return f"""{_kop()}
-SURAT KETERANGAN WARIS (DRAF)
+Surat Keterangan Waris (Draf)
 
 Yang bertanda tangan di bawah ini:
 Nama            : [NAMA PEMOHON]
@@ -140,7 +140,7 @@ Yang menerangkan,
 [NAMA DAN JABATAN]
 
 
-CATATAN UNTUK PEMERIKSA:
+Catatan untuk pemeriksa:
 - Surat keterangan waris harus diterbitkan oleh pejabat yang berwenang.
 - Draf ini belum memuat data identitas nyata.
 - Bagian waris wajib diverifikasi terhadap dokumen dan keadaan keluarga.
@@ -151,7 +151,7 @@ def surat_balik_nama(kasus: dict) -> str:
     alasan = kasus.get("alasan") or _fakta(kasus, "alasan peralihan", "Jual beli")
     dok = "\n".join(f"- {d}" for d in _dokumen(kasus)) or "- [DOKUMEN BELUM TERCATAT]"
     return f"""{_kop()}
-SURAT PERMOHONAN BALIK NAMA HAK ATAS TANAH
+Surat Permohonan Balik Nama Hak Atas Tanah
 
 Kepada:
 Kantor Pertanahan [KABUPATEN/KOTA]
@@ -181,7 +181,7 @@ Pemohon,
 [NAMA PEMOHON]
 
 
-CATATAN UNTUK PEMERIKSA:
+Catatan untuk pemeriksa:
 - Draf ini belum memuat data objek dan identitas nyata.
 - Kelengkapan dokumen dan status pajak wajib diperiksa sebelum diajukan.
 - Jika ada sengketa, blokir, atau sita, permohonan ditahan dan dirujuk ke profesional.
@@ -193,6 +193,15 @@ def docx_bytes(teks: str, judul: str = "Draf Surat") -> bytes:
     from docx.enum.text import WD_ALIGN_PARAGRAPH
 
     doc = Document()
+    from docx.shared import Pt
+    normal = doc.styles['Normal']
+    normal.font.name = 'Times New Roman'
+    normal.font.size = Pt(12)
+    for style_name in ('Title', 'Heading 1', 'Heading 2'):
+        try:
+            doc.styles[style_name].font.name = 'Times New Roman'
+        except KeyError:
+            pass
     doc.add_heading(judul, level=0)
     for line in teks.splitlines():
         if not line.strip():

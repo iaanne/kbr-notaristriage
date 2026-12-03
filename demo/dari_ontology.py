@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import sys
+from decimal import Decimal
 from fractions import Fraction
 from pathlib import Path
 
@@ -23,11 +24,27 @@ def _obj(g, s, prop):
 
 def _num(g, s, prop, default=0):
     o = g.value(s, NS[prop])
-    return float(o) if o is not None and o.toPython() is not None else default
+    if o is None or o.toPython() is None:
+        return default
+    value = o.toPython()
+    if isinstance(value, (int, Decimal)):
+        return value
+    return Decimal(str(value))
 
 
 def _ya(g, s, prop):
     return _obj(g, s, prop) == "nilai_ya"
+
+
+def _status_ya(g, s, prop):
+    value = _obj(g, s, prop)
+    if value in {"", "nilai_belumDiketahui"}:
+        return "belum diketahui"
+    if value == "nilai_ya":
+        return "ya"
+    if value == "nilai_tidak":
+        return "tidak"
+    return "belum diketahui"
 
 
 def baca_perkara(path: str, nama: str) -> dict:
@@ -44,10 +61,10 @@ def baca_perkara(path: str, nama: str) -> dict:
         "biaya_jenazah": n("biayaJenazah"),
         "hutang": n("hutangPewaris"),
         "wasiat": n("nilaiWasiat"),
-        "semua_ahli_waris_setuju_wasiat": _ya(g, s, "nilaiPersetujuanSemuaAhliWaris"),
-        "wasiat_untuk_ahli_waris": _ya(g, s, "wasiatUntukAhliWaris"),
-        "fakta_lengkap": _ya(g, s, "nilaiFaktaLengkap"),
-        "ada_sengketa": _ya(g, s, "nilaiAdaSengketa"),
+        "semua_ahli_waris_setuju_wasiat": _status_ya(g, s, "nilaiPersetujuanSemuaAhliWaris"),
+        "wasiat_untuk_ahli_waris": _status_ya(g, s, "wasiatUntukAhliWaris"),
+        "fakta_lengkap": _status_ya(g, s, "nilaiFaktaLengkap"),
+        "ada_sengketa": _status_ya(g, s, "nilaiAdaSengketa"),
         "ahli_waris": {
             "suami": 1 if _ya(g, s, "nilaiAdaDuda") else 0,
             "istri": 1 if _ya(g, s, "nilaiAdaJanda") else 0,

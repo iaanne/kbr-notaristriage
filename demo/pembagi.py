@@ -6,6 +6,7 @@ bukan ditebak.
 """
 from __future__ import annotations
 
+from decimal import Decimal, InvalidOperation
 from fractions import Fraction
 from math import lcm
 from typing import Any
@@ -36,13 +37,60 @@ def _bagian(hasil: dict[str, dict[str, Any]], kunci: str, nilai: Fraction,
         hasil[kunci] = {"nilai": nilai, "dasar": dasar, "catatan": catatan}
 
 
+def _uang(kasus: dict[str, Any], nama: str, wajib: bool = False) -> Decimal | None:
+    if nama not in kasus:
+        return None if wajib else Decimal(0)
+    try:
+        nilai = Decimal(str(kasus[nama]))
+    except (InvalidOperation, TypeError, ValueError):
+        return None
+    if not nilai.is_finite() or nilai < 0:
+        return None
+    return nilai
+
+
+def _nilai_ya(nilai: Any, bawaan: bool | None = False) -> bool | None:
+    if nilai is None:
+        return bawaan
+    if nilai is True:
+        return True
+    if nilai is False:
+        return False
+    if isinstance(nilai, str):
+        nilai = nilai.strip().lower()
+        if nilai in {"ya", "true"}:
+            return True
+        if nilai in {"tidak", "false"}:
+            return False
+    if isinstance(nilai, str) and nilai in {
+        "belum diketahui", "belum_diketahui", "tidak diketahui", "",
+    }:
+        return None
+    return None
+
+
 def hitung_tirkah(kasus: dict[str, Any]) -> dict[str, Any]:
-    harta = float(kasus.get("harta_kotor", 0))
-    biaya = float(kasus.get("biaya_jenazah", 0))
-    utang = float(kasus.get("hutang", 0))
-    wasiat = float(kasus.get("wasiat", 0))
-    setuju = bool(kasus.get("semua_ahli_waris_setuju_wasiat", False))
-    untuk_ahli_waris = bool(kasus.get("wasiat_untuk_ahli_waris", False))
+    harta = _uang(kasus, "harta_kotor", wajib=True)
+    biaya = _uang(kasus, "biaya_jenazah")
+    utang = _uang(kasus, "hutang")
+    wasiat = _uang(kasus, "wasiat")
+    if any(v is None for v in (harta, biaya, utang, wasiat)):
+        return {
+            "status": "perlu_verifikasi",
+            "alasan": ["Nilai harta, biaya, utang, dan wasiat harus diketahui serta tidak boleh negatif."],
+        }
+
+    if wasiat == 0:
+        setuju = False
+        untuk_ahli_waris = False
+    else:
+        setuju = _nilai_ya(kasus.get("semua_ahli_waris_setuju_wasiat"), bawaan=None)
+        untuk_ahli_waris = _nilai_ya(kasus.get("wasiat_untuk_ahli_waris"), bawaan=None)
+        if setuju is None or untuk_ahli_waris is None:
+            return {
+                "status": "perlu_verifikasi",
+                "alasan": ["Status persetujuan atau hubungan penerima wasiat dengan ahli waris belum diketahui."],
+            }
 
     tirkah = harta - biaya - utang
     if tirkah < 0:
@@ -51,10 +99,10 @@ def hitung_tirkah(kasus: dict[str, Any]) -> dict[str, Any]:
             "alasan": ["Harta kotor lebih kecil dari biaya jenazah dan utang."],
         }
 
-    batas = tirkah / 3.0
+    batas = tirkah / Decimal(3)
     catatan: list[str] = []
     if untuk_ahli_waris and not setuju:
-        wasiat_berlaku = 0.0
+        wasiat_berlaku = Decimal(0)
         catatan.append("Wasiat kepada ahli waris tanpa persetujuan semua ahli waris tidak berlaku (KHI 195 ayat 3).")
     elif wasiat > batas and not setuju:
         wasiat_berlaku = batas
@@ -96,7 +144,27 @@ def hitung_bagian(ahli: dict[str, int]) -> dict[str, Any]:
         "nenek": "nenek",
         "ahli_waris_pengganti": "ahli waris pengganti",
     }
-    hadir_luar = [label for k, label in luar_lingkup.items() if int(ahli.get(k, 0)) > 0]
+    try:
+        hitung_ahli = {k: int(v) for k, v in ahli.items()}
+    except (TypeError, ValueError, OverflowError):
+        return {
+            "status": "perlu_verifikasi",
+            "alasan": ["Jumlah ahli waris harus berupa bilangan bulat yang diketahui."],
+            "bagian": {},
+        }
+    if any(v < 0 for v in hitung_ahli.values()):
+        return {
+            "status": "perlu_verifikasi",
+            "alasan": ["Jumlah ahli waris tidak boleh negatif."],
+            "bagian": {},
+        }
+    if any(isinstance(v, bool) or hitung_ahli[k] != v for k, v in ahli.items()):
+        return {
+            "status": "perlu_verifikasi",
+            "alasan": ["Jumlah ahli waris harus berupa bilangan bulat."],
+            "bagian": {},
+        }
+    hadir_luar = [label for k, label in luar_lingkup.items() if hitung_ahli.get(k, 0) > 0]
     if hadir_luar:
         return {
             "status": "perlu_verifikasi",
@@ -107,17 +175,17 @@ def hitung_bagian(ahli: dict[str, int]) -> dict[str, Any]:
             "bagian": {},
         }
 
-    suami = int(ahli.get("suami", 0))
-    istri = int(ahli.get("istri", 0))
-    ibu = int(ahli.get("ibu", 0))
-    ayah = int(ahli.get("ayah", 0))
-    anak_lk = int(ahli.get("anak_laki_laki", 0))
-    anak_pr = int(ahli.get("anak_perempuan", 0))
+    suami = hitung_ahli.get("suami", 0)
+    istri = hitung_ahli.get("istri", 0)
+    ibu = hitung_ahli.get("ibu", 0)
+    ayah = hitung_ahli.get("ayah", 0)
+    anak_lk = hitung_ahli.get("anak_laki_laki", 0)
+    anak_pr = hitung_ahli.get("anak_perempuan", 0)
 
-    if suami + istri > 1:
-        return {"status": "perlu_verifikasi", "alasan": ["Suami dan istri tidak boleh hadir bersamaan."], "bagian": {}}
-    if ibu > 1 or ayah > 1 or suami > 1:
-        return {"status": "perlu_verifikasi", "alasan": ["Jumlah ibu, ayah, atau suami tidak valid."], "bagian": {}}
+    if suami and istri:
+        return {"status": "perlu_verifikasi", "alasan": ["Data tidak boleh mencatat suami dan istri pewaris secara bersamaan."], "bagian": {}}
+    if ibu > 1 or ayah > 1 or suami > 1 or istri > 4:
+        return {"status": "perlu_verifikasi", "alasan": ["Jumlah pasangan, ibu, atau ayah tidak valid; jumlah istri dibatasi paling banyak empat."], "bagian": {}}
     if any(v < 0 for v in (suami, istri, ibu, ayah, anak_lk, anak_pr)):
         return {"status": "perlu_verifikasi", "alasan": ["Jumlah ahli waris tidak boleh negatif."], "bagian": {}}
     if suami + istri + ibu + ayah + anak_lk + anak_pr == 0:
@@ -157,6 +225,9 @@ def hitung_bagian(ahli: dict[str, int]) -> dict[str, Any]:
             _bagian(bagian, "ayah", Fraction(1, 3), "KHI 177",
                     "Tidak ada anak; sisa diberikan sebagai ashabah.")
 
+    # Asal masalah dihitung dari bagian tetap sebelum tashih anak, radd, atau aul.
+    asal_masalah = _lcm_denoms([v["nilai"] for v in bagian.values()])
+
     # Anak
     if anak_lk:
         # sisa setelah bagian tetap; pembagi 2:1
@@ -177,6 +248,7 @@ def hitung_bagian(ahli: dict[str, int]) -> dict[str, Any]:
         for i in range(1, anak_pr + 1):
             _bagian(bagian, f"anak_perempuan_{i}", per_anak, "KHI 176",
                     "Anak perempuan tanpa anak laki-laki.")
+        asal_masalah = _lcm_denoms([v["nilai"] for v in bagian.values()])
 
     if not bagian:
         return {"status": "perlu_verifikasi", "alasan": ["Tidak ada bagian yang dapat dihitung."], "bagian": {}}
@@ -191,6 +263,10 @@ def hitung_bagian(ahli: dict[str, int]) -> dict[str, Any]:
         if ayah and not ada_anak:
             _bagian(bagian, "ayah", sisa, "KHI 177, fikih ashabah",
                     "Sisa untuk ayah sebagai ashabah.")
+            total = Fraction(1)
+        elif ayah and anak_pr and not anak_lk:
+            _bagian(bagian, "ayah", sisa, "KHI 177, fikih ashabah",
+                    "Sisa setelah bagian anak perempuan diberikan kepada ayah sebagai ashabah.")
             total = Fraction(1)
         else:
             # radd: sisa dibagi proporsional kepada selain pasangan
@@ -226,15 +302,12 @@ def hitung_bagian(ahli: dict[str, int]) -> dict[str, Any]:
             "catatan": v["catatan"],
         })
 
-    asal = _lcm_denoms([v["nilai"] for v in bagian.values()])
-    if total_awal > 1:
-        total_str = f"{int(total_awal * 24)}/24"
-    else:
-        total_str = fstr(total_awal)
+    penyebut_akhir = _lcm_denoms([v["nilai"] for v in bagian.values()])
+    total_str = fstr(total_awal)
     return {
         "status": status,
-        "asal_masalah": 24,
-        "penyebut_akhir": asal,
+        "asal_masalah": asal_masalah,
+        "penyebut_akhir": penyebut_akhir,
         "total_sebelum_normalisasi": total_str,
         "bagian": rows,
         "alasan": [],
@@ -245,10 +318,15 @@ def hitung(kasus: dict[str, Any]) -> dict[str, Any]:
     if kasus.get("rezim", "KHI") != "KHI":
         return {"status": "perlu_verifikasi",
                 "alasan": ["v0.1 hanya menghitung rezim KHI."]}
-    if kasus.get("ada_sengketa"):
+    sengketa = _nilai_ya(kasus.get("ada_sengketa"), bawaan=False)
+    fakta_lengkap = _nilai_ya(kasus.get("fakta_lengkap"), bawaan=True)
+    if sengketa is True:
         return {"status": "rujuk_profesional",
                 "alasan": ["Ada sengketa; pembagian final ditahan."]}
-    if not kasus.get("fakta_lengkap", True):
+    if sengketa is None or fakta_lengkap is None:
+        return {"status": "perlu_verifikasi",
+                "alasan": ["Status sengketa atau kelengkapan fakta belum diketahui."]}
+    if not fakta_lengkap:
         return {"status": "perlu_verifikasi",
                 "alasan": ["Fakta belum lengkap."]}
 

@@ -1,4 +1,4 @@
-"""LexExpert: UI knowledge base legalisasi dokumen, bukan chatbot."""
+"""NotExpert: UI knowledge base legalisasi dokumen, bukan chatbot."""
 from __future__ import annotations
 
 import base64
@@ -18,21 +18,20 @@ import dari_ontology  # noqa: E402
 import ontology_model as om  # noqa: E402
 import pembagi  # noqa: E402
 import surat  # noqa: E402
+import task_reasoning  # noqa: E402
 
 TTL = ROOT / "ontology" / "legalisasi-dokumen.ttl"
 
 
-def hero_image():
-    for ext, mime in [("jpg", "image/jpeg"), ("jpeg", "image/jpeg"),
-                      ("png", "image/png"), ("webp", "image/webp")]:
-        p = ROOT / "web" / "assets" / f"athena-hero.{ext}"
-        if p.exists():
-            return base64.b64encode(p.read_bytes()).decode(), mime
-    return "", ""
+def asset_b64(name: str) -> str:
+    p = ROOT / "web" / "assets" / name
+    if p.exists():
+        return base64.b64encode(p.read_bytes()).decode()
+    return ""
 KASUS = semua_kasus()
 METRIK = om.metrics()
 COUNTS = om.task_counts()
-RULES = om.rules()
+Rules = om.rules()
 ELEMENTS = om.elements()
 
 DOMAIN_TASK = {
@@ -44,254 +43,310 @@ DOMAIN_TASK = {
 }
 
 st.set_page_config(
-    page_title="NOTEXPERT · Mother of Law",
+    page_title="NotExpert · Themis",
     page_icon="§",
     layout="wide",
     initial_sidebar_state="expanded",
 )
 
 CSS = """
-@import url('https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400;500;600;700&family=Oswald:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
-
 :root {
-  --bg: #170c0e;
-  --panel: #211114;
-  --panel2: #2a171a;
-  --ink: #f4eae5;
-  --muted: #b39c96;
-  --line: #3a2024;
-  --line2: #5a2c32;
-  --gold: #c9a25e;
-  --cream: #f2e6d2;
-  --cream-soft: #e8d5b5;
-  --aegean: #d23a3a;
-  --aegean-soft: #2a1013;
-  --terracotta: #d08a4a;
-  --terracotta-soft: #2a1b12;
-  --olive: #c9a25e;
-  --olive-soft: #2a2114;
-  --wine: #e34b4b;
-  --wine-soft: #2a1214;
-  --maroon: #5a1018;
-  --display: 'Oswald', 'Arial Narrow', Impact, sans-serif;
-  --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --body: 'Mona Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --bg: #f0e7d5;
+  --panel: #f8f2e6;
+  --panel2: #eadcc7;
+  --ink: #2b1d1a;
+  --muted: #6b5a4e;
+  --line: #dccdb4;
+  --line2: #c4af8f;
+  --leather: #4a3428;
+  --leather-light: #6b4c36;
+  --leather-soft: #e8ded2;
+  --accent: #5e3232;
+  --accent-deep: #472525;
+  --accent-soft: #e5d7d2;
+  --cream: #f0e7d5;
+  --cream2: #e4d5bc;
+  --gold: #9a7440;
+  --brown: #5e3232;
+  --red: #9b3b34;
+  --red-soft: #f2ddd8;
+  --green: #2f6b3a;
+  --green-soft: #8fdd88;
+  --aegean: #4a3428;
+  --aegean-soft: #e8ded2;
+  --terracotta: #5e3232;
+  --terracotta-soft: #e5d7d2;
+  --olive: #4a3428;
+  --olive-soft: #e8ded2;
+  --wine: #5e3232;
+  --wine-soft: #e5d7d2;
+  --display: 'Times New Roman', Times, serif;
+  --body: 'Times New Roman', Times, serif;
+  --mono: 'Times New Roman', Times, serif;
 }
 .stApp {
   background:
-    radial-gradient(circle at 82% 2%, rgba(201,162,94,.18), transparent 30%),
-    radial-gradient(circle at 12% 0%, rgba(242,230,210,.06), transparent 26%),
-    radial-gradient(circle at 14% 0%, rgba(210,58,58,.12), transparent 32%),
-    repeating-linear-gradient(0deg, rgba(241,230,224,.018) 0 1px, transparent 1px 6px),
+    radial-gradient(circle at 18% 0%, rgba(27,58,95,.07), transparent 32%),
+    radial-gradient(circle at 84% 8%, rgba(122,62,62,.10), transparent 26%),
+    radial-gradient(rgba(43,29,26,.04) 1px, transparent 1px) 0 0 / 3px 3px,
     var(--bg);
   color: var(--ink);
 }
-.stApp::before { content: ""; position: fixed; inset: 0; border: 4px solid #4a2025; pointer-events: none; z-index: 9998; }
 #MainMenu, footer, header[data-testid="stHeader"] { visibility: hidden; }
-[data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"] { display: none !important; }
-.block-container { max-width: 1280px; padding: 0 1.6rem 4rem 1.6rem; }
+[data-testid="stExpandSidebarButton"] {
+  display: flex !important; visibility: visible !important;
+  position: fixed !important; top: 10px !important; left: 10px !important;
+  z-index: 10000 !important; width: 34px !important; height: 34px !important;
+  background: var(--leather) !important; color: #ffffff !important;
+  border: 1px solid #6b4c36 !important; border-radius: 0 !important;
+  align-items: center !important; justify-content: center !important;
+}
+[data-testid="stExpandSidebarButton"] svg { fill: #ffffff !important; color: #ffffff !important; }
+[data-testid="stSidebarCollapseButton"] { visibility: visible !important; }
+[data-testid="stSidebarCollapseButton"] button { color: #fff6e8 !important; }
+[data-testid="stSidebarCollapseButton"] [data-testid="stIconMaterial"],
+[data-testid="stExpandSidebarButton"] [data-testid="stIconMaterial"] { color: #fff6e8 !important; }
+.block-container { max-width: 1280px; padding: 0 2rem 3.5rem 2rem; }
 html, body, [class*="css"], .stMarkdown, p, div, span, label, button, input { font-family: var(--body); }
-h1, h2, h3, .display, .page-title, .hero-title, .task-title, .stat-value,
-.praxis-title, .module-title, .kanon-title { font-family: var(--display); font-weight: 500; letter-spacing: -.01em; }
+h1, h2, h3, .display, .page-title, .hero-title, .rp-title, .why-title,
+.layanan-title, .portal-heading, .module-title { font-family: var(--display); font-weight: 700; letter-spacing: -.015em; }
+* { text-transform: none !important; }
 
-/* top nav */
-.st-key-topnav { position: sticky; top: 0; z-index: 100; background: rgba(23,12,14,.94);
-  backdrop-filter: blur(6px); border-bottom: 1px solid var(--line2); padding: 8px 0 0 0; margin-bottom: 8px; }
-.st-key-topnav .stButton > button { background: transparent; border: none; box-shadow: none;
-  color: var(--ink); font-family: var(--mono); font-size: 9px; letter-spacing: .1em;
-  text-transform: uppercase; padding: 4px 6px; min-height: 26px; border-radius: 0; }
-.st-key-topnav .stButton > button:hover { color: var(--aegean); background: transparent; }
-.st-key-topnav .stButton > button[kind="primary"] { color: var(--aegean); background: transparent;
-  border-bottom: 2px solid var(--aegean); }
-.st-key-topnav [data-testid="stPopover"] button { background: transparent; border: none; box-shadow: none;
-  color: var(--ink); font-family: var(--mono); font-size: 9px; letter-spacing: .1em;
-  text-transform: uppercase; padding: 4px 6px; min-height: 26px; }
-.st-key-topnav [data-testid="stPopover"] button:hover { color: var(--aegean); }
-.st-key-navrow { border-top: 1px solid var(--line); padding-top: 4px; margin-top: 4px; }
-.st-key-modetoggle .stButton > button { font-size: 8px; border: 1px solid var(--line2); padding: 2px 6px; min-height: 22px; }
-.st-key-modetoggle .stButton > button[kind="primary"] { background: var(--aegean); color: #fff; border-color: var(--aegean); }
-.nav-left { font-family: var(--mono); font-size: 8.5px; line-height: 1.5; letter-spacing: .12em;
-  text-transform: uppercase; color: var(--muted); padding-top: 4px; }
-.nav-left b { color: var(--ink); font-weight: 600; }
-.brand-center { display: flex; justify-content: center; align-items: center; gap: 9px; padding-top: 2px; }
-.brand-owl { width: 32px; height: 32px; border: 1px solid var(--gold); display: flex; align-items: center; justify-content: center; }
-.brand-word { font-family: var(--display); font-size: 19px; line-height: 1; letter-spacing: .07em; color: var(--ink); }
-.brand-sub { font-family: var(--mono); font-size: 6.5px; letter-spacing: .18em; color: var(--muted); margin-top: 2px; }
+/* sidebar */
+[data-testid="stSidebar"] { background: var(--leather); border-right: 1px solid #2a1c15; }
+[data-testid="stSidebar"] .block-container { padding: 1rem .9rem 1.5rem .9rem; }
+[data-testid="stSidebar"] .stButton > button {
+  background: transparent; border: none; box-shadow: none;
+  text-align: left !important; justify-content: flex-start !important;
+  color: #f3e8d8; font-family: var(--body); font-size: 14.5px; font-weight: 500;
+  padding: 7px 12px; min-height: 34px; border-radius: 0;
+}
+[data-testid="stSidebar"] .stButton > button p,
+[data-testid="stSidebar"] .stButton > button div {
+  text-align: left !important; width: 100%; justify-content: flex-start !important;
+}
+[data-testid="stSidebar"] .stButton > button[kind="primary"] p { color: var(--accent) !important; text-align: center !important; }
+[data-testid="stSidebar"] .stButton > button:hover { background: #6b4c36; color: #fff6e8; }
+[data-testid="stSidebar"] .stButton > button[kind="primary"] { background: var(--cream); color: var(--accent); font-weight: 700; border: 1px solid var(--accent); }
+[data-testid="stSidebar"] .stButton > button[kind="primary"]:hover {
+  background: var(--cream2); color: var(--accent); border-color: var(--accent);
+}
+[data-testid="stSidebar"] .stButton > button[kind="primary"]:hover p { color: var(--accent) !important; }
+.side-brand { display: flex; gap: 14px; align-items: center; padding: 6px 6px 18px 6px; }
+.side-mark { width: 68px; height: 68px; background: transparent; border: none;
+  display: flex; align-items: center; justify-content: center; }
+.side-mark svg { width: 68px; height: 68px; }
+.side-word { font-family: var(--display); font-size: 31px; line-height: 1; color: #fff6e8; letter-spacing: .01em; font-weight: 800; }
+.side-sub { font-family: var(--mono); font-size: 9.5px; letter-spacing: .16em; color: #e0d2c2; margin-top: 3px; }
+.side-section { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; color: #e0d2c2;
+  font-weight: 600; text-transform: uppercase; margin: 17px 8px 6px 8px; padding-bottom: 6px;
+  border-bottom: 1px dotted #7a5a45; }
+.side-foot { font-family: var(--mono); font-size: 10px; color: #c9b8a5; padding: 18px 8px 0 8px; letter-spacing: .06em; }
+.st-key-sidemode .stButton > button { font-size: 12px; border: 1px solid #7a5a45; padding: 4px 6px; min-height: 28px; color: #f3e8d8; }
+.st-key-sidemode .stButton > button[kind="primary"] { background: var(--cream); color: var(--accent); border-color: var(--accent); font-weight: 700; }
+.st-key-sidemode .stButton > button[kind="primary"]:hover {
+  background: var(--cream2); color: var(--accent); border-color: var(--accent);
+}
+.side-caption { font-size: 11px; color: #e0d2c2; line-height: 1.45; padding: 4px 8px 2px 8px; }
 
-/* editorial type */
-.kicker, .section-label { font-family: var(--mono); font-size: 8.5px; letter-spacing: .14em;
-  text-transform: uppercase; color: var(--gold); font-weight: 600; }
+/* portal bar removed */
+
+/* type */
+.kicker, .section-label { font-family: var(--mono); font-size: 10px; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--accent); font-weight: 600; }
 .kicker { margin-bottom: 8px; }
-.section-label { border-top: 1px solid var(--gold); padding-top: 7px; margin: 0 0 12px 0; }
-.page-title { font-family: var(--display); font-size: clamp(48px, 8vw, 96px); line-height: .92;
-  text-transform: uppercase; letter-spacing: -.02em; color: var(--ink); margin: 0 0 12px 0; }
-.lede, .page-desc { color: var(--muted); font-size: 14px; line-height: 1.6; max-width: 780px; }
-.red-rule { height: 2px; background: var(--aegean); margin: 20px 0 24px 0; }
+.section-label { border-top: 1px solid var(--line2); padding-top: 7px; margin: 0 0 12px 0; }
+.page-title { font-family: var(--display); font-size: clamp(48px, 6vw, 72px); line-height: .98;
+  font-weight: 700; letter-spacing: -.02em; color: var(--ink); margin: 0 0 10px 0; text-transform: none; }
+.lede, .page-desc { color: var(--muted); font-size: 15px; line-height: 1.6; max-width: 780px; }
+.red-rule { height: 1px; background: var(--accent); margin: 18px 0 24px 0; }
 .hr { height: 1px; background: var(--line); margin: 18px 0 16px 0; }
 .ornament, .meander { display: none; }
 
-/* hero banner */
-.hero-banner { position: relative; display: flex; flex-direction: column; justify-content: space-between;
-  min-height: 560px; border: 1px solid var(--line2); background-color: var(--maroon);
-  background-size: cover; background-position: center 30%; overflow: hidden; margin-top: 10px; }
-.hero-shade { position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(23,12,14,.25) 0%, rgba(23,12,14,.55) 42%, rgba(23,12,14,.96) 100%); }
-.hero-banner::after { content: ""; position: absolute; inset: 0; pointer-events: none;
-  background-image: radial-gradient(rgba(0,0,0,.42) 1px, transparent 1px);
-  background-size: 3px 3px; mix-blend-mode: multiply; opacity: .55; }
-.hero-top { position: relative; z-index: 2; display: flex; justify-content: space-between; gap: 20px;
-  padding: 14px 18px; font-family: var(--mono); font-size: 8px; letter-spacing: .12em;
-  text-transform: uppercase; color: var(--ink); border-bottom: 1px solid rgba(201,162,94,.45); }
-.hero-copy { position: relative; z-index: 2; padding: 0 22px 18px 22px; margin-top: auto; }
-.hero-brand { font-family: var(--mono); font-size: 10px; letter-spacing: .22em; color: var(--gold);
-  text-transform: uppercase; margin-bottom: 8px; }
-.hero-title { font-family: var(--display); font-weight: 600; font-size: clamp(58px, 10vw, 132px); line-height: .81;
-  letter-spacing: -.02em; text-transform: uppercase; color: var(--ink); margin: 0; }
-.hero-title .red { color: var(--cream); }
-.hero-sub { max-width: 640px; color: var(--muted); font-size: 13px; line-height: 1.55; margin-top: 12px; }
-.hero-bottom { position: relative; z-index: 2; display: flex; justify-content: space-between; gap: 20px;
-  padding: 12px 18px 13px; font-family: var(--mono); font-size: 7.5px; letter-spacing: .1em;
-  color: var(--muted); text-transform: uppercase; border-top: 1px solid rgba(201,162,94,.35); }
-.hero-owl { position: absolute; right: 3%; top: 10%; width: 38%; opacity: .18; z-index: 1; }
-.hero-owl svg { width: 100%; height: auto; }
-.hero-scales { position: absolute; left: 3%; top: 12%; width: 24%; opacity: .32; z-index: 1; }
-.hero-scales svg { width: 100%; height: auto; }
-.hero-cta { margin-top: 12px; }
-
-.marquee { background: var(--gold); color: var(--maroon); overflow: hidden; border-top: 1px solid var(--gold);
-  border-bottom: 1px solid var(--gold); margin: 14px 0 0 0; }
-.marquee-track { display: flex; width: max-content; animation: marquee 26s linear infinite;
-  font-family: var(--mono); font-size: 8.5px; letter-spacing: .16em; text-transform: uppercase; padding: 8px 0; }
-.marquee-track span { padding: 0 20px; white-space: nowrap; }
-.marquee-track span::after { content: "/"; color: var(--maroon); padding-left: 20px; }
-@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+/* hero */
+.hero-spacer { height: 64px; }
+.hero-title { font-family: var(--display); font-size: clamp(44px, 5vw, 64px); line-height: .98;
+  font-weight: 700; color: var(--ink); margin: 8px 0 14px 0; letter-spacing: -.02em; }
+.hero-title .accent { color: var(--green); }
+.hero-sub { max-width: 640px; color: var(--muted); font-size: 16px; line-height: 1.6; }
+.hero-meta { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; color: var(--muted);
+  text-transform: uppercase; border-top: 1px dotted var(--line2); margin-top: 20px; padding-top: 8px; }
+.right-panel { position: relative; min-height: 480px; border: 1px solid var(--line2);
+  background-color: #241312; background-size: cover; background-position: center 20%; overflow: hidden; }
+.right-panel .shade { position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(36,19,18,.18), rgba(36,19,18,.82) 78%, rgba(36,19,18,.97)); }
+.right-panel::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(rgba(255,255,255,.18) 1px, transparent 1px);
+  background-size: 3px 3px; mix-blend-mode: overlay; opacity: .4; }
+.rp-copy { position: absolute; z-index: 2; left: 18px; right: 18px; bottom: 18px; }
+.rp-label { font-family: var(--mono); font-size: 9.5px; letter-spacing: .14em; color: #e7cfc7; text-transform: uppercase; }
+.rp-title { font-family: var(--display); font-size: 32px; font-weight: 700; line-height: 1; color: #fff6e8; margin-top: 6px; }
+.rp-credit { font-family: var(--mono); font-size: 8px; letter-spacing: .08em; color: #c9a9a2;
+  margin-top: 8px; text-transform: uppercase; }
 
 /* sections */
 .section-head { display: flex; align-items: flex-end; justify-content: space-between;
-  border-top: 1px solid var(--line2); padding-top: 9px; margin: 42px 0 18px 0; }
-.section-head h2 { font-family: var(--display); font-size: 38px; text-transform: uppercase; margin: 0; line-height: .95; }
-.section-head .meta { font-family: var(--mono); font-size: 8.5px; color: var(--muted); letter-spacing: .08em; }
+  border-top: 1px solid var(--line2); padding-top: 8px; margin: 36px 0 16px 0; }
+.section-head h2 { font-family: var(--display); font-size: 36px; font-weight: 700; margin: 0; line-height: 1; color: var(--ink); }
+.section-head .meta { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: .08em; }
 
-/* cards and tasks */
-.card, .card-soft, .task-card, .kanon, .praxis-card { border-radius: 0; }
+/* cards */
+.card, .card-soft, .why-card, .protocol-card { border-radius: 0; }
 .card { background: var(--panel); border: 1px solid var(--line2); padding: 18px 20px; }
+.klien-card { min-height: 156px; }
 .card-soft { background: var(--panel2); border: 1px solid var(--line); padding: 15px 17px; }
-.task-card { background: var(--panel); border: 1px solid var(--line2); border-top: 2px solid var(--gold); padding: 20px 20px 16px 20px;
-  min-height: 220px; margin-bottom: 10px; transition: background .15s, border-color .15s; }
-.task-card:hover { background: #2a1418; border-color: var(--gold); }
-.task-num { font-family: var(--mono); font-size: 10px; color: var(--gold); letter-spacing: .08em; }
-.task-title { font-family: var(--display); font-size: 28px; text-transform: uppercase; line-height: 1;
-  color: var(--ink); margin: 10px 0 8px 0; }
-.task-desc { color: var(--muted); font-size: 12px; line-height: 1.55; min-height: 58px; }
-.task-meta { font-family: var(--mono); color: var(--muted); font-size: 8px; letter-spacing: .05em;
-  text-transform: uppercase; border-top: 1px solid var(--line); margin-top: 12px; padding-top: 8px; }
-.praxis-card { background: var(--panel); border: 1px solid var(--line2); padding: 20px; min-height: 170px; }
-.praxis-title { font-family: var(--display); font-size: 24px; text-transform: uppercase; margin: 8px 0 6px 0; }
-.praxis-card .small { min-height: 44px; }
+.why-card { background: var(--panel); border: 1px solid var(--line); border-top: 1px solid var(--accent); padding: 18px; min-height: 180px; }
+.why-num { font-family: var(--mono); font-size: 10px; color: var(--accent); letter-spacing: .08em; }
+.why-title { font-family: var(--display); font-size: 24px; font-weight: 700; color: var(--ink); margin: 8px 0 6px 0; line-height: 1.05; }
+.why-card .small { min-height: 52px; font-size: 12px; }
+.image-tile { position: relative; min-height: 300px; border: 1px solid var(--line2);
+  background-size: cover; background-position: center; overflow: hidden; }
+.image-tile .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(36,19,18,.1), rgba(36,19,18,.85)); }
+.image-tile .cap { position: absolute; left: 16px; right: 16px; bottom: 14px; z-index: 2;
+  font-family: var(--mono); font-size: 8px; letter-spacing: .12em; color: #f0e7d5; text-transform: uppercase; }
+.image-tile::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(rgba(255,255,255,.15) 1px, transparent 1px); background-size: 3px 3px;
+  mix-blend-mode: overlay; opacity: .3; }
+.evidence-grid { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line2); background: var(--panel); }
+.evidence-cell { padding: 18px 20px; border-right: 1px solid var(--line); }
+.evidence-cell:last-child { border-right: none; }
+.evidence-value { font-family: var(--display); font-size: 50px; line-height: .9; color: var(--ink); }
+.evidence-value.accent { color: var(--accent); }
+.evidence-label { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; color: var(--muted);
+  text-transform: uppercase; margin-top: 8px; line-height: 1.5; }
 
-/* stats band */
-.stat-band { display: grid; grid-template-columns: repeat(4, 1fr); background: #120809; color: var(--ink);
-  border: 1px solid var(--gold); }
-.stat-cell { padding: 20px 20px 18px 20px; border-right: 1px solid var(--line); }
-.stat-cell:last-child { border-right: none; }
-.stat-value { font-family: var(--display); font-size: 52px; line-height: .9; color: var(--cream); }
-.stat-value.red { color: var(--gold); }
-.stat-label { font-family: var(--mono); font-size: 8px; letter-spacing: .14em; color: var(--muted); margin-top: 8px; text-transform: uppercase; }
+/* service menu */
+.st-key-layanan-menu { background: var(--panel); border: 1px solid var(--leather); border-top: 3px solid var(--leather); padding: 22px 24px; }
+.layanan-section { font-family: var(--mono); font-size: 9.5px; letter-spacing: .14em; color: var(--leather);
+  text-transform: uppercase; border-bottom: 1px dotted var(--line2); padding-bottom: 5px; margin-bottom: 8px; }
+.layanan-title { font-family: var(--display); font-size: 44px; font-weight: 700; color: var(--leather); line-height: .9; }
+.layanan-sub { font-family: var(--mono); font-size: 8.5px; letter-spacing: .12em; color: var(--muted);
+  text-transform: uppercase; margin: 7px 0 0 0; }
+.st-key-layanan-menu .stButton > button { background: transparent; color: var(--ink);
+  border: none; border-bottom: 1px dotted var(--line2); border-radius: 0; text-align: left !important;
+  justify-content: flex-start !important; font-family: var(--body); font-size: 11px;
+  letter-spacing: .01em; padding: 7px 0; min-height: 31px; margin: 0; }
+.st-key-layanan-menu .stButton > button p,
+.st-key-layanan-menu .stButton > button div {
+  text-align: left !important; width: 100%; justify-content: flex-start !important;
+}
+.st-key-layanan-menu .stButton > button:hover { background: var(--leather-soft); color: var(--leather); }
 
-/* module */
-.module-title { font-family: var(--display); font-size: 22px; text-transform: uppercase; color: var(--ink); margin: 0 0 4px 0; }
-.module-desc { color: var(--muted); font-size: 12.5px; line-height: 1.55; margin: 0; }
-.module-meta { text-align: right; color: var(--muted); font-size: 10.5px; line-height: 1.5; }
-.module-meta b { color: var(--ink); font-weight: 600; }
-.tabula { font-family: var(--mono); font-size: 9px; letter-spacing: .14em; color: var(--aegean); font-weight: 600; margin: 6px 0 4px 0; text-transform: uppercase; }
+/* portal panel */
+.st-key-portal-panel { background: var(--panel); border: 1px solid var(--leather); border-top: 3px solid var(--leather); padding: 22px 24px; }
+.portal-section { font-family: var(--mono); font-size: 9.5px; letter-spacing: .14em; color: var(--leather);
+  text-transform: uppercase; border-bottom: 1px dotted var(--line2); padding-bottom: 5px; margin-top: 16px; }
+.portal-heading { font-family: var(--display); font-size: 44px; font-weight: 700; line-height: .9; color: var(--leather); margin: 8px 0 10px 0; }
+.st-key-portal-panel .stButton > button { background: transparent; border: none; border-bottom: 1px dotted var(--line2);
+  border-radius: 0; color: var(--ink); text-align: left !important; justify-content: flex-start !important; font-family: var(--body);
+  font-size: 13px; padding: 8px 0; min-height: 34px; }
+.st-key-portal-panel .stButton > button p,
+.st-key-portal-panel .stButton > button div {
+  text-align: left !important; width: 100%; justify-content: flex-start !important;
+}
+.st-key-portal-panel .stButton > button:hover { background: var(--leather-soft); color: var(--leather); }
 
-/* chips */
+/* chips, tables, metrics */
 .chip { display: inline-block; padding: 3px 7px; border-radius: 0; font-family: var(--mono);
-  font-size: 8px; font-weight: 600; letter-spacing: .03em; margin: 2px 4px 2px 0;
+  font-size: 9.5px; font-weight: 600; letter-spacing: .03em; margin: 2px 4px 2px 0;
   border: 1px solid var(--line2); text-transform: uppercase; }
-.chip-ok { background: var(--panel2); color: var(--gold); border-color: var(--line2); }
-.chip-warn { background: var(--aegean-soft); color: var(--aegean); border-color: var(--aegean); }
-.chip-bad { background: var(--aegean); color: #fff; border-color: var(--aegean); }
+.chip-ok { background: var(--leather-soft); color: var(--leather); border-color: #c9b8a5; }
+.chip-warn { background: var(--cream); color: var(--brown); border-color: var(--gold); }
+.chip-bad { background: var(--red); color: #fff; border-color: var(--red); }
 .chip-neutral { background: var(--panel2); color: var(--muted); border-color: var(--line); }
 .chip-line { background: transparent; border: 1px solid var(--line2); color: var(--muted); }
-
-/* metrics, tables, rules */
-.metric-value { font-family: var(--display); font-size: 30px; color: var(--ink); line-height: 1; }
-.metric-label { font-family: var(--mono); font-size: 8px; letter-spacing: .12em; color: var(--muted);
-  font-weight: 600; margin-top: 8px; text-transform: uppercase; }
-.tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-.tbl th { text-align: left; font-family: var(--mono); font-size: 8px; letter-spacing: .1em;
-  text-transform: uppercase; color: var(--gold); font-weight: 600; padding: 8px 9px;
-  border-bottom: 1px solid var(--gold); }
-.tbl td { padding: 9px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.45; }
+.metric-value { font-family: var(--display); font-size: 34px; color: var(--ink); line-height: 1; }
+.metric-label { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; color: var(--muted);
+  font-weight: 600; margin-top: 7px; text-transform: uppercase; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.tbl th { text-align: left; font-family: var(--mono); font-size: 9px; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--accent); font-weight: 600; padding: 8px 9px;
+  border-bottom: 1px solid var(--accent); }
+.tbl td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.45; }
 .tbl tr:last-child td { border-bottom: none; }
-.rule-card { background: var(--panel); border: 1px solid var(--line); border-left: 2px solid var(--aegean);
+.rule-card { background: var(--panel); border: 1px solid var(--line); border-left: 2px solid var(--accent);
   padding: 12px 14px; margin-bottom: 8px; }
-.rule-code { font-family: var(--mono); font-size: 8.5px; font-weight: 600; color: var(--gold);
-  background: var(--gold-soft); padding: 2px 5px; }
-.rule-title { font-size: 12.5px; font-weight: 600; color: var(--ink); margin-left: 8px; }
-.rule-src { color: var(--muted); font-size: 10.5px; margin-top: 4px; }
-.rule-atom { font-family: var(--mono); font-size: 9.5px; color: #d8c8c2; background: #1b0e11;
+.rule-code { font-family: var(--mono); font-size: 9.5px; font-weight: 600; color: var(--accent-deep);
+  background: var(--accent-soft); padding: 2px 5px; }
+.rule-title { font-size: 13.5px; font-weight: 600; color: var(--ink); margin-left: 8px; }
+.rule-src { color: var(--muted); font-size: 11.5px; margin-top: 4px; }
+.rule-atom { font-family: var(--mono); font-size: 10.5px; color: var(--ink); background: #f7f1e4;
   border: 1px solid var(--line); padding: 7px 8px; margin-top: 6px; line-height: 1.55; overflow-wrap: anywhere; }
 
+/* notes */
 .empty { border: 1px dashed var(--line2); padding: 26px 18px; text-align: center; color: var(--muted);
-  font-family: var(--mono); font-size: 9.5px; line-height: 1.7; background: var(--panel); text-transform: uppercase; }
-.note { background: var(--gold-soft); border-left: 2px solid var(--gold); padding: 10px 12px; color: #e8d3a8; font-size: 11.5px; line-height: 1.55; }
-.warn { background: var(--aegean-soft); border: 1px solid var(--aegean); padding: 10px 12px; color: #f0b0a8; font-size: 11.5px; line-height: 1.55; }
-.bad { background: #240c10; border: 1px solid var(--aegean); padding: 10px 12px; color: #f0b0a8; font-size: 11.5px; line-height: 1.55; }
-.ok { background: var(--olive-soft); border: 1px solid #4a3d24; padding: 10px 12px; color: #e8d3a8; font-size: 11.5px; line-height: 1.55; }
-.small { color: var(--muted); font-size: 10.5px; line-height: 1.5; }
-.tiny { font-family: var(--mono); color: var(--muted); font-size: 8px; letter-spacing: .1em; font-weight: 600; text-transform: uppercase; }
+  font-family: var(--mono); font-size: 10px; line-height: 1.7; background: var(--panel); text-transform: uppercase; }
+.note { background: var(--leather-soft); border-left: 2px solid var(--leather); padding: 10px 12px; color: var(--ink); font-size: 12.5px; line-height: 1.55; }
+.warn { background: var(--accent-soft); border: 1px solid #c9a9a2; padding: 10px 12px; color: var(--accent-deep); font-size: 12.5px; line-height: 1.55; }
+.bad { background: var(--red); border: 1px solid var(--red); padding: 10px 12px; color: #ffffff; font-size: 12.5px; line-height: 1.55; }
+.ok { background: var(--leather-soft); border: 1px solid #c9b8a5; padding: 10px 12px; color: var(--leather); font-size: 12.5px; line-height: 1.55; }
+.small { color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+.tiny { font-family: var(--mono); color: var(--muted); font-size: 10px; letter-spacing: .1em; font-weight: 600; text-transform: uppercase; }
+
+/* protocol */
+.protocol-card { border: 1px solid var(--line); border-top: 1px solid var(--accent); background: var(--panel); padding: 14px 15px; min-height: 160px; }
+.protocol-title { font-family: var(--mono); font-size: 9.5px; letter-spacing: .13em; color: var(--accent); text-transform: uppercase; }
+.protocol-list { margin: 8px 0 0 15px; padding: 0; color: var(--muted); font-size: 12.5px; line-height: 1.65; }
+.protocol-list li { margin-bottom: 3px; }
+.bar { height: 6px; background: var(--accent-soft); border: 1px solid var(--line2); margin: 7px 0 4px 0; }
+.bar > i { display: block; height: 100%; background: var(--accent); }
+.status-line { font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; color: var(--muted); text-transform: uppercase; }
 
 /* paper preview */
 .papyrus-wrap { position: relative; border: 1px solid var(--line2); background: #fff; }
-.papyrus { background: #fbf4e6; padding: 30px 32px; white-space: pre-wrap; font-family: Georgia, 'Times New Roman', serif;
-  font-size: 12.5px; line-height: 1.8; color: #1a0c0c; }
-.stamp { position: absolute; top: 14px; right: 14px; border: 2px solid #8f0010; color: #8f0010;
+.papyrus { background: #fbf7ed; padding: 30px 32px; white-space: pre-wrap; font-family: var(--body);
+  font-size: 12.5px; line-height: 1.8; color: var(--ink); }
+.stamp { position: absolute; top: 14px; right: 14px; border: 2px solid var(--accent); color: var(--accent);
   font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: .18em; padding: 3px 8px;
-  transform: rotate(-8deg); background: rgba(255,255,255,.8); z-index: 2; }
+  transform: rotate(-8deg); background: rgba(255,255,255,.85); z-index: 2; }
 
 /* controls */
-.stButton > button { background: var(--panel); color: var(--cream); border: 1px solid var(--gold);
-  border-radius: 0; font-family: var(--mono); font-size: 9px; letter-spacing: .06em; text-transform: uppercase; }
-.stButton > button:hover { background: var(--aegean); color: #fff; border-color: var(--aegean); }
-.stButton > button[kind="primary"] { background: var(--cream); color: var(--maroon); border: 1px solid var(--gold); }
-.stButton > button[kind="primary"]:hover { background: var(--gold); color: var(--maroon); }
-.stDownloadButton > button { background: var(--panel); color: var(--cream); border: 1px solid var(--gold);
-  border-radius: 0; font-family: var(--mono); font-size: 9px; text-transform: uppercase; }
-.stDownloadButton > button:hover { background: var(--gold); color: var(--maroon); }
+.stButton > button { background: transparent; color: var(--ink); border: 1px solid var(--line2);
+  border-radius: 0; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+.stButton > button:hover { background: var(--accent); color: #fff6e8; border-color: var(--accent); }
+.stButton > button[kind="primary"] { background: var(--accent); color: #fff6e8; border: 1px solid var(--accent); }
+.stButton > button[kind="primary"]:hover { background: var(--accent-deep); border-color: var(--accent-deep); }
+.st-key-hero_waris .stButton > button[kind="primary"] p { color: var(--green-soft) !important; }
+.st-key-hero_waris .stButton > button[kind="primary"]:hover p { color: #d8f5d2 !important; }
+[data-testid="stFormSubmitButton"] > button { background: var(--accent); color: #fff6e8;
+  border: 1px solid var(--accent); border-radius: 0; font-family: var(--mono);
+  font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+[data-testid="stFormSubmitButton"] > button:hover { background: var(--accent-deep); border-color: var(--accent-deep); }
+[data-testid="stFormSubmitButton"] > button p { color: inherit !important; }
+.stDownloadButton > button { background: transparent; color: var(--ink); border: 1px solid var(--line2);
+  border-radius: 0; font-family: var(--mono); font-size: 11px; text-transform: uppercase; }
+.stDownloadButton > button:hover { background: var(--accent); color: #fff6e8; }
 [data-testid="stWidgetLabel"] label, .stSelectbox label, .stNumberInput label, .stTextInput label {
-  color: var(--muted) !important; font-family: var(--mono); font-size: 8px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--muted) !important; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
 }
-div[data-baseweb="select"] > div { background: #1b0e11; border: 1px solid var(--line2); border-radius: 0; color: var(--ink); }
-div[data-baseweb="input"] > div { background: #1b0e11; border: 1px solid var(--line2); border-radius: 0; }
-.stTextInput input, .stNumberInput input { background: #1b0e11; color: var(--ink); }
+div[data-baseweb="select"] > div { background: #fbf7ed; border: 1px solid var(--line2); border-radius: 0; color: var(--ink); }
+div[data-baseweb="input"] > div { background: #fbf7ed; border: 1px solid var(--line2); border-radius: 0; }
+.stTextInput input, .stNumberInput input { background: #fbf7ed; color: var(--ink); }
 div[data-baseweb="select"] * { color: var(--ink); }
 div[data-baseweb="popover"] * { color: var(--ink); }
-div[data-baseweb="popover"] ul { background: #14090b; border: 1px solid var(--line2); }
-div[data-baseweb="popover"] li:hover { background: var(--aegean-soft); }
-input::placeholder { color: #7d6965; }
+div[data-baseweb="popover"] ul { background: #fbf7ed; border: 1px solid var(--line2); }
+div[data-baseweb="popover"] li:hover { background: var(--accent-soft); }
+input::placeholder, textarea::placeholder { color: #7a6a55 !important; opacity: 1; }
 button[data-testid="stNumberInputStepDown"], button[data-testid="stNumberInputStepUp"] {
-  color: var(--ink); background: #1b0e11; border-color: var(--line);
+  color: var(--ink); background: #fbf7ed; border-color: var(--line2);
 }
 summary { color: var(--ink); }
 [data-testid="stForm"] { border: none; padding: 0; }
 [data-testid="stExpander"] details { background: var(--panel); border: 1px solid var(--line2); }
 [data-testid="stMarkdownContainer"] p, [data-testid="stMarkdownContainer"] li { color: inherit; }
 
-/* protocol */
-.protocol-card { border: 1px solid var(--line2); border-top: 1px solid var(--gold); background: var(--panel); padding: 14px 15px; min-height: 160px; }
-.protocol-title { font-family: var(--mono); font-size: 8px; letter-spacing: .13em; color: var(--gold); text-transform: uppercase; }
-.protocol-list { margin: 8px 0 0 15px; padding: 0; color: var(--muted); font-size: 11px; line-height: 1.65; }
-.protocol-list li { margin-bottom: 3px; }
-.bar { height: 6px; background: #2a171a; border: 1px solid var(--line2); margin: 7px 0 4px 0; }
-.bar > i { display: block; height: 100%; background: var(--aegean); }
-.status-line { font-family: var(--mono); font-size: 8.5px; letter-spacing: .06em; color: var(--muted); text-transform: uppercase; }
-
 /* footer */
-.footer { border-top: 1px solid var(--gold); margin-top: 44px; padding-top: 14px;
+.footer { border-top: 1px solid var(--line2); margin-top: 40px; padding-top: 12px;
   display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap;
-  font-family: var(--mono); font-size: 8px; letter-spacing: .08em; color: var(--muted); text-transform: uppercase; }
+  font-family: var(--mono); font-size: 9.5px; letter-spacing: .08em; color: var(--muted); text-transform: uppercase; }
+html, body, .stApp, .stApp *, button, input, select, textarea {
+  font-family: 'Times New Roman', Times, serif !important;
+}
+[data-testid="stIconMaterial"] {
+  font-family: "Material Symbols Rounded", sans-serif !important;
+  font-weight: normal !important;
+  font-style: normal !important;
+}
 """
 
 st.markdown(f"<style>{CSS}</style>", unsafe_allow_html=True)
@@ -302,13 +357,18 @@ def esc(x) -> str:
     return html.escape(str(x))
 
 
+def cap(text) -> str:
+    text = str(text)
+    return text[:1].upper() + text[1:] if text else text
+
+
 def chip(text: str, kind: str = "neutral") -> str:
     cls = {"ok": "chip-ok", "warn": "chip-warn", "bad": "chip-bad", "line": "chip-line"}.get(kind, "chip-neutral")
-    return f'<span class="chip {cls}">{esc(text)}</span>'
+    return f'<span class="chip {cls}">{esc(cap(text))}</span>'
 
 
 def status_kind(s: str) -> str:
-    if s in {"Pas", "Siap diperiksa profesional", "teruji"}:
+    if s in {"Pas", "Siap diperiksa profesional", "Siap ditinjau profesional", "teruji"}:
         return "ok"
     if s in {"Aul", "Radd", "Perlu verifikasi", "Dokumen belum lengkap", "sebagian", "draf"}:
         return "warn"
@@ -354,9 +414,9 @@ def task_count(task: dict) -> int:
 
 
 def page_header(title: str, kicker: str = "", desc: str = ""):
-    st.markdown(f'<div class="section-label">{esc(kicker or "ATHENA / MOTHER OF LAW")}</div>',
+    st.markdown(f'<div class="section-label">{esc(kicker or "Themis / Goddess of Law")}</div>',
                 unsafe_allow_html=True)
-    st.markdown(f'<h1 class="page-title">{esc(title).upper()}</h1>', unsafe_allow_html=True)
+    st.markdown(f'<h1 class="page-title">{esc(title)}</h1>', unsafe_allow_html=True)
     if desc:
         st.markdown(f'<p class="lede">{esc(desc)}</p>', unsafe_allow_html=True)
     st.markdown('<div class="red-rule"></div>', unsafe_allow_html=True)
@@ -384,206 +444,163 @@ def goto(page: str):
     st.rerun()
 
 
-def top_nav():
-    with st.container(key="topnav"):
-        c1, c2, c3 = st.columns([1.1, 1.5, 1.1])
-        with c1:
-            st.markdown(
-                '<div class="nav-left"><b>ATHENA</b><br>NOTEXPERT / 001</div>',
-                unsafe_allow_html=True)
-        with c2:
-            st.markdown(
-                '<div class="brand-center">'
-                '<div class="brand-owl">'
-                '<svg width="22" height="22" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">'
-                '<path d="M24 8v30M14 42h20M8 15h32" stroke="#f4eae5" stroke-width="1.6" stroke-linecap="round"/>'
-                '<path d="M8 15l-5 11h10L8 15zM40 15l-5 11h10l-5-11z" stroke="#d23a3a" stroke-width="1.4"/>'
-                '<path d="M3 26c3 4 10 4 13 0M32 26c3 4 10 4 13 0" stroke="#f4eae5" stroke-width="1"/>'
-                '<circle cx="24" cy="8" r="2" fill="#d23a3a"/>'
-                '</svg></div>'
-                '<div><div class="brand-word">NOTEXPERT</div>'
-                '<div class="brand-sub">MOTHER OF LAW / KB</div></div>'
-                '</div>', unsafe_allow_html=True)
-        with c3:
-            with st.container(key="modetoggle"):
-                m1, m2 = st.columns(2)
-                with m1:
-                    if st.button("KLIEN", use_container_width=True,
-                                 type="primary" if st.session_state.mode == "klien" else "secondary"):
-                        st.session_state.mode = "klien"
-                        st.session_state.page = "beranda"
-                        st.rerun()
-                with m2:
-                    if st.button("PAKAR", use_container_width=True,
-                                 type="primary" if st.session_state.mode == "pakar" else "secondary"):
-                        st.session_state.mode = "pakar"
-                        st.session_state.page = "beranda"
-                        st.rerun()
-
-        with st.container(key="navrow"):
-            n = st.columns([1, 1, 1, 1, 1, 1, 1])
-            with n[0]:
-                if st.button("BERANDA", key="nav_beranda", use_container_width=True,
-                             type="primary" if st.session_state.page == "beranda" else "secondary"):
-                    goto("beranda")
-            with n[1]:
-                with st.popover("MODUL"):
-                    for t in TASKS:
-                        if st.session_state.mode == "klien" and t["id"] == "lintas":
-                            continue
-                        if st.button(t["nama"], key=f"navmod_{t['id']}", use_container_width=True):
-                            goto(f"modul:{t['id']}")
-            with n[2]:
-                if st.session_state.mode == "pakar":
-                    if st.button("ONTOLOGI", key="nav_ontologi", use_container_width=True,
-                                 type="primary" if st.session_state.page == "ontologi" else "secondary"):
-                        goto("ontologi")
-            with n[3]:
-                if st.session_state.mode == "pakar":
-                    if st.button("ATURAN", key="nav_aturan", use_container_width=True,
-                                 type="primary" if st.session_state.page == "aturan" else "secondary"):
-                        goto("aturan")
-            with n[4]:
-                if st.session_state.mode == "pakar":
-                    if st.button("CQ", key="nav_cq", use_container_width=True,
-                                 type="primary" if st.session_state.page == "cq" else "secondary"):
-                        goto("cq")
-            with n[5]:
-                if st.button("SURAT", key="nav_surat", use_container_width=True,
-                             type="primary" if st.session_state.page == "surat" else "secondary"):
-                    goto("surat")
-            with n[6]:
-                if st.session_state.mode == "pakar":
-                    with st.popover("REFERENSI"):
-                        for label, page in [("KB & formalisme", "kb"), ("Rumus & ambang", "rumus"),
-                                            ("Glosarium", "glosarium")]:
-                            if st.button(label, key=f"navref_{page}", use_container_width=True):
-                                goto(page)
+SCALES_SVG = (
+    '<svg width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">'
+    '<path d="M24 8v30M14 42h20M8 15h32" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>'
+    '<path d="M8 15l-5 11h10L8 15zM40 15l-5 11h10l-5-11z" stroke="#ffffff" stroke-width="2.2"/>'
+    '<path d="M3 26c3 4 10 4 13 0M32 26c3 4 10 4 13 0" stroke="#ffffff" stroke-width="1.8"/>'
+    '<circle cx="24" cy="8" r="2.6" fill="#ffffff"/>'
+    '</svg>'
+)
 
 
-top_nav()
+def sidebar_nav():
+    with st.sidebar:
+        st.markdown(
+            f'<div class="side-brand"><div class="side-mark">{SCALES_SVG}</div>'
+            f'<div><div class="side-word">NotExpert</div>'
+            f'<div class="side-sub">Themis / Law</div></div></div>',
+            unsafe_allow_html=True)
+
+        if st.button("Mulai kasus", key="side_start", use_container_width=True, type="primary"):
+            goto("modul:waris")
+
+        st.markdown('<div class="side-section">Explore</div>', unsafe_allow_html=True)
+        for label, page in [("Beranda", "beranda"), ("Portal", "portal"), ("Generator Surat", "surat")]:
+            if st.button(label, key=f"side_{page}", use_container_width=True,
+                         type="primary" if st.session_state.page == page else "secondary"):
+                goto(page)
+
+        st.markdown('<div class="side-section">Modul</div>', unsafe_allow_html=True)
+        for t in TASKS:
+            if st.button(t["nama"], key=f"side_mod_{t['id']}", use_container_width=True,
+                         type="primary" if st.session_state.page == f"modul:{t['id']}" else "secondary"):
+                goto(f"modul:{t['id']}")
+
+        if st.session_state.mode == "pakar":
+            st.markdown('<div class="side-section">Resources</div>', unsafe_allow_html=True)
+            for label, page in [("Ontologi", "ontologi"), ("Aturan SWRL", "aturan"),
+                                ("Competency question", "cq"), ("Rumus & ambang", "rumus"),
+                                ("Glosarium", "glosarium"), ("KB & formalisme", "kb")]:
+                if st.button(label, key=f"side_{page}", use_container_width=True,
+                             type="primary" if st.session_state.page == page else "secondary"):
+                    goto(page)
+
+        st.markdown('<div class="side-section">Account</div>', unsafe_allow_html=True)
+        with st.container(key="sidemode"):
+            m1, m2 = st.columns(2)
+            with m1:
+                if st.button("Klien", use_container_width=True,
+                             type="primary" if st.session_state.mode == "klien" else "secondary"):
+                    st.session_state.mode = "klien"
+                    st.session_state.page = "beranda"
+                    st.rerun()
+            with m2:
+                if st.button("Pakar", use_container_width=True,
+                             type="primary" if st.session_state.mode == "pakar" else "secondary"):
+                    st.session_state.mode = "pakar"
+                    st.session_state.page = "beranda"
+                    st.rerun()
+        st.markdown(f'<div class="side-foot">v0.1.0 · SROIQ(D)<br>{len(Rules)} aturan · LKIF</div>',
+                    unsafe_allow_html=True)
+
+
+sidebar_nav()
 
 
 # ---------------------------------------------------------------- beranda
 def page_beranda():
-    b64, mime = hero_image()
-    bg = f' style="background-image:url(data:{mime};base64,{b64})"' if b64 else ""
-    scales = (
-        '<div class="hero-scales">'
-        '<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">'
-        '<path d="M100 16v150M55 176h90M35 50h130" stroke="#f1e6e0" stroke-width="1.1"/>'
-        '<path d="M35 50l-17 38h34L35 50zM165 50l-17 38h34l-17-38z" stroke="#d23a3a" stroke-width="1.1"/>'
-        '<path d="M18 88c8 7 26 7 34 0M148 88c8 7 26 7 34 0" stroke="#f1e6e0" stroke-width="1"/>'
-        '<circle cx="100" cy="16" r="3" fill="#d23a3a"/>'
-        '</svg></div>'
-    )
-    st.markdown(
-        f'<div class="hero-banner"{bg}>'
-        f'<div class="hero-shade"></div>{scales}'
-        f'<div class="hero-top"><span>NOTEXPERT / 001</span><span>ATHENA / MOTHER OF LAW</span>'
-        f'<span>ATHENS 37.9838 N / 23.7275 E</span></div>'
-        f'<div class="hero-copy">'
-        f'<div class="hero-brand">NOTEXPERT / MOTHER OF LAW</div>'
-        f'<h1 class="hero-title">THE LAW\'S<br><span class="red">OWN EXPERT</span></h1>'
-        f'<p class="hero-sub">Not a chatbot. An expert system for legal document work. '
-        f'Penalaran terbuka, aturan dapat diaudit, dan setiap keluaran dapat diperiksa sampai sumber hukumnya.</p>'
-        f'</div>'
-        f'<div class="hero-bottom"><span>100 RULES / SROIQ(D)</span>'
-        f'<span>PELLET 2.2.0 / 10 LKIF MODULES</span>'
-        f'<span>IMAGE: ATHENA GIUSTINIANI / PUBLIC DOMAIN</span></div>'
-        f'</div>', unsafe_allow_html=True)
-
-    st.markdown('<div class="hero-cta"></div>', unsafe_allow_html=True)
-    b1, b2, b3 = st.columns([1.1, 1, 1])
-    with b1:
-        if st.button("MULAI DARI PEWARISAN", key="hero_waris", use_container_width=True, type="primary"):
-            goto("modul:waris")
-    with b2:
-        if st.button("ONTOLOGI", key="hero_ontologi", use_container_width=True):
-            goto("ontologi")
-    with b3:
-        if st.button("GENERATOR SURAT", key="hero_surat", use_container_width=True):
-            goto("surat")
-
-    marquee = "NOTEXPERT / NOMOS / DIKE / ISONOMIA / ATHENA / "
-    st.markdown(
-        f'<div class="marquee"><div class="marquee-track">'
-        f'<span>{marquee}</span><span>{marquee}</span>'
-        f'</div></div>', unsafe_allow_html=True)
-
-    st.markdown('<div class="section-head"><h2>Task</h2><div class="meta">05 TASK / 15 CQ</div></div>',
-                unsafe_allow_html=True)
-    cols = st.columns(2)
-    for i, t in enumerate(TASKS):
-        n = task_count(t)
-        cq = len([c for c in CQS if c["task"] == t["id"]])
-        with cols[i % 2]:
-            st.markdown(
-                f'<div class="task-card">'
-                f'<div style="display:flex;justify-content:space-between;align-items:flex-start">'
-                f'<div class="task-num">{i + 1:02d} / {esc(t["kode"])}</div>'
-                f'<div class="tiny">{n} ATURAN</div></div>'
-                f'<div class="task-title">{esc(t["nama"])}</div>'
-                f'<div class="task-desc">{esc(t["deskripsi"])}</div>'
-                f'<div class=\"task-meta\">{n} aturan &nbsp;·&nbsp; {cq} CQ &nbsp;·&nbsp; '
-                f'{len(TASK_PROTOCOL.get(t["id"], {"langkah": []})["langkah"])} langkah &nbsp;·&nbsp; draf</div>'
-                f'</div>', unsafe_allow_html=True)
-            if st.button("BUKA TASK", key=f"buka_{t['id']}", use_container_width=True):
-                goto(f"modul:{t['id']}")
-
-    st.markdown('<div class="section-head"><h2>Knowledge base</h2><div class="meta">ISI ONTOLOGY</div></div>',
-                unsafe_allow_html=True)
-    st.markdown(
-        f'<div class="stat-band">'
-        f'<div class="stat-cell"><div class="stat-value red">{METRIK["elements"]}</div><div class="stat-label">Elemen</div></div>'
-        f'<div class="stat-cell"><div class="stat-value">{METRIK["classes"]}</div><div class="stat-label">Class</div></div>'
-        f'<div class="stat-cell"><div class="stat-value">{METRIK["properties"]}</div><div class="stat-label">Properti</div></div>'
-        f'<div class="stat-cell"><div class="stat-value">{METRIK["rules"]}</div><div class="stat-label">Aturan SWRL</div></div>'
-        f'</div>', unsafe_allow_html=True)
-    st.markdown(
-        f'<div class="small" style="margin-top:8px">{METRIK["triples"]:,} triple · '
-        f'{METRIK["individuals"]} individu ABox · {METRIK["imports"]} modul LKIF · {len(CQS)} CQ</div>'.replace(",", "."),
-        unsafe_allow_html=True)
-
-    st.markdown('<div class="section-head"><h2>Praxis</h2><div class="meta">KELUARAN & AUDIT</div></div>',
-                unsafe_allow_html=True)
-    p1, p2, p3 = st.columns(3)
-    with p1:
-        st.markdown('<div class="praxis-card"><div class="kicker">GRAMMATA</div>'
-                    '<div class="praxis-title">Generator Surat</div>'
-                    '<div class="small">Draf surat kuasa, keterangan waris, dan permohonan balik nama.</div></div>',
+    tall = asset_b64("themis-mahogany-tall.jpg")
+    st.markdown('<div class="hero-spacer"></div>', unsafe_allow_html=True)
+    c1, c2 = st.columns([1.6, .85], vertical_alignment="center")
+    with c1:
+        st.markdown('<div class="kicker">NotExpert / Themis</div>', unsafe_allow_html=True)
+        st.markdown('<div class="hero-title">Everything to Power<br><span class="accent">Legal Work</span></div>',
                     unsafe_allow_html=True)
-        if st.button("BUKA GENERATOR", use_container_width=True):
-            goto("surat")
-    with p2:
-        st.markdown('<div class="praxis-card"><div class="kicker">AUDIT</div>'
-                    '<div class="praxis-title">Aturan SWRL</div>'
-                    '<div class="small">100 aturan dengan anteseden, konsekuen, sumber, dan status.</div></div>',
-                    unsafe_allow_html=True)
-        if st.button("BUKA ATURAN", use_container_width=True):
-            goto("aturan")
-    with p3:
-        st.markdown('<div class="praxis-card"><div class="kicker">CQ</div>'
-                    '<div class="praxis-title">Competency Question</div>'
-                    '<div class="small">Pertanyaan uji per task, input minimum, output, dan aturan.</div></div>',
-                    unsafe_allow_html=True)
-        if st.button("BUKA CQ", use_container_width=True):
-            goto("cq")
+        st.markdown(
+            '<p class="hero-sub">NotExpert is an expert system for legal document work. '
+            'It remembers the ontology, computes the estate, traces every rule, and produces '
+            'a draft that a professional can inspect.</p>', unsafe_allow_html=True)
+        b1, b2 = st.columns([1.15, 1])
+        with b1:
+            if st.button("Mulai pewarisan", key="hero_waris", use_container_width=True, type="primary"):
+                goto("modul:waris")
+        with b2:
+            if st.button("Lihat ontologi", key="hero_ontologi", use_container_width=True):
+                goto("ontologi")
+        st.markdown(
+            f'<div class="hero-meta">{len(Rules)} aturan SWRL / SROIQ(D) / {len(KASUS)} kasus / '
+            f'{METRIK["individuals"]} individu / alur pemeriksaan bertahap</div>', unsafe_allow_html=True)
+    with c2:
+        bg = f' style="background-image:url(data:image/jpeg;base64,{tall})"' if tall else ""
+        st.markdown(
+            f'<div class="right-panel"{bg}><div class="shade"></div>'
+            f'<div class="rp-copy"><div class="rp-label">Themis / Goddess of Law</div>'
+            f'<div class="rp-title">The law,<br>engineered.</div>'
+            f'<div class="rp-credit">Photo: DP Singh Bhullar / CC BY-SA 4.0 / duotone mahogany</div></div></div>',
+            unsafe_allow_html=True)
 
-    st.markdown('<div class="section-head"><h2>Principles</h2><div class="meta">NOMOS / DIKE / ISONOMIA</div></div>',
-                unsafe_allow_html=True)
+    st.markdown('<div class="section-head"><h2>Why NotExpert?</h2>'
+                '<div class="meta">Open ontology / auditable rules</div></div>', unsafe_allow_html=True)
+    w1, w2, w3 = st.columns(3)
+    cards = [
+        ("01", "One ontology, every task", "T-Box, R-Box, and A-Box in a single Turtle. SROIQ(D) with 10 LKIF modules."),
+        ("02", "Rules you can audit", f"{len(Rules)} aturan SWRL berstatus draf, dengan anteseden, konsekuen, sumber, dan status validasi."),
+        ("03", "Outputs, not answers", "Tabel pembagian, gerbang pemeriksaan, daftar dokumen, jejak alasan, dan draf untuk ditinjau profesional."),
+    ]
+    for col, (num, title, desc) in zip((w1, w2, w3), cards):
+        with col:
+            st.markdown(f'<div class="why-card"><div class="why-num">{num} /</div>'
+                        f'<div class="why-title">{esc(title)}</div>'
+                        f'<div class="small">{esc(desc)}</div></div>', unsafe_allow_html=True)
+
+    st.markdown('<div class="section-head"><h2>The work, not just the answer</h2>'
+                '<div class="meta">Trace / compute / draft</div></div>', unsafe_allow_html=True)
     st.markdown(
-        '<div class="card-soft" style="padding:28px 30px">'
-        '<div class="praxis-title" style="font-size:42px;line-height:.95">ATHENA / NOMOS / DIKE / ISONOMIA</div>'
-        '<p class="lede" style="margin-top:12px">Hukum, keadilan, dan kesetaraan di depan hukum. '
-        'Athena, mother of law, menjadi jangkar simbolik: pengetahuan tidak berhenti pada jawaban, '
-        'tetapi pada keputusan yang dapat dipertanggungjawabkan.</p>'
+        '<div class="evidence-grid">'
+        f'<div class="evidence-cell"><div class="evidence-value accent">{len(Rules)}</div>'
+        '<div class="evidence-label">Aturan SWRL, semuanya berstatus draf</div></div>'
+        '<div class="evidence-cell"><div class="evidence-value">5</div>'
+        '<div class="evidence-label">Task dengan alur pemeriksaan</div></div>'
+        f'<div class="evidence-cell"><div class="evidence-value">{len(KASUS)}</div>'
+        '<div class="evidence-label">Kasus demo ABox</div></div>'
+        '<div class="evidence-cell"><div class="evidence-value">27</div>'
+        '<div class="evidence-label">Tes otomatis lulus</div></div>'
         '</div>', unsafe_allow_html=True)
-
     st.markdown(
-        '<div class="footer"><span>NOTEXPERT / MOTHER OF LAW</span>'
-        '<span>100 RULES / SROIQ(D) / LKIF-CORE</span><span>v0.1.0</span></div>',
+        '<div class="card-soft" style="margin-top:10px"><div class="kicker">Bukti</div>'
+        f'<div class="small">10 modul LKIF · {len(Rules)} aturan SWRL · {len(KASUS)} kasus · '
+        '27 tes otomatis. Form task memakai evaluator bertahap Python; aturan SWRL belum '
+        'dijalankan langsung oleh Pellet pada setiap input. Semua aturan perlu validasi ahli hukum.'
+        '</div></div>',
         unsafe_allow_html=True)
+
+    st.markdown('<div class="section-head"><h2>Pilih layanan</h2>'
+                '<div class="meta">05 modul / 15 CQ</div></div>', unsafe_allow_html=True)
+    with st.container(key="layanan-menu"):
+        lc1, lc2 = st.columns([1, 2.2])
+        with lc1:
+            st.markdown('<div class="layanan-section">Modul</div>'
+                        '<div class="layanan-title">Layanan</div>'
+                        '<div class="layanan-sub">05 modul / 15 CQ / SATU Ontology</div>',
+                        unsafe_allow_html=True)
+        with lc2:
+            st.markdown('<div class="layanan-section">Pilih modul</div>', unsafe_allow_html=True)
+            deskripsi = {
+                "waris": "Hitung bagian, tirkah, aul/radd",
+                "balik_nama": "Dokumen dan tahap peralihan",
+                "ajb": "Pemeriksaan PPAT",
+                "kuasa": "Lingkup dan draf kuasa",
+                "lintas": "Alur antar berkas",
+            }
+            for t in TASKS:
+                label = f'{t["nama"]}   /   {deskripsi.get(t["id"], "")}   ↗'
+                if st.button(label, key=f"lay_{t['id']}", use_container_width=True):
+                    goto(f"modul:{t['id']}")
+
+    st.markdown('<div class="footer"><span>NotExpert / Themis</span>'
+                f'<span>{len(Rules)} aturan / SROIQ(D) / LKIF-Core</span><span>v0.1.0</span></div>',
+                unsafe_allow_html=True)
 
 
 # ---------------------------------------------------------------- module
@@ -606,19 +623,34 @@ DEFAULTS = {
 def form_waris(case_id: str):
     raw = dari_ontology.baca_perkara(str(TTL), case_id)
     aw = raw["ahli_waris"]
+    def tri_index(value):
+        if value is True or value == "ya":
+            return 2
+        if value is False or value == "tidak":
+            return 1
+        return 0
+
     with st.form(f"form_waris_{case_id}"):
         c1, c2 = st.columns(2)
         with c1:
-            harta = st.number_input("Harta kotor", min_value=0.0, value=float(raw["harta_kotor"]),
-                                    step=1_000_000.0, format="%.0f")
-            biaya = st.number_input("Biaya jenazah", min_value=0.0, value=float(raw["biaya_jenazah"]),
-                                    step=1_000_000.0, format="%.0f")
-            utang = st.number_input("Utang pewaris", min_value=0.0, value=float(raw["hutang"]),
-                                    step=1_000_000.0, format="%.0f")
-            wasiat = st.number_input("Nilai wasiat", min_value=0.0, value=float(raw["wasiat"]),
-                                     step=1_000_000.0, format="%.0f")
-            setuju = st.selectbox("Semua ahli waris setuju wasiat", ["Tidak", "Ya"],
-                                  index=1 if raw["semua_ahli_waris_setuju_wasiat"] else 0)
+            harta = st.number_input("Harta kotor", min_value=0, value=int(raw["harta_kotor"]),
+                                    step=1_000_000, format="%d")
+            biaya = st.number_input("Biaya jenazah", min_value=0, value=int(raw["biaya_jenazah"]),
+                                    step=1_000_000, format="%d")
+            utang = st.number_input("Utang pewaris", min_value=0, value=int(raw["hutang"]),
+                                    step=1_000_000, format="%d")
+            wasiat = st.number_input("Nilai wasiat", min_value=0, value=int(raw["wasiat"]),
+                                     step=1_000_000, format="%d")
+            setuju = st.selectbox(
+                "Semua ahli waris setuju wasiat?",
+                ["Belum diketahui", "Tidak", "Ya"],
+                index=tri_index(raw["semua_ahli_waris_setuju_wasiat"]),
+            )
+            untuk_ahli_waris = st.selectbox(
+                "Penerima wasiat termasuk ahli waris?",
+                ["Belum diketahui", "Tidak", "Ya"],
+                index=tri_index(raw["wasiat_untuk_ahli_waris"]),
+            )
         with c2:
             suami = st.number_input("Suami", 0, 1, int(aw["suami"]))
             istri = st.number_input("Istri", 0, 4, int(aw["istri"]))
@@ -637,10 +669,14 @@ def form_waris(case_id: str):
         with c4:
             pengganti = st.number_input("Ahli waris pengganti", 0, 20,
                                         int(aw.get("ahli_waris_pengganti", 0)))
-            sengketa = st.selectbox("Sengketa", ["Tidak", "Ya"],
-                                    index=1 if raw.get("ada_sengketa") else 0)
-            fakta_lengkap = st.selectbox("Fakta lengkap", ["Ya", "Tidak"],
-                                         index=0 if raw.get("fakta_lengkap") else 1)
+            sengketa = st.selectbox(
+                "Sengketa", ["Belum diketahui", "Tidak", "Ya"],
+                index=tri_index(raw.get("ada_sengketa")),
+            )
+            fakta_lengkap = st.selectbox(
+                "Fakta lengkap", ["Belum diketahui", "Tidak", "Ya"],
+                index=tri_index(raw.get("fakta_lengkap")),
+            )
         submitted = st.form_submit_button("Jalankan penalaran", type="primary")
     if submitted:
         return {
@@ -649,9 +685,10 @@ def form_waris(case_id: str):
             "biaya_jenazah": biaya,
             "hutang": utang,
             "wasiat": wasiat,
-            "semua_ahli_waris_setuju_wasiat": setuju == "Ya",
-            "fakta_lengkap": fakta_lengkap == "Ya",
-            "ada_sengketa": sengketa == "Ya",
+            "semua_ahli_waris_setuju_wasiat": setuju.lower(),
+            "wasiat_untuk_ahli_waris": untuk_ahli_waris.lower(),
+            "fakta_lengkap": fakta_lengkap.lower(),
+            "ada_sengketa": sengketa.lower(),
             "ahli_waris": {
                 "suami": suami, "istri": istri, "ibu": ibu, "ayah": ayah,
                 "anak_laki_laki": anak_lk, "anak_perempuan": anak_pr,
@@ -665,56 +702,166 @@ def form_waris(case_id: str):
 
 
 def form_balik_nama(case_id: str):
-    d = DEFAULTS["perkara_balikNama_1"]
+    defaults = DEFAULTS["perkara_balikNama_1"]
+    reasons = ["Jual beli", "Waris", "Hibah", "Tukar menukar", "Lelang",
+               "Pemecahan", "Penggabungan", "Belum diketahui"]
+    current_reason = KASUS[case_id]["alasan"] or "Belum diketahui"
+    if current_reason not in reasons:
+        current_reason = "Belum diketahui"
+    tri = ["Ya", "Tidak", "Belum diketahui"]
     with st.form(f"form_balik_{case_id}"):
         c1, c2 = st.columns(2)
         with c1:
-            st.selectbox("Alasan peralihan", ["Jual beli", "Waris", "Hibah", "Tukar menukar", "Lelang", "Pemecahan", "Penggabungan", "Belum diketahui"], index=0)
-            st.selectbox("Sertifikat", ["Ada", "Tidak ada", "Belum diketahui"], index=0)
-            st.selectbox("Status pajak", ["Lengkap", "Belum lengkap", "Belum diketahui"], index=2)
+            alasan = st.selectbox("Alasan peralihan", reasons, index=reasons.index(current_reason),
+                                  key=f"bn_alasan_{case_id}")
+            identitas = st.selectbox("Identitas pihak", tri, index=2, key=f"bn_identitas_{case_id}")
+            dokumen_dasar = st.selectbox("Dokumen dasar peralihan tersedia", tri, index=2,
+                                         key=f"bn_dokumen_{case_id}")
+            sertifikat = st.selectbox("Sertifikat", ["Ya", "Tidak", "Belum diketahui"],
+                                      index=0 if case_id == "perkara_balikNama_1" else 2,
+                                      key=f"bn_sertifikat_{case_id}")
+            objek_cocok = st.selectbox("Data objek sesuai", tri, index=2,
+                                       key=f"bn_objek_{case_id}")
         with c2:
-            st.selectbox("Blokir atau sita", ["Tidak", "Ya", "Belum diketahui"], index=0)
-            st.selectbox("Sengketa", ["Tidak", "Ya", "Belum diketahui"], index=0)
+            pajak = st.selectbox("Status kewajiban pajak", tri, index=2,
+                                 key=f"bn_pajak_{case_id}")
+            blokir = st.selectbox("Blokir atau sita", tri, index=2,
+                                  key=f"bn_blokir_{case_id}")
+            sengketa = st.selectbox("Sengketa", tri, index=2,
+                                    key=f"bn_sengketa_{case_id}")
+            warisan_selesai = st.selectbox("Hak waris sudah diselesaikan", tri, index=2,
+                                           key=f"bn_waris_{case_id}")
         submitted = st.form_submit_button("Jalankan penalaran", type="primary")
-    return submitted
+    if not submitted:
+        return None
+    return {
+        "alasan": alasan.lower() if alasan != "Belum diketahui" else "belum diketahui",
+        "identitas": identitas, "dokumen_dasar": dokumen_dasar,
+        "sertifikat": sertifikat, "objek_cocok": objek_cocok,
+        "pajak": pajak, "blokir": blokir, "sengketa": sengketa,
+        "warisan_selesai": warisan_selesai,
+    }
 
 
 def form_ajb(case_id: str):
+    tri = ["Ya", "Tidak", "Belum diketahui"]
+    defaults = DEFAULTS["perkara_AJB_1"]
     with st.form(f"form_ajb_{case_id}"):
         c1, c2 = st.columns(2)
         with c1:
-            st.selectbox("Pihak lengkap", ["Ya", "Tidak", "Belum diketahui"], index=0)
-            st.selectbox("Sertifikat", ["Ada", "Tidak ada", "Belum diketahui"], index=0)
-            st.selectbox("Status pajak", ["Lengkap", "Belum lengkap", "Belum diketahui"], index=2)
-            st.selectbox("Objek sengketa", ["Tidak", "Ya", "Belum diketahui"], index=0)
+            pihak = st.selectbox("Identitas dan data pihak lengkap", tri, index=0,
+                                 key=f"ajb_pihak_{case_id}")
+            penjual_pemilik = st.selectbox("Penjual tercatat sebagai pemilik", tri, index=0,
+                                           key=f"ajb_pemilik_{case_id}")
+            sertifikat = st.selectbox("Sertifikat atau bukti hak tersedia", tri, index=0,
+                                      key=f"ajb_sertifikat_{case_id}")
+            objek_cocok = st.selectbox("Data objek sesuai", tri, index=2,
+                                       key=f"ajb_objek_{case_id}")
+            pajak = st.selectbox("Status kewajiban pajak", tri, index=2,
+                                 key=f"ajb_pajak_{case_id}")
         with c2:
-            st.selectbox("Penjual pemilik", ["Ya", "Tidak", "Belum diketahui"], index=0)
-            st.selectbox("Pasangan setuju", ["Ya", "Tidak", "Belum diketahui"], index=0)
-            st.selectbox("Akta oleh PPAT", ["Ya", "Tidak", "Belum diketahui"], index=0)
-            st.selectbox("Objek warisan sudah dibagi", ["Ya", "Tidak", "Belum diketahui"], index=0)
+            sengketa = st.selectbox("Objek dalam sengketa", tri, index=0,
+                                    key=f"ajb_sengketa_{case_id}")
+            objek_warisan = st.selectbox("Objek berasal dari warisan", tri, index=2,
+                                         key=f"ajb_objek_waris_{case_id}")
+            warisan_selesai = st.selectbox("Hak waris atas objek sudah diselesaikan", tri, index=2,
+                                           key=f"ajb_waris_selesai_{case_id}")
+            persetujuan_diperlukan = st.selectbox("Persetujuan pasangan diperlukan", tri, index=2,
+                                                  key=f"ajb_perlu_setuju_{case_id}")
+            pasangan_setuju = st.selectbox("Persetujuan pasangan tersedia", tri, index=2,
+                                           key=f"ajb_setuju_{case_id}")
+            ppat = st.selectbox("Kewenangan atau keterlibatan PPAT dipastikan", tri, index=2,
+                                key=f"ajb_ppat_{case_id}")
         submitted = st.form_submit_button("Jalankan penalaran", type="primary")
-    return submitted
+    if not submitted:
+        return None
+    return {
+        "pihak": pihak, "penjual_pemilik": penjual_pemilik,
+        "sertifikat": sertifikat, "objek_cocok": objek_cocok,
+        "pajak": pajak, "sengketa": sengketa,
+        "objek_warisan": objek_warisan, "warisan_selesai": warisan_selesai,
+        "persetujuan_diperlukan": persetujuan_diperlukan,
+        "pasangan_setuju": pasangan_setuju, "ppat": ppat,
+    }
 
 
 def form_kuasa(case_id: str):
+    tri = ["Ya", "Tidak", "Belum diketahui"]
+    defaults = DEFAULTS["perkara_kuasa_1"]
     with st.form(f"form_kuasa_{case_id}"):
         c1, c2 = st.columns(2)
         with c1:
-            st.selectbox("Penerima kuasa", ["Ada", "Tidak ada", "Belum diketahui"], index=0)
-            st.selectbox("Lingkup kuasa", ["Ada", "Tidak ada", "Belum diketahui"], index=0)
-            st.selectbox("Tujuan kuasa", ["Dokumen", "Waris", "AJB"], index=2)
+            identitas_pemberi = st.selectbox("Identitas pemberi kuasa lengkap", tri, index=2,
+                                             key=f"kuasa_pemberi_{case_id}")
+            identitas_penerima = st.selectbox("Identitas penerima kuasa lengkap", tri, index=2,
+                                              key=f"kuasa_penerima_{case_id}")
+            tujuan = st.selectbox("Tujuan kuasa", ["Dokumen", "Waris", "AJB"],
+                                  index=["Dokumen", "Waris", "AJB"].index(defaults["tujuan"]),
+                                  key=f"kuasa_tujuan_{case_id}")
+            lingkup = st.selectbox("Tindakan dan batas kuasa dinyatakan", tri, index=0,
+                                   key=f"kuasa_lingkup_{case_id}")
         with c2:
-            st.selectbox("Lingkup pengalihan hak", ["Ya", "Tidak", "Belum diketahui"], index=0)
-            st.selectbox("Substitusi kuasa", ["Tidak", "Ya", "Belum diketahui"], index=0)
+            objek_jelas = st.selectbox("Objek atau dokumen dapat diidentifikasi", tri, index=2,
+                                       key=f"kuasa_objek_{case_id}")
+            masa_berlaku = st.selectbox("Masa berlaku dinyatakan", tri, index=2,
+                                        key=f"kuasa_masa_{case_id}")
+            pengalihan = st.selectbox("Lingkup mencakup pengalihan hak", tri,
+                                      index=0 if defaults["pengalihan"] == "Ya" else 1,
+                                      key=f"kuasa_pengalihan_{case_id}")
+            substitusi = st.selectbox("Kuasa substitusi diberikan", tri,
+                                      index=1 if defaults["substitusi"] == "Tidak" else 0,
+                                      key=f"kuasa_substitusi_{case_id}")
         submitted = st.form_submit_button("Jalankan penalaran", type="primary")
-    return submitted
+    if not submitted:
+        return None
+    return {
+        "identitas_pemberi": identitas_pemberi,
+        "identitas_penerima": identitas_penerima, "tujuan": tujuan,
+        "lingkup": lingkup, "objek_jelas": objek_jelas,
+        "masa_berlaku": masa_berlaku, "pengalihan": pengalihan,
+        "substitusi": substitusi,
+    }
+
+
+def form_lintas():
+    services = ["Pewarisan", "Balik Nama", "Akta Jual Beli", "Surat Kuasa"]
+    relations = {
+        "Belum diketahui": "belum diketahui",
+        "Waris menjadi dasar balik nama": "waris_ke_balik_nama",
+        "Jual beli lalu pendaftaran": "jual_beli_ke_pendaftaran",
+        "Surat kuasa mendukung layanan lain": "kuasa_pendukung",
+        "Perkara tidak saling terkait": "tidak_terkait",
+    }
+    with st.form("form_lintas"):
+        selected = st.multiselect("Pilih layanan yang terkait", services,
+                                  default=["Pewarisan", "Balik Nama"], key="lintas_layanan")
+        relation_label = st.selectbox("Hubungan antar layanan", list(relations),
+                                      key="lintas_hubungan")
+        c1, c2 = st.columns(2)
+        with c1:
+            previous = st.selectbox("Keluaran atau dokumen tahap sebelumnya tersedia",
+                                    ["Ya", "Tidak", "Belum diketahui"], index=2,
+                                    key="lintas_keluaran")
+        with c2:
+            same_case = st.selectbox("Semua layanan merujuk perkara yang sama",
+                                     ["Ya", "Tidak", "Belum diketahui"], index=2,
+                                     key="lintas_satu_perkara")
+        submitted = st.form_submit_button("Petakan tahapan", type="primary")
+    if not submitted:
+        return None
+    return {
+        "layanan": selected,
+        "hubungan": relations[relation_label],
+        "keluaran_sebelumnya": previous,
+        "satu_perkara": same_case,
+    }
 
 
 def hasil_waris(h: dict, plain: bool = False):
     if h.get("status") in {"perlu_verifikasi", "rujuk_profesional"}:
         cls = "bad" if h["status"] == "rujuk_profesional" else "warn"
         alasan = "".join(f"<li>{esc(a)}</li>" for a in h.get("alasan", []))
-        st.markdown(f'<div class="{cls}"><b>Perhitungan ditahan: {esc(h["status"].replace("_", " "))}</b>'
+        st.markdown(f'<div class="{cls}"><b>Perhitungan ditahan: {esc(cap(h["status"].replace("_", " ")))}</b>'
                     f'<ul style="margin:6px 0 0 16px">{alasan}</ul></div>', unsafe_allow_html=True)
         return
     t = h["tirkah"]
@@ -752,24 +899,47 @@ def hasil_waris(h: dict, plain: bool = False):
                     unsafe_allow_html=True)
 
 
-def hasil_snapshot(case_id: str, show_rules: bool = True):
-    k = KASUS[case_id]
-    st.markdown("".join(chip(s, status_kind(s)) for s in k["status"]), unsafe_allow_html=True)
-    if k["hitung"]:
-        st.markdown(chip("Hitung: " + k["hitung"], status_kind(k["hitung"])), unsafe_allow_html=True)
-    st.markdown(f'<div class="small" style="margin:8px 0 4px 0">Dokumen</div>', unsafe_allow_html=True)
-    for d in k["dokumen"]:
-        kind = "ok" if d["status"] == "Ada" else ("warn" if d["status"] == "Belum diketahui" else "bad")
-        st.markdown(f'<div style="font-size:12px;margin:3px 0">{esc(d["dokumen"])} {chip(d["status"], kind)}</div>',
+def hasil_task_reasoning(assessment: dict, show_rules: bool = True):
+    st.markdown(chip(assessment["status"], status_kind(assessment["status"])),
+                unsafe_allow_html=True)
+    st.markdown(
+        f'<div class="card" style="padding:12px 14px;margin:8px 0">'
+        f'<div class="tiny">LEVEL PEMERIKSAAN</div>'
+        f'<div style="font-size:20px;font-weight:700">{assessment["level"]} / '
+        f'{assessment["jumlah_level"]}</div>'
+        f'<div class="small">Tahap berikutnya: {esc(assessment["tahap_berikutnya"])}</div></div>',
+        unsafe_allow_html=True)
+    st.markdown('<div class="small" style="margin:8px 0 4px 0">Gerbang pemeriksaan</div>',
+                unsafe_allow_html=True)
+    for tahap in assessment["tahap"]:
+        st.markdown(
+            f'<div style="display:flex;justify-content:space-between;gap:12px;'
+            f'border-bottom:1px solid var(--line);padding:5px 0">'
+            f'<span>{esc(tahap["nama"])}</span><b>{esc(tahap["status"])}</b></div>',
+            unsafe_allow_html=True)
+    st.markdown('<div class="small" style="margin:12px 0 4px 0">Jejak alasan</div>',
+                unsafe_allow_html=True)
+    if show_rules:
+        st.markdown(
+            '<div class="note" style="margin-bottom:8px">Form dinilai oleh evaluator pemeriksaan '
+            'bertahap. Kode menunjukkan aturan rujukan dalam knowledge base, bukan catatan bahwa '
+            'mesin SWRL dijalankan langsung.</div>',
+            unsafe_allow_html=True)
+    for item in assessment["jejak"]:
+        code = f'<span class="rule-code">{esc(item["aturan"])}</span>' if show_rules else ""
+        st.markdown(
+            f'<div class="rule-card">{code}'
+            f'<span class="rule-title">{esc(item["nama"])}</span>'
+            f'<div class="rule-src">{esc(item["detail"])}</div></div>',
+            unsafe_allow_html=True)
+    for note in assessment["catatan"]:
+        st.markdown(f'<div class="note" style="margin-top:8px">{esc(note)}</div>',
                     unsafe_allow_html=True)
-    if not show_rules:
-        return
-    st.markdown(f'<div class="small" style="margin:8px 0 4px 0">Aturan terpicu</div>', unsafe_allow_html=True)
-    for a in k["aturan"][:8]:
-        st.markdown(f'<div style="font-size:11px;margin:2px 0"><span class="rule-code">{esc(a["kode"])}</span> '
-                    f'{esc(a["label"])}</div>', unsafe_allow_html=True)
-    if len(k["aturan"]) > 8:
-        st.markdown(f'<div class="small">+ {len(k["aturan"]) - 8} aturan lain</div>', unsafe_allow_html=True)
+    st.markdown(
+        f'<div class="card-soft" style="margin-top:8px">'
+        f'<div class="kicker">LANGKAH BERIKUTNYA</div>'
+        f'<div class="small" style="color:var(--ink)">{esc(assessment["langkah_berikutnya"])}</div></div>',
+        unsafe_allow_html=True)
 
 
 def page_modul(tid: str):
@@ -780,7 +950,7 @@ def page_modul(tid: str):
         st.markdown('<div class="note">Modul lintas layanan hanya tersedia di mode pakar.</div>',
                     unsafe_allow_html=True)
         return
-    kicker = "LAYANAN · KLIEN" if mode == "klien" else f"MODUL · {n} ATURAN"
+    kicker = "Layanan · Klien" if mode == "klien" else f"Modul · {n} aturan"
     page_header(t["nama"], kicker, t["deskripsi"])
     if mode == "pakar":
         st.markdown(f'<div class="small">0 terverifikasi · {n} aturan modul · status aturan draf</div>',
@@ -793,7 +963,7 @@ def page_modul(tid: str):
 
     prot = TASK_PROTOCOL.get(tid)
     if prot:
-        st.markdown('<div class="section-label">00 / PROTOKOL TASK</div>', unsafe_allow_html=True)
+        st.markdown('<div class="section-label">00 / Protokol task</div>', unsafe_allow_html=True)
         st.markdown(f'<p class="small" style="margin-bottom:10px;font-size:12px">{esc(prot["tujuan"])}</p>',
                     unsafe_allow_html=True)
         pc1, pc2, pc3 = st.columns([1, 1.25, 1])
@@ -815,15 +985,19 @@ def page_modul(tid: str):
                         f'<div style="margin-top:10px">{cqs}</div></div>', unsafe_allow_html=True)
 
     if tid == "lintas":
-        st.markdown('<h3>Kasus lintas layanan</h3>', unsafe_allow_html=True)
-        rows = "".join(
-            f'<tr><td>{esc(KASUS[c]["judul"])}</td><td>{esc(", ".join(KASUS[c]["status"]))}</td>'
-            f'<td>{len(KASUS[c]["aturan"])}</td></tr>'
-            for c in t["contoh"])
-        st.markdown(f'<div class="card"><table class="tbl"><thead><tr><th>Kasus</th><th>Status</th><th>Aturan</th>'
-                    f'</tr></thead><tbody>{rows}</tbody></table></div>', unsafe_allow_html=True)
+        st.markdown('<div class="section-label">01 / Peta ketergantungan</div>', unsafe_allow_html=True)
+        saved = st.session_state.get("hasil_lintas")
+        baru = form_lintas()
+        if baru is not None:
+            st.session_state["hasil_lintas"] = baru
+            saved = baru
+        if saved is None:
+            st.markdown('<div class="empty">Pilih layanan dan nyatakan hubungan faktualnya.</div>',
+                        unsafe_allow_html=True)
+        else:
+            hasil_task_reasoning(task_reasoning.assess("lintas", saved), show_rules=(mode == "pakar"))
         st.markdown('<h3 style="margin-top:18px">Aturan lintas layanan</h3>', unsafe_allow_html=True)
-        for r in [x for x in RULES if x["domain"] == "Lintas layanan"]:
+        for r in [x for x in Rules if x["domain"] == "Lintas layanan"]:
             st.markdown(f'<div class="rule-card"><span class="rule-code">{esc(r["kode"])}</span>'
                         f'<span class="rule-title">{esc(r["judul"])}</span>'
                         f'<div class="rule-src">{esc(r["sumber"])}</div></div>', unsafe_allow_html=True)
@@ -838,11 +1012,12 @@ def page_modul(tid: str):
                     unsafe_allow_html=True)
         return
 
-    st.markdown('<div class="section-label">01 / DATA OBSERVASI</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-label">01 / Data observasi</div>', unsafe_allow_html=True)
     left, right = st.columns([1.55, 1])
     state_key = f"hasil_{tid}_{case_id}"
     submitted = False
     hasil_h = None
+    assessment = None
     data = None
     with left:
         if tid == "waris":
@@ -852,20 +1027,26 @@ def page_modul(tid: str):
             data = st.session_state.get(state_key)
             submitted = data is not None
         elif tid == "balik_nama":
-            if form_balik_nama(case_id):
-                st.session_state[state_key] = True
-            submitted = bool(st.session_state.get(state_key))
+            baru = form_balik_nama(case_id)
+            if baru is not None:
+                st.session_state[state_key] = baru
+            data = st.session_state.get(state_key)
+            submitted = data is not None
         elif tid == "ajb":
-            if form_ajb(case_id):
-                st.session_state[state_key] = True
-            submitted = bool(st.session_state.get(state_key))
+            baru = form_ajb(case_id)
+            if baru is not None:
+                st.session_state[state_key] = baru
+            data = st.session_state.get(state_key)
+            submitted = data is not None
         elif tid == "kuasa":
-            if form_kuasa(case_id):
-                st.session_state[state_key] = True
-            submitted = bool(st.session_state.get(state_key))
+            baru = form_kuasa(case_id)
+            if baru is not None:
+                st.session_state[state_key] = baru
+            data = st.session_state.get(state_key)
+            submitted = data is not None
 
     with right:
-        st.markdown('<div class="section-label">02 / HASIL</div>', unsafe_allow_html=True)
+        st.markdown('<div class="section-label">02 / Hasil</div>', unsafe_allow_html=True)
         if not submitted:
             st.markdown('<div class="empty">Isi data di kiri, lalu jalankan pemeriksaan. '
                         'Hanya aturan yang syaratnya terpenuhi yang akan muncul.</div>',
@@ -874,28 +1055,23 @@ def page_modul(tid: str):
             hasil_h = pembagi.hitung(data)
             hasil_waris(hasil_h, plain=(mode == "klien"))
         else:
-            if mode == "pakar":
-                st.markdown('<div class="small" style="margin-bottom:6px">Snapshot Pellet untuk kasus demo.</div>',
-                            unsafe_allow_html=True)
-            hasil_snapshot(case_id, show_rules=(mode == "pakar"))
+            assessment = task_reasoning.assess(tid, data)
+            hasil_task_reasoning(assessment, show_rules=(mode == "pakar"))
 
-        docs = KASUS[case_id]["dokumen"]
-        siap = sum(1 for d in docs if d["status"] == "Ada")
-        pct = int(round(100 * siap / len(docs))) if docs else 0
-        st.markdown('<div class="small" style="margin-top:14px">KESIAPAN BERKAS</div>', unsafe_allow_html=True)
-        st.markdown(f'<div class="bar"><i style="width:{pct}%"></i></div>', unsafe_allow_html=True)
-        st.markdown(f'<div class="status-line">{siap}/{len(docs)} DOKUMEN ADA / {pct}%</div>',
-                    unsafe_allow_html=True)
-        kurang = [d for d in docs if d["status"] != "Ada"]
-        if kurang:
-            st.markdown('<div class="small" style="margin-top:6px">Belum lengkap:</div>', unsafe_allow_html=True)
-            for d in kurang:
-                st.markdown(chip(d["dokumen"] + " / " + d["status"],
-                                 "warn" if d["status"] == "Belum diketahui" else "bad"),
-                            unsafe_allow_html=True)
-        if "Rujuk profesional" in KASUS[case_id]["status"]:
-            st.markdown('<div class="warn" style="margin-top:8px">Ada indikasi sengketa atau penghalang. '
-                        'Berkas perlu ditinjau profesional sebelum dilanjutkan.</div>', unsafe_allow_html=True)
+        if tid == "waris":
+            docs = KASUS[case_id]["dokumen"]
+            siap = sum(1 for d in docs if d["status"] == "Ada")
+            pct = int(round(100 * siap / len(docs))) if docs else 0
+            st.markdown('<div class="small" style="margin-top:14px">Dokumen pada kasus contoh</div>',
+                        unsafe_allow_html=True)
+            st.markdown(f'<div class="bar"><i style="width:{pct}%"></i></div>', unsafe_allow_html=True)
+            st.markdown(f'<div class="status-line">{siap}/{len(docs)} dokumen berstatus ada</div>',
+                        unsafe_allow_html=True)
+            for d in docs:
+                if d["status"] != "Ada":
+                    st.markdown(chip(d["dokumen"] + " / " + d["status"],
+                                     "warn" if d["status"] == "Belum diketahui" else "bad"),
+                                unsafe_allow_html=True)
 
         if mode == "klien" and submitted:
             st.markdown('<div class="ornament"><span></span><i></i><span></span></div>', unsafe_allow_html=True)
@@ -907,6 +1083,8 @@ def page_modul(tid: str):
                     langkah = "Perkara perlu ditangani profesional. Konsultasikan ke notaris, PPAT, atau Pengadilan Agama."
                 else:
                     langkah = "Lengkapi data atau dokumen yang kurang, lalu jalankan pemeriksaan lagi."
+            elif assessment:
+                langkah = assessment["langkah_berikutnya"]
             else:
                 st_list = KASUS[case_id]["status"]
                 if "Rujuk profesional" in st_list:
@@ -918,14 +1096,17 @@ def page_modul(tid: str):
                 else:
                     langkah = "Lengkapi data, lalu jalankan pemeriksaan."
             st.markdown(f'<div class="card-soft"><div class="kicker">LANGKAH BERIKUTNYA</div>'
-                        f'<div class="small" style="font-size:12px;color:#4d4a44">{esc(langkah)}</div></div>',
+                        f'<div class="small" style="font-size:12px;color:var(--ink)">{esc(langkah)}</div></div>',
                         unsafe_allow_html=True)
             surat_map = {
                 "waris": ("Surat Keterangan Waris", "Buat draf surat keterangan waris"),
                 "kuasa": ("Surat Kuasa", "Buat draf surat kuasa"),
                 "balik_nama": ("Surat Permohonan Balik Nama", "Buat draf permohonan balik nama"),
             }
-            if tid in surat_map:
+            if tid in surat_map and (
+                (tid == "waris" and hasil_h and hasil_h.get("status") in {"pas", "aul", "radd"})
+                or (assessment and assessment.get("boleh_buat_draf"))
+            ):
                 jenis, label = surat_map[tid]
                 if st.button(label, type="primary", use_container_width=True):
                     st.session_state["surat_jenis"] = jenis
@@ -939,7 +1120,7 @@ def page_modul(tid: str):
         st.markdown('<div class="hr"></div>', unsafe_allow_html=True)
         st.markdown(f'<h3>Aturan modul ini <span class="small">({n})</span></h3>', unsafe_allow_html=True)
         domain = next(d for d, x in DOMAIN_TASK.items() if x == tid)
-        rules = [r for r in RULES if r["domain"] == domain]
+        rules = [r for r in Rules if r["domain"] == domain]
         rows = "".join(
             f'<tr><td><span class="rule-code">{esc(r["kode"])}</span></td><td>{esc(r["judul"])}</td>'
             f'<td class="small">{esc(r["sumber"])}</td><td>{chip(r["status"], "warn")}</td></tr>'
@@ -956,7 +1137,7 @@ def page_modul(tid: str):
 
 # ---------------------------------------------------------------- ontologi
 def page_ontologi():
-    page_header("Eksplorasi ontologi", "KNOWLEDGE BASE",
+    page_header("Eksplorasi ontologi", "Knowledge base",
                 f"Telusuri {len(ELEMENTS)} elemen: class, object property, data property, dan individu ABox. "
                 "Klik satu elemen untuk melihat detail dan aturan yang memakainya.")
     c1, c2 = st.columns([1, 2])
@@ -977,14 +1158,14 @@ def page_ontologi():
     st.markdown(
         f"""
         <div class="card">
-          <div class="kicker">{esc(e["jenis"].upper())}</div>
+          <div class="kicker">{esc(e["jenis"])}</div>
           <div class="page-title" style="font-size:30px;margin-bottom:4px">{esc(e["nama"])}</div>
           <div class="small">{esc(e["id"])} · {esc(e["lokal"])}</div>
           <div class="hr"></div>
-          <div class="tiny">CATATAN</div>
-          <p class="small" style="font-size:13px;color:#4d4a44">{esc(e["komentar"] or "Belum ada komentar.")}</p>
+          <div class="tiny">Catatan</div>
+          <p class="small" style="font-size:13px;color:var(--ink)">{esc(e["komentar"] or "Belum ada komentar.")}</p>
           {lkif}
-          <div class="tiny" style="margin-top:12px">DIPAKAI OLEH ATURAN</div>
+          <div class="tiny" style="margin-top:12px">Dipakai oleh aturan</div>
           <div style="margin-top:5px">{used}</div>
         </div>
         """,
@@ -994,36 +1175,38 @@ def page_ontologi():
 
 # ---------------------------------------------------------------- kb
 def page_kb():
-    page_header("Knowledge base & formalisme", "LAMPIRAN TEKNIS",
-                "Ontologi dibangun sebagai OWL 2 DL (SROIQ) + SWRL. T-Box memuat skema, R-Box memuat 100 aturan, "
+    page_header("Knowledge base & formalisme", "Lampiran teknis",
+                f"Ontologi dibangun sebagai OWL 2 DL (SROIQ) + SWRL. T-Box memuat skema, R-Box memuat {len(Rules)} aturan, "
                 "A-Box memuat 6 perkara demo, dan LKIF-Core dipakai sebagai jangkar makna.")
     metric_grid([
-        (f'{METRIK["triples"]:,}'.replace(",", "."), "TRIPLE RDF"),
-        (METRIK["classes"], "CLASS"),
-        (METRIK["individuals"], "INDIVIDU"),
-        (METRIK["rules"], "SWRL IMP"),
+        (f'{METRIK["triples"]:,}'.replace(",", "."), "Triple RDF"),
+        (METRIK["classes"], "Class"),
+        (METRIK["individuals"], "Individu"),
+        (METRIK["rules"], "Aturan SWRL"),
     ])
     st.markdown('<div class="hr"></div>', unsafe_allow_html=True)
     c1, c2 = st.columns(2)
     with c1:
-        st.markdown('<h3>Reasoner OWL-only</h3>', unsafe_allow_html=True)
+        st.markdown('<h3>Status penalaran</h3>', unsafe_allow_html=True)
         st.markdown(
-            """
+            f"""
             <div class="card"><table class="tbl">
-            <tr><td class="tiny">ENGINE</td><td>Pellet 2.2.0 (OWL API 3.5)</td></tr>
-            <tr><td class="tiny">DL</td><td>SROIQ(D)</td></tr>
-            <tr><td class="tiny">ATURAN</td><td>100 SWRL, body/head lengkap</td></tr>
-            <tr><td class="tiny">KONSISTEN</td><td>Ya</td></tr>
-            <tr><td class="tiny">IMPOR LKIF</td><td>10 modul</td></tr>
-            <tr><td class="tiny">PROFIL</td><td>0 pelanggaran ontology utama</td></tr>
+            <tr><td class="tiny">Form task</td><td>Alur gerbang bertahap dalam Python</td></tr>
+            <tr><td class="tiny">Hitung waris</td><td>Pecahan eksak dengan Fraction</td></tr>
+            <tr><td class="tiny">Aturan</td><td>{len(Rules)} SWRL, semua berstatus draf</td></tr>
+            <tr><td class="tiny">Eksekusi SWRL</td><td>Tidak dijalankan langsung pada setiap kiriman form</td></tr>
+            <tr><td class="tiny">Validasi ahli hukum</td><td>0 aturan terverifikasi</td></tr>
+            <tr><td class="tiny">Impor LKIF</td><td>10 modul</td></tr>
+            <tr><td class="tiny">Uji otomatis</td><td>27 lulus, termasuk struktur aturan dan alur task</td></tr>
             </table></div>
             """,
             unsafe_allow_html=True)
-        st.markdown('<div class="note" style="margin-top:10px">Precompute penuh atas 100 aturan dan A-Box besar '
-                    'memerlukan waktu lebih dari dua menit. Untuk demo, status dan aturan terpicu direkam dari '
-                    'Pellet, lalu ditampilkan di UI.</div>', unsafe_allow_html=True)
+        st.markdown('<div class="note" style="margin-top:10px">Penalaran interaktif memakai evaluator '
+                    'bertahap dan kalkulator waris. Aturan SWRL menjadi model pengetahuan yang dapat '
+                    'diaudit, tetapi belum menjadi mesin eksekusi langsung untuk form. Semua aturan perlu '
+                    'ditinjau ahli hukum sebelum dipakai di perkara nyata.</div>', unsafe_allow_html=True)
     with c2:
-        st.markdown('<h3>Instance terinferensi</h3>', unsafe_allow_html=True)
+        st.markdown('<h3>Ringkasan snapshot kasus</h3>', unsafe_allow_html=True)
         rows = "".join(
             f'<tr><td>{esc(KASUS[c]["judul"])}</td><td>{esc(", ".join(KASUS[c]["status"]))}</td>'
             f'<td>{esc(KASUS[c]["hitung"] or "-")}</td><td>{len(KASUS[c]["aturan"])}</td></tr>'
@@ -1031,25 +1214,27 @@ def page_kb():
         st.markdown(f'<div class="card"><table class="tbl"><thead><tr><th>Kasus</th><th>Status</th>'
                     f'<th>Hitung</th><th>Aturan</th></tr></thead><tbody>{rows}</tbody></table></div>',
                     unsafe_allow_html=True)
+        st.markdown('<div class="small" style="margin-top:8px">Ringkasan ini adalah snapshot ABox '
+                    'tersimpan, bukan hasil evaluator interaktif terbaru.</div>', unsafe_allow_html=True)
 
 
 # ---------------------------------------------------------------- aturan
 def page_aturan():
-    page_header("Aturan SWRL", "AUDIT",
-                "Seluruh 100 aturan, lengkap dengan anteseden, konsekuen, sumber, dan status validasi. "
+    page_header("Aturan SWRL", "Audit",
+                f"Seluruh {len(Rules)} aturan, lengkap dengan anteseden, konsekuen, sumber, dan status validasi. "
                 "Semua aturan masih berstatus draf sampai divalidasi ahli hukum.")
     c1, c2, c3 = st.columns([2, 1, 1])
     with c1:
         q = st.text_input("Cari rule, gejala, atau output...", "")
     with c2:
-        domain = st.selectbox("Domain", ["Semua domain"] + sorted({r["domain"] for r in RULES}))
+        domain = st.selectbox("Domain", ["Semua domain"] + sorted({r["domain"] for r in Rules}))
     with c3:
         status = st.selectbox("Status", ["Semua status", "draf", "terverifikasi"])
-    subset = [r for r in RULES
+    subset = [r for r in Rules
               if (domain == "Semua domain" or r["domain"] == domain)
               and (status == "Semua status" or r["status"] == status)
               and (not q or q.lower() in (r["kode"] + " " + r["judul"] + " " + r["anteseden"] + " " + r["konsekuen"]).lower())]
-    st.markdown(f'<div class="small" style="text-align:right">{len(subset)} dari {len(RULES)}</div>',
+    st.markdown(f'<div class="small" style="text-align:right">{len(subset)} dari {len(Rules)}</div>',
                 unsafe_allow_html=True)
     rows_html = "".join(
         f'<tr><td><span class="rule-code">{esc(r["kode"])}</span></td>'
@@ -1071,13 +1256,13 @@ def page_aturan():
             f'<div class="module-title" style="font-size:22px">{esc(r["judul"])}</div>'
             f'<div class="rule-atom"><b>Anteseden</b><br>{esc(r["anteseden"])}</div>'
             f'<div class="rule-atom"><b>Konsekuen</b><br>{esc(r["konsekuen"])}</div>'
-            f'<div class="rule-src" style="margin-top:8px">Sumber: {esc(r["sumber"])} · Status: {esc(r["status"])}</div>'
+            f'<div class="rule-src" style="margin-top:8px">Sumber: {esc(r["sumber"])} · Status: {esc(cap(r["status"]))}</div>'
             f'</div>', unsafe_allow_html=True)
 
 
 # ---------------------------------------------------------------- rumus
 def page_rumus():
-    page_header("Rumus & ambang", "REFERENSI",
+    page_header("Rumus & ambang", "Referensi",
                 "Hitungan dan batas angka yang dipakai aturan, ditampilkan apa adanya dari basis aturan. "
                 "Rumus aul dan radd mengikuti KHI 192 dan 193.")
     q = st.text_input("Cari rumus, ambang, atau domain...", "")
@@ -1098,7 +1283,7 @@ def page_rumus():
 
 # ---------------------------------------------------------------- cq
 def page_cq():
-    page_header("Competency question", "AUDIT",
+    page_header("Competency question", "Audit",
                 "Task adalah kemampuan yang harus diselesaikan. CQ adalah pertanyaan uji yang membuktikan task itu. "
                 "Satu task boleh memiliki beberapa CQ, dan setiap CQ ditautkan ke aturan.")
     st.markdown('<div class="ok"><b>Cara membaca:</b> task = pekerjaan besar (mis. menghitung waris). '
@@ -1137,7 +1322,7 @@ def page_cq():
 
 # ---------------------------------------------------------------- glosarium
 def page_glosarium():
-    page_header("Glosarium & referensi", "REFERENSI",
+    page_header("Glosarium & referensi", "Referensi",
                 "Istilah teknis dan sumber hukum yang dipakai ontology.")
     c1, c2 = st.columns([1.25, 1])
     with c1:
@@ -1158,7 +1343,7 @@ def page_glosarium():
 
 # ---------------------------------------------------------------- surat
 def page_surat():
-    page_header("Generator Surat", "PRAXIS · GRAMMATA",
+    page_header("Generator Surat", "Praxis · Grammata",
                 "Hasilkan draf surat dari data kasus. Semua keluaran adalah draf untuk diperiksa "
                 "notaris atau PPAT, bukan akta final.")
     opsi_jenis = ["Surat Kuasa", "Surat Keterangan Waris", "Surat Permohonan Balik Nama"]
@@ -1195,10 +1380,10 @@ def page_surat():
         judul = "Draf Surat Permohonan Balik Nama"
 
     st.markdown('<div class="ornament"><span></span><i></i><span></span></div>', unsafe_allow_html=True)
-    st.markdown(f'<div class="tiny">PRATINJAU · {esc(jenis.upper())} · {esc(kasus["judul"])}</div>',
+    st.markdown(f'<div class="tiny">Pratinjau · {esc(jenis)} · {esc(kasus["judul"])}</div>',
                 unsafe_allow_html=True)
     st.markdown(
-        f'<div class="papyrus-wrap"><div class="stamp">DRAF</div>'
+        f'<div class="papyrus-wrap"><div class="stamp">Draf</div>'
         f'<div class="papyrus">{html.escape(teks)}</div></div>',
         unsafe_allow_html=True)
     d1, d2, d3 = st.columns([1, 1, 2])
@@ -1216,22 +1401,76 @@ def page_surat():
                     unsafe_allow_html=True)
 
 
+# ---------------------------------------------------------------- portal
+def page_portal():
+    page_header("Portal", "NotExpert / Portal",
+                "Satu ontology untuk semua task. Pilih platform, audit aturan, atau masuk ke layanan.")
+    with st.container(key="portal-panel"):
+        c1, c2 = st.columns([1, 2.1])
+        with c1:
+            st.markdown('<div class="portal-section">Platform</div>'
+                        '<div class="portal-heading">Portal</div>', unsafe_allow_html=True)
+        with c2:
+            st.markdown('<div class="portal-section">Platform</div>', unsafe_allow_html=True)
+            if st.button("Overview   /   Power your legal work   ↗", key="portal_overview",
+                         use_container_width=True):
+                goto("beranda")
+            if st.button("Modules   /   Pewarisan, balik nama, AJB, surat kuasa   ↗",
+                         key="portal_modules", use_container_width=True):
+                goto("beranda")
+            if st.button("Ontology   /   Classes, properties, rules   ↗", key="portal_ontology",
+                         use_container_width=True):
+                goto("ontologi")
+            if st.button(f"Rules   /   Audit {len(Rules)} SWRL rules   ↗", key="portal_rules",
+                         use_container_width=True):
+                goto("aturan")
+            if st.button("CQ   /   Test the tasks   ↗", key="portal_cq", use_container_width=True):
+                goto("cq")
+
+        c3, c4 = st.columns([1, 2.1])
+        with c3:
+            st.markdown('<div class="portal-section">Account</div>'
+                        '<div class="portal-heading">Access</div>', unsafe_allow_html=True)
+        with c4:
+            st.markdown('<div class="portal-section">Account</div>', unsafe_allow_html=True)
+            if st.button("Mode pakar   /   Audit and trace   ↗", key="portal_pakar",
+                         use_container_width=True):
+                st.session_state.mode = "pakar"
+                goto("beranda")
+            if st.button("Mode klien   /   Guided service   ↗", key="portal_klien",
+                         use_container_width=True):
+                st.session_state.mode = "klien"
+                goto("beranda")
+            if st.button("Generator   /   Draft legal letters   ↗", key="portal_surat",
+                         use_container_width=True):
+                goto("surat")
+            if st.button("Glossary   /   Terms and sources   ↗", key="portal_glossary",
+                         use_container_width=True):
+                goto("glosarium")
+
+    st.markdown('<div class="footer"><span>NotExpert / Themis</span>'
+                '<span>One ontology / every task</span><span>v0.1.0</span></div>',
+                unsafe_allow_html=True)
+
+
 # ---------------------------------------------------------------- route
 page = st.session_state.page
 if st.session_state.mode == "klien" and page == "beranda":
-    page_header("Layanan", "MODE KLIEN",
+    page_header("Layanan", "Mode Klien",
                 "Pilih layanan yang ingin diselesaikan. Mode klien menyembunyikan audit aturan; "
-                "mode PAKAR menampilkan seluruh penalaran.")
+                "mode Pakar menampilkan seluruh penalaran.")
     cols = st.columns(2)
     for i, t in enumerate([x for x in TASKS if x["id"] != "lintas"]):
         with cols[i % 2]:
-            st.markdown(f'<div class="card" style="margin-bottom:10px"><div class="kicker">{esc(t["kode"])}</div>'
+            st.markdown(f'<div class="card klien-card" style="margin-bottom:10px"><div class="kicker">{esc(t["kode"])}</div>'
                         f'<div class="module-title">{esc(t["nama"])}</div>'
                         f'<p class="module-desc">{esc(t["deskripsi"])}</p></div>', unsafe_allow_html=True)
             if st.button("Pilih layanan", key=f"klien_{t['id']}", type="primary"):
                 goto(f"modul:{t['id']}")
 elif page == "beranda":
     page_beranda()
+elif page == "portal":
+    page_portal()
 elif page.startswith("modul:"):
     page_modul(page.split(":", 1)[1])
 elif page == "ontologi":

@@ -3,14 +3,18 @@
 Knowledge base dan sistem pakar untuk legalisasi dokumen: pewarisan, balik nama
 hak atas tanah, Akta Jual Beli oleh PPAT, dan surat kuasa notariil.
 
-Web memakai tema editorial gelap maroon dengan aksen cream dan gold, hero Athena
-Giustiniani, serta tipografi Oswald, Mona Sans, dan IBM Plex Mono.
+Web memakai palet 60% parchment #F0E7D5, 30% leather brown #4A3428, dan
+10% mahogany #5E3232: sidebar leather brown, latar parchment, aksen mahogany,
+dengan hero Themis/Lady Justice
+duotone mahogany serta tipografi Times New Roman.
 
 ## Fitur
 
-- Ontology OWL 2 DL SROIQ(D) dengan 100 aturan SWRL dan 10 modul LKIF-Core.
+- Ontology OWL 2 DL SROIQ(D) dengan 200 aturan SWRL dan 10 modul LKIF-Core.
 - Pembagi waris KHI dengan pecahan eksak: tirkah, wasiat, aul, radd, asul masalah.
 - Tiga rezim ditampilkan eksplisit. KHI dihitung; BW dan adat ditandai rujuk profesional.
+- Task non-waris memakai enam tahap pemeriksaan, tiga status fakta, jejak alasan,
+  dan penahanan otomatis untuk data tidak lengkap atau risiko yang perlu profesional.
 - UI dua mode: KLIEN untuk layanan, PAKAR untuk audit aturan dan ontology.
 - Generator draf surat kuasa, surat keterangan waris, dan permohonan balik nama.
 - Eksplorasi ontology, tabel aturan SWRL, rumus, competency question, dan glosarium.
@@ -23,11 +27,15 @@ streamlit run web/app.py --server.port 8502
 
 Buka `http://127.0.0.1:8502`.
 
-Uji pembagi:
+Jalankan semua uji:
 
 ```bash
-python3 -m unittest discover -s tests -v
+python3 -m pytest -q
 ```
+
+Form interaktif memakai alur pemeriksaan Python dan kalkulator waris. Aturan SWRL
+dimodelkan untuk audit, tetapi belum dijalankan langsung pada setiap kiriman form.
+Semua aturan masih draf dan belum divalidasi ahli hukum.
 
 ## Struktur
 
@@ -41,10 +49,11 @@ demo/uji-inference-mini.ttl       uji penalaran cepat 30 aturan, 1 kasus
 web/app.py                        UI Streamlit
 web/data_kasus.py                 data kasus untuk UI
 web/ontology_model.py             pembaca metrik dan aturan
+web/task_reasoning.py             alur pemeriksaan bertahap non-waris
 web/konten.py                     task, CQ, protokol, rumus, glosarium
 web/surat.py                      template surat dan ekspor docx
-web/assets/athena-hero.jpg        hero Athena, duotone maroon
-tests/test_pembagi.py             11 tes pembagi waris
+web/assets/themis-mahogany-tall.jpg  panel Themis vertikal, duotone mahogany
+tests/                            27 tes pembagi, alur task, dan struktur aturan
 ```
 
 ## Batasan
@@ -52,10 +61,20 @@ tests/test_pembagi.py             11 tes pembagi waris
 - Pembagi v0.1 menghitung keluarga inti KHI: pasangan, ibu, ayah, dan anak.
 - Ahli waris lain, termasuk saudara, cucu, kakek/nenek, dan pengganti, ditahan
   dengan status perlu verifikasi sampai aturannya diuji.
-- Semua aturan berstatus draf dan perlu validasi ahli hukum.
+- Seluruh 200 aturan berstatus draf dan perlu validasi ahli hukum. Pemeriksaan
+  otomatis memvalidasi struktur, bukan kebenaran hukum materiil.
+- Dari 200 kode aturan, 29 pasangan memiliki badan logika yang sama. Sebanyak
+  24 pasangan juga memiliki kesimpulan identik. Jumlah 200 adalah jumlah kode,
+  bukan jumlah aturan yang sepenuhnya unik. Aturan kembar masih perlu dipangkas
+  atau diganti dengan pemeriksaan yang benar-benar berbeda.
+- Evaluator form tidak mengeksekusi SWRL atau Pellet secara langsung. Label kode
+  dalam jejak adalah rujukan aturan terkait, bukan bukti inferensi Pellet.
+- `web/reasoning_demo.json` adalah snapshot terpisah yang dihasilkan dengan
+  Pellet 2.2.0 atas ABox demo. Snapshot ini bukan keluaran form interaktif.
 - Surat yang dihasilkan adalah draf untuk diperiksa notaris atau PPAT.
 
 ## Kredit gambar
 
-Foto patung Athena Giustiniani, Wrest Park, Bedfordshire, domain publik,
-Wikimedia Commons. Diolah menjadi duotone maroon dan halftone.
+Foto patung Lady Justice (Themis/Justitia) di Civil Court, Melbourne, oleh
+DP Singh Bhullar, CC BY-SA 4.0, Wikimedia Commons. Diolah menjadi duotone
+mahogany dan halftone. Kredit wajib dipertahankan.
