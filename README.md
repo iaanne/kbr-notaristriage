@@ -3,10 +3,10 @@
 Knowledge base dan sistem pakar untuk legalisasi dokumen: pewarisan, balik nama
 hak atas tanah, Akta Jual Beli oleh PPAT, dan surat kuasa notariil.
 
-Web memakai palet 60% parchment #F0E7D5, 30% leather brown #4A3428, dan
-10% mahogany #5E3232: sidebar leather brown, latar parchment, aksen mahogany,
-dengan hero Themis/Lady Justice
-duotone mahogany serta tipografi Times New Roman.
+Web memakai palet 60% parchment #F0E7D5, 30% hijau hukum #1F4D36, dan
+10% emas #B08A46: sidebar hijau hukum, latar parchment dengan sentuhan emas,
+aksen hijau, serta hero Themis/Lady Justice duotone hijau dan tipografi
+Times New Roman.
 
 ## Fitur
 
@@ -52,7 +52,7 @@ web/ontology_model.py             pembaca metrik dan aturan
 web/task_reasoning.py             alur pemeriksaan bertahap non-waris
 web/konten.py                     task, CQ, protokol, rumus, glosarium
 web/surat.py                      template surat dan ekspor docx
-web/assets/themis-mahogany-tall.jpg  panel Themis vertikal, duotone mahogany
+web/assets/themis-legal-green-tall.jpg  panel Themis vertikal, duotone hijau
 tests/                            27 tes pembagi, alur task, dan struktur aturan
 ```
 
@@ -77,4 +77,4 @@ tests/                            27 tes pembagi, alur task, dan struktur aturan
 
 Foto patung Lady Justice (Themis/Justitia) di Civil Court, Melbourne, oleh
 DP Singh Bhullar, CC BY-SA 4.0, Wikimedia Commons. Diolah menjadi duotone
-mahogany dan halftone. Kredit wajib dipertahankan.
+hijau hukum dan halftone. Kredit wajib dipertahankan.

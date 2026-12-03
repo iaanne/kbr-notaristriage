@@ -1,6 +1,6 @@
 # NOTEXPERT · Mother of Law
 
-UI editorial berbasis task, bukan chatbot. Palet 60% parchment #F0E7D5, 30% leather brown #4A3428, dan 10% mahogany #5E3232: sidebar leather brown, latar parchment, aksen mahogany, hero Themis duotone mahogany, dan satu jenis huruf, Times New Roman. Tidak ada input percakapan bebas. Pengguna
+UI editorial berbasis task, bukan chatbot. Palet 60% parchment #F0E7D5, 30% hijau hukum #1F4D36, dan 10% emas #B08A46: sidebar hijau hukum, latar parchment dengan sentuhan emas, aksen hijau, hero Themis duotone hijau, dan satu jenis huruf, Times New Roman. Tidak ada input percakapan bebas. Pengguna
 memilih task, memuat kasus contoh, mengisi data, lalu melihat hasil penalaran.
 
 ## Jalankan
@@ -50,7 +50,7 @@ adalah draf untuk diperiksa notaris atau PPAT, bukan akta final.
 
 ## Aset
 
-- `assets/themis-mahogany-tall.jpg`: foto patung Lady Justice (Themis/Justitia), Civil Court Melbourne, oleh DP Singh Bhullar, CC BY-SA 4.0, Wikimedia Commons. Diolah menjadi duotone mahogany dan halftone. Kredit wajib dipertahankan.
+- `assets/themis-legal-green-tall.jpg`: foto patung Lady Justice (Themis/Justitia), Civil Court Melbourne, oleh DP Singh Bhullar, CC BY-SA 4.0, Wikimedia Commons. Diolah menjadi duotone hijau hukum dan halftone. Kredit wajib dipertahankan.
 
 ## Berkas
 
