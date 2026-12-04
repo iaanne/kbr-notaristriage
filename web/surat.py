@@ -188,6 +188,76 @@ Catatan untuk pemeriksa:
 """
 
 
+def surat_ajb(data: dict) -> str:
+    def nilai(key: str) -> str:
+        return str(data.get(key, "Belum diketahui"))
+
+    return f"""{_kop()}
+Akta Jual Beli (Draf)
+
+Nomor: [NOMOR AKTA / NOMOR DRAF]
+
+Pada hari ini, [HARI], tanggal [TANGGAL], bertempat di [KOTA], di hadapan
+[NAMA PPAT], PPAT di [WILAYAH KERJA], telah disiapkan draf Akta Jual Beli
+antara:
+
+PENJUAL
+Nama            : [NAMA PENJUAL]
+NIK             : [NIK PENJUAL]
+Alamat          : [ALAMAT PENJUAL]
+
+PEMBELI
+Nama            : [NAMA PEMBELI]
+NIK             : [NIK PEMBELI]
+Alamat          : [ALAMAT PEMBELI]
+
+Objek jual beli:
+Jenis hak       : [HAK / SHM / SHGB / LAINNYA]
+Nomor sertifikat: [NOMOR SERTIFIKAT]
+Luas            : [LUAS TANAH]
+Alamat objek    : [ALAMAT OBJEK]
+
+Harga jual beli : [HARGA JUAL BELI]
+Cara pembayaran : [TUNAI / TRANSFER / LAINNYA]
+
+Pernyataan dan pemeriksaan awal:
+1. Identitas dan data pihak: {nilai("pihak")}.
+2. Penjual tercatat sebagai pemilik: {nilai("penjual_pemilik")}.
+3. Sertifikat atau bukti hak tersedia: {nilai("sertifikat")}.
+4. Data objek sesuai: {nilai("objek_cocok")}.
+5. Status kewajiban pajak: {nilai("pajak")}.
+6. BPHTB: {nilai("bphtb")}.
+7. PPh pengalihan: {nilai("pph")}.
+8. Objek dalam sengketa: {nilai("sengketa")}.
+9. Objek berasal dari warisan: {nilai("objek_warisan")}.
+10. Hak waris sudah diselesaikan: {nilai("warisan_selesai")}.
+11. Persetujuan pasangan diperlukan: {nilai("persetujuan_diperlukan")}.
+12. Persetujuan pasangan tersedia: {nilai("pasangan_setuju")}.
+13. Objek bebas hak tanggungan atau beban: {nilai("hak_tanggungan")}.
+14. Kewenangan atau keterlibatan PPAT: {nilai("ppat")}.
+15. Objek dalam wilayah kerja PPAT: {nilai("ppat_wilayah")}.
+16. PPAT bebas benturan kepentingan: {nilai("ppat_benturan")}.
+
+Ketentuan:
+1. Penjual menyatakan berhak dan berwenang menjual objek tersebut.
+2. Pembeli menyatakan telah memeriksa objek dan menerima keadaannya.
+3. Para pihak menyatakan tidak ada paksaan dalam membuat akta ini.
+4. Pajak dan biaya yang timbul menjadi beban para pihak sesuai kesepakatan.
+5. Draf ini belum merupakan akta final dan belum mempunyai kekuatan hukum.
+
+Dibuat di [KOTA], pada tanggal [TANGGAL].
+
+Penjual                              Pembeli
+
+[NAMA PENJUAL]                       [NAMA PEMBELI]
+
+
+PPAT
+
+[NAMA PPAT]
+"""
+
+
 def docx_bytes(teks: str, judul: str = "Draf Surat") -> bytes:
     from docx import Document
     from docx.enum.text import WD_ALIGN_PARAGRAPH

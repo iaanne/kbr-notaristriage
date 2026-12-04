@@ -13,10 +13,17 @@ hijau dan tipografi Times New Roman.
 - Ontology OWL 2 DL SROIQ(D) dengan 200 aturan SWRL dan 10 modul LKIF-Core.
 - Pembagi waris KHI dengan pecahan eksak: tirkah, wasiat, aul, radd, asul masalah.
 - Tiga rezim ditampilkan eksplisit. KHI dihitung; BW dan adat ditandai rujuk profesional.
-- Task non-waris memakai enam tahap pemeriksaan, tiga status fakta, jejak alasan,
-  dan penahanan otomatis untuk data tidak lengkap atau risiko yang perlu profesional.
+- Task non-waris memakai enam gerbang pemeriksaan, hitungan fakta, simulasi
+  perbaikan, jejak alasan dengan sumber aturan, dan penahanan otomatis untuk data
+  tidak lengkap atau risiko yang perlu profesional.
+- Pemeriksaan AJB mencakup hak tanggungan, BPHTB, PPh, wilayah kerja PPAT, dan
+  benturan kepentingan PPAT. Laporan kesiapan selalu tampil, sedangkan draf AJB
+  hanya dibuka jika enam gerbang lulus.
+- Panel perbandingan membandingkan evaluator Python dengan snapshot Pellet 2.2.0
+  untuk kasus demo AJB.
 - UI dua mode: KLIEN untuk layanan, PAKAR untuk audit aturan dan ontology.
-- Generator draf surat kuasa, surat keterangan waris, dan permohonan balik nama.
+- Generator draf surat kuasa, surat keterangan waris, permohonan balik nama, dan
+  Akta Jual Beli setelah pemeriksaan AJB lulus.
 - Eksplorasi ontology, tabel aturan SWRL, rumus, competency question, dan glosarium.
 
 ## Jalankan
@@ -53,7 +60,7 @@ web/task_reasoning.py             alur pemeriksaan bertahap non-waris
 web/konten.py                     task, CQ, protokol, rumus, glosarium
 web/surat.py                      template surat dan ekspor docx
 web/assets/themis-legal-green-tall.jpg  panel Themis vertikal, duotone hijau
-tests/                            27 tes pembagi, alur task, dan struktur aturan
+tests/                            30 tes pembagi, alur task, dan struktur aturan
 ```
 
 ## Batasan
@@ -70,7 +77,10 @@ tests/                            27 tes pembagi, alur task, dan struktur aturan
 - Evaluator form tidak mengeksekusi SWRL atau Pellet secara langsung. Label kode
   dalam jejak adalah rujukan aturan terkait, bukan bukti inferensi Pellet.
 - `web/reasoning_demo.json` adalah snapshot terpisah yang dihasilkan dengan
-  Pellet 2.2.0 atas ABox demo. Snapshot ini bukan keluaran form interaktif.
+  Pellet 2.2.0 atas ABox demo. Panel perbandingan Pellet memakai snapshot ini,
+  bukan eksekusi live atas data form.
+- Simulasi perbaikan hanya menunjukkan apa yang terjadi jika fakta penghambat
+  dipenuhi. Simulasi tidak mengubah fakta form dan tidak membuka draf AJB.
 - Surat yang dihasilkan adalah draf untuk diperiksa notaris atau PPAT.
 
 ## Kredit gambar

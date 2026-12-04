@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import base64
 import html
+import json
 import sys
 from pathlib import Path
 
@@ -32,7 +33,16 @@ KASUS = semua_kasus()
 METRIK = om.metrics()
 COUNTS = om.task_counts()
 Rules = om.rules()
+RULE_BY_CODE = {r["kode"]: r for r in Rules}
 ELEMENTS = om.elements()
+SNAPSHOT = Path(__file__).with_name("reasoning_demo.json")
+STATUS_LABEL = {
+    "status_siapDiperiksaProfesional": "Siap ditinjau profesional",
+    "status_rujukProfesional": "Rujuk profesional",
+    "status_dokumenBelumLengkap": "Dokumen belum lengkap",
+    "status_perluVerifikasi": "Perlu verifikasi",
+    "status_tidakDiketahui": "Tidak diketahui",
+}
 
 DOMAIN_TASK = {
     "Pewarisan": "waris",
@@ -670,8 +680,13 @@ DEFAULTS = {
         "blokir": "Tidak", "sengketa": "Tidak",
     },
     "perkara_AJB_1": {
-        "pihak": "Ya", "sertifikat": "Ada", "pajak": "Belum diketahui",
-        "sengketa": "Tidak", "pemilik": "Ya", "pasangan": "Ya", "ppat": "Ya", "warisan": "Ya",
+        "pihak": "Ya", "penjual_pemilik": "Ya", "sertifikat": "Ya",
+        "objek_cocok": "Belum diketahui", "pajak": "Belum diketahui",
+        "sengketa": "Tidak", "objek_warisan": "Ya", "warisan_selesai": "Ya",
+        "persetujuan_diperlukan": "Ya", "pasangan_setuju": "Ya", "ppat": "Ya",
+        "hak_tanggungan": "Belum diketahui", "bphtb": "Belum diketahui",
+        "pph": "Belum diketahui", "ppat_wilayah": "Belum diketahui",
+        "ppat_benturan": "Belum diketahui",
     },
     "perkara_kuasa_1": {
         "penerima": "Ya", "lingkup": "Ya", "pengalihan": "Ya",
@@ -806,32 +821,55 @@ def form_balik_nama(case_id: str):
 def form_ajb(case_id: str):
     tri = ["Ya", "Tidak", "Belum diketahui"]
     defaults = DEFAULTS["perkara_AJB_1"]
+
+    def pick(key: str) -> int:
+        return tri.index(defaults.get(key, "Belum diketahui"))
+
     with st.form(f"form_ajb_{case_id}"):
         c1, c2 = st.columns(2)
         with c1:
-            pihak = st.selectbox("Identitas dan data pihak lengkap", tri, index=0,
+            pihak = st.selectbox("Identitas dan data pihak lengkap", tri, index=pick("pihak"),
                                  key=f"ajb_pihak_{case_id}")
-            penjual_pemilik = st.selectbox("Penjual tercatat sebagai pemilik", tri, index=0,
+            penjual_pemilik = st.selectbox("Penjual tercatat sebagai pemilik", tri,
+                                           index=pick("penjual_pemilik"),
                                            key=f"ajb_pemilik_{case_id}")
-            sertifikat = st.selectbox("Sertifikat atau bukti hak tersedia", tri, index=0,
+            sertifikat = st.selectbox("Sertifikat atau bukti hak tersedia", tri,
+                                      index=pick("sertifikat"),
                                       key=f"ajb_sertifikat_{case_id}")
-            objek_cocok = st.selectbox("Data objek sesuai", tri, index=2,
+            objek_cocok = st.selectbox("Data objek sesuai", tri, index=pick("objek_cocok"),
                                        key=f"ajb_objek_{case_id}")
-            pajak = st.selectbox("Status kewajiban pajak", tri, index=2,
+            pajak = st.selectbox("Status kewajiban pajak", tri, index=pick("pajak"),
                                  key=f"ajb_pajak_{case_id}")
+            bphtb = st.selectbox("BPHTB sudah dihitung atau dibayar", tri, index=pick("bphtb"),
+                                 key=f"ajb_bphtb_{case_id}")
+            pph = st.selectbox("PPh pengalihan sudah dihitung atau dibayar", tri,
+                               index=pick("pph"), key=f"ajb_pph_{case_id}")
         with c2:
-            sengketa = st.selectbox("Objek dalam sengketa", tri, index=0,
+            sengketa = st.selectbox("Objek dalam sengketa", tri, index=pick("sengketa"),
                                     key=f"ajb_sengketa_{case_id}")
-            objek_warisan = st.selectbox("Objek berasal dari warisan", tri, index=2,
+            objek_warisan = st.selectbox("Objek berasal dari warisan", tri,
+                                         index=pick("objek_warisan"),
                                          key=f"ajb_objek_waris_{case_id}")
-            warisan_selesai = st.selectbox("Hak waris atas objek sudah diselesaikan", tri, index=2,
+            warisan_selesai = st.selectbox("Hak waris atas objek sudah diselesaikan", tri,
+                                           index=pick("warisan_selesai"),
                                            key=f"ajb_waris_selesai_{case_id}")
-            persetujuan_diperlukan = st.selectbox("Persetujuan pasangan diperlukan", tri, index=2,
+            persetujuan_diperlukan = st.selectbox("Persetujuan pasangan diperlukan", tri,
+                                                  index=pick("persetujuan_diperlukan"),
                                                   key=f"ajb_perlu_setuju_{case_id}")
-            pasangan_setuju = st.selectbox("Persetujuan pasangan tersedia", tri, index=2,
+            pasangan_setuju = st.selectbox("Persetujuan pasangan tersedia", tri,
+                                           index=pick("pasangan_setuju"),
                                            key=f"ajb_setuju_{case_id}")
-            ppat = st.selectbox("Kewenangan atau keterlibatan PPAT dipastikan", tri, index=2,
-                                key=f"ajb_ppat_{case_id}")
+            ppat = st.selectbox("Kewenangan atau keterlibatan PPAT dipastikan", tri,
+                                index=pick("ppat"), key=f"ajb_ppat_{case_id}")
+            hak_tanggungan = st.selectbox("Objek bebas hak tanggungan atau beban", tri,
+                                          index=pick("hak_tanggungan"),
+                                          key=f"ajb_hak_tanggungan_{case_id}")
+            ppat_wilayah = st.selectbox("Objek dalam wilayah kerja PPAT", tri,
+                                        index=pick("ppat_wilayah"),
+                                        key=f"ajb_ppat_wilayah_{case_id}")
+            ppat_benturan = st.selectbox("PPAT bebas benturan kepentingan", tri,
+                                         index=pick("ppat_benturan"),
+                                         key=f"ajb_ppat_benturan_{case_id}")
         submitted = st.form_submit_button("Jalankan penalaran", type="primary")
     if not submitted:
         return None
@@ -842,6 +880,8 @@ def form_ajb(case_id: str):
         "objek_warisan": objek_warisan, "warisan_selesai": warisan_selesai,
         "persetujuan_diperlukan": persetujuan_diperlukan,
         "pasangan_setuju": pasangan_setuju, "ppat": ppat,
+        "hak_tanggungan": hak_tanggungan, "bphtb": bphtb, "pph": pph,
+        "ppat_wilayah": ppat_wilayah, "ppat_benturan": ppat_benturan,
     }
 
 
@@ -959,38 +999,151 @@ def hasil_waris(h: dict, plain: bool = False):
                     unsafe_allow_html=True)
 
 
-def hasil_task_reasoning(assessment: dict, show_rules: bool = True):
+def enrich_assessment(assessment: dict) -> dict:
+    for item in assessment.get("jejak", []):
+        rule = RULE_BY_CODE.get(item.get("aturan"))
+        if rule:
+            item["judul_aturan"] = rule["judul"]
+            item["sumber"] = rule["sumber"]
+            item["status_aturan"] = rule["status"]
+            item["anteseden"] = rule["anteseden"]
+            item["konsekuen"] = rule["konsekuen"]
+    return assessment
+
+
+def _gate_kind(status: str) -> str:
+    return {
+        "Lulus pemeriksaan awal": "ok",
+        "Menunggu tinjauan profesional": "neutral",
+        "Belum lengkap": "warn",
+        "Perlu verifikasi": "warn",
+        "Tertahan": "bad",
+    }.get(status, "neutral")
+
+
+def _render_gate_rows(assessment: dict):
+    for tahap in assessment["tahap"]:
+        st.markdown(
+            f'<div style="display:flex;justify-content:space-between;gap:12px;align-items:center;'
+            f'border-bottom:1px solid var(--line);padding:5px 0">'
+            f'<span>{esc(tahap["nama"])}</span>{chip(tahap["status"], _gate_kind(tahap["status"]))}</div>',
+            unsafe_allow_html=True)
+
+
+def render_sim_summary(sim: dict):
+    st.markdown(chip(sim["status"], status_kind(sim["status"])), unsafe_allow_html=True)
+    st.markdown(
+        f'<div class="card-soft" style="margin:6px 0"><b>{sim["gerbang_lulus"]} / '
+        f'{sim["jumlah_level"]} gerbang lulus</b> · {sim["jumlah_fakta"]} fakta · '
+        f'{sim["fakta_lulus"]} lulus</div>', unsafe_allow_html=True)
+    _render_gate_rows(sim)
+    if sim["laporan_kesiapan"]:
+        st.markdown('<div class="warn">Masih ada penghambat pada simulasi ini.</div>',
+                    unsafe_allow_html=True)
+        for line in sim["laporan_kesiapan"]:
+            st.markdown(f'<div class="small">- {esc(line)}</div>', unsafe_allow_html=True)
+    else:
+        st.markdown(
+            '<div class="ok">Semua fakta simulasi memenuhi gerbang. Status tetap harus ditinjau '
+            'profesional.</div>', unsafe_allow_html=True)
+
+
+def render_pellet_compare():
+    st.markdown(
+        '<div class="note">Perbandingan memakai snapshot Pellet 2.2.0 untuk kasus demo '
+        '<code>perkara_AJB_1</code>. Ini bukan eksekusi Pellet langsung atas data form.</div>',
+        unsafe_allow_html=True)
+    if not SNAPSHOT.exists():
+        st.markdown('<div class="warn">Snapshot Pellet tidak ditemukan.</div>', unsafe_allow_html=True)
+        return
+    snap = json.loads(SNAPSHOT.read_text()).get("perkara_AJB_1", {})
+    py = task_reasoning.assess("ajb", DEFAULTS["perkara_AJB_1"])
+    py_rules = sorted({c["aturan"] for c in py["penghambat"]})
+    pel_rules = sorted({str(x).replace("aturan_", "") for x in snap.get("aturan", [])})
+    pel_status = [STATUS_LABEL.get(s, s) for s in snap.get("status", [])]
+    rows = (
+        f'<tr><td><b>Evaluator Python</b></td><td>{esc(py["status"])}</td>'
+        f'<td>{esc(", ".join(py_rules) or "-")}</td></tr>'
+        f'<tr><td><b>Snapshot Pellet</b></td><td>{esc(", ".join(pel_status) or "-")}</td>'
+        f'<td>{esc(", ".join(pel_rules) or "-")}</td></tr>'
+    )
+    st.markdown(
+        f'<table class="tbl"><thead><tr><th>Sumber</th><th>Status</th><th>Aturan</th></tr></thead>'
+        f'<tbody>{rows}</tbody></table>', unsafe_allow_html=True)
+    overlap = sorted(set(py_rules) & set(pel_rules))
+    st.markdown(
+        f'<div class="small" style="margin-top:6px">Aturan yang muncul di kedua sumber: '
+        f'{esc(", ".join(overlap) or "tidak ada")}.</div>', unsafe_allow_html=True)
+    st.markdown(
+        '<div class="small">Perbedaan wajar terjadi karena evaluator Python memeriksa gerbang form, '
+        'sedangkan snapshot Pellet memuat inferensi ABox dan aturan dokumen yang tidak ada di form.</div>',
+        unsafe_allow_html=True)
+
+
+def hasil_task_reasoning(assessment: dict, data: dict | None = None,
+                         task_id: str | None = None, show_rules: bool = True):
+    if "gerbang_lulus" not in assessment and task_id and data is not None:
+        assessment = task_reasoning.assess(task_id, data)
+    assessment = enrich_assessment(assessment)
     st.markdown(chip(assessment["status"], status_kind(assessment["status"])),
                 unsafe_allow_html=True)
     st.markdown(
         f'<div class="card" style="padding:12px 14px;margin:8px 0">'
-        f'<div class="tiny">LEVEL PEMERIKSAAN</div>'
-        f'<div style="font-size:20px;font-weight:700">{assessment["level"]} / '
-        f'{assessment["jumlah_level"]}</div>'
+        f'<div class="tiny">GERBANG PEMERIKSAAN</div>'
+        f'<div style="font-size:20px;font-weight:700">{assessment["gerbang_lulus"]} / '
+        f'{assessment["jumlah_level"]} gerbang lulus</div>'
+        f'<div class="small">{assessment["jumlah_fakta"]} fakta diperiksa: '
+        f'{assessment["fakta_lulus"]} lulus, {assessment["fakta_belum_lengkap"]} belum lengkap, '
+        f'{assessment["fakta_perlu_verifikasi"]} perlu verifikasi, '
+        f'{assessment["fakta_rujuk"]} rujuk profesional</div>'
         f'<div class="small">Tahap berikutnya: {esc(assessment["tahap_berikutnya"])}</div></div>',
         unsafe_allow_html=True)
-    st.markdown('<div class="small" style="margin:8px 0 4px 0">Gerbang pemeriksaan</div>',
-                unsafe_allow_html=True)
-    for tahap in assessment["tahap"]:
-        st.markdown(
-            f'<div style="display:flex;justify-content:space-between;gap:12px;'
-            f'border-bottom:1px solid var(--line);padding:5px 0">'
-            f'<span>{esc(tahap["nama"])}</span><b>{esc(tahap["status"])}</b></div>',
-            unsafe_allow_html=True)
+    pct = int(round(100 * assessment["gerbang_lulus"] / assessment["jumlah_level"]))
+    st.markdown(f'<div class="bar"><i style="width:{pct}%"></i></div>', unsafe_allow_html=True)
+    _render_gate_rows(assessment)
+    if assessment["laporan_kesiapan"]:
+        st.markdown('<div class="small" style="margin:12px 0 4px 0">Yang perlu diselesaikan</div>',
+                    unsafe_allow_html=True)
+        for line in assessment["laporan_kesiapan"]:
+            st.markdown(f'<div class="warn" style="margin-bottom:6px">{esc(line)}</div>',
+                        unsafe_allow_html=True)
     st.markdown('<div class="small" style="margin:12px 0 4px 0">Jejak alasan</div>',
                 unsafe_allow_html=True)
     if show_rules:
         st.markdown(
             '<div class="note" style="margin-bottom:8px">Form dinilai oleh evaluator pemeriksaan '
-            'bertahap. Kode menunjukkan aturan rujukan dalam knowledge base, bukan catatan bahwa '
-            'mesin SWRL dijalankan langsung.</div>',
+            'bertahap. Kode, sumber, dan isi SWRL ditampilkan sebagai rujukan aturan, bukan catatan '
+            'bahwa mesin SWRL dijalankan langsung.</div>',
             unsafe_allow_html=True)
+    hasil_kind = {"lulus": "ok", "belum_lengkap": "warn",
+                  "perlu_verifikasi": "warn", "rujuk_profesional": "bad"}
+    hasil_label = {"lulus": "Lulus", "belum_lengkap": "Belum lengkap",
+                   "perlu_verifikasi": "Perlu verifikasi", "rujuk_profesional": "Rujuk"}
     for item in assessment["jejak"]:
         code = f'<span class="rule-code">{esc(item["aturan"])}</span>' if show_rules else ""
+        title = item["nama"]
+        rule_title = item.get("judul_aturan") or ""
+        sumber = item.get("sumber") or ""
+        status_aturan = item.get("status_aturan") or ""
+        meta = " · ".join(x for x in [
+            f"Aturan: {rule_title}" if rule_title else "",
+            sumber,
+            f"status {status_aturan}" if status_aturan else "",
+        ] if x)
+        detail_rule = ""
+        if show_rules and item.get("anteseden"):
+            detail_rule = (
+                '<details style="margin-top:6px"><summary class="small">Lihat aturan SWRL</summary>'
+                f'<div class="rule-atom"><b>Anteseden:</b> {esc(item["anteseden"])}</div>'
+                f'<div class="rule-atom"><b>Konsekuen:</b> {esc(item["konsekuen"])}</div></details>'
+            )
         st.markdown(
             f'<div class="rule-card">{code}'
-            f'<span class="rule-title">{esc(item["nama"])}</span>'
-            f'<div class="rule-src">{esc(item["detail"])}</div></div>',
+            f'<span class="rule-title">{esc(title)}</span>'
+            f'{chip(hasil_label.get(item["hasil"], item["hasil"]), hasil_kind.get(item["hasil"], "neutral"))}'
+            f'<div class="rule-src">{esc(item["detail"])}</div>'
+            f'<div class="tiny" style="margin-top:4px">'
+            f'{" · " + esc(meta) if meta else ""}</div>{detail_rule}</div>',
             unsafe_allow_html=True)
     for note in assessment["catatan"]:
         st.markdown(f'<div class="note" style="margin-top:8px">{esc(note)}</div>',
@@ -1000,6 +1153,51 @@ def hasil_task_reasoning(assessment: dict, show_rules: bool = True):
         f'<div class="kicker">LANGKAH BERIKUTNYA</div>'
         f'<div class="small" style="color:var(--ink)">{esc(assessment["langkah_berikutnya"])}</div></div>',
         unsafe_allow_html=True)
+
+    if data is not None and task_id:
+        with st.expander("Simulasi perbaikan"):
+            if st.session_state.get(f"sim_data_{task_id}") != data:
+                st.session_state.pop(f"sim_hasil_{task_id}", None)
+                st.session_state[f"sim_data_{task_id}"] = data
+            st.markdown(
+                '<div class="small">Simulasi mengisi semua fakta yang menghambat dengan nilai yang '
+                'diharapkan. Ini bukan hasil atas fakta saat ini.</div>',
+                unsafe_allow_html=True)
+            if st.button("Simulasikan semua fakta terpenuhi", key=f"sim_{task_id}"):
+                st.session_state[f"sim_hasil_{task_id}"] = task_reasoning.assess(
+                    task_id, task_reasoning.clean_data(task_id, data))
+            sim = st.session_state.get(f"sim_hasil_{task_id}")
+            if sim:
+                render_sim_summary(enrich_assessment(sim))
+
+    if task_id == "ajb":
+        st.markdown('<div class="section-label" style="margin-top:16px">Laporan kesiapan AJB</div>',
+                    unsafe_allow_html=True)
+        if assessment["boleh_buat_draf"] and data:
+            st.session_state["ajb_lolos"] = True
+            st.session_state["ajb_data"] = data
+            st.markdown(
+                '<div class="ok">Semua gerbang terlewati. Draf AJB dibuka sebagai dokumen draf '
+                'yang tetap harus diperiksa PPAT atau notaris.</div>', unsafe_allow_html=True)
+            draft = surat.surat_ajb(data)
+            with st.expander("Lihat draf AJB"):
+                st.markdown(
+                    f'<div class="papyrus-wrap"><div class="stamp">Draf</div>'
+                    f'<div class="papyrus">{html.escape(draft)}</div></div>',
+                    unsafe_allow_html=True)
+            st.download_button(
+                "Unduh draf AJB (.docx)", surat.docx_bytes(draft, "Draf Akta Jual Beli"),
+                file_name="draf-ajb.docx",
+                mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                key="unduh_ajb",
+            )
+        else:
+            st.session_state["ajb_lolos"] = False
+            st.markdown(
+                '<div class="warn">Draf AJB belum dibuka. Selesaikan penghambat di atas dan '
+                'jalankan ulang pemeriksaan.</div>', unsafe_allow_html=True)
+        with st.expander("Bandingkan dengan snapshot Pellet 2.2.0"):
+            render_pellet_compare()
 
 
 def page_modul(tid: str):
@@ -1055,7 +1253,8 @@ def page_modul(tid: str):
             st.markdown('<div class="empty">Pilih layanan dan nyatakan hubungan faktualnya.</div>',
                         unsafe_allow_html=True)
         else:
-            hasil_task_reasoning(task_reasoning.assess("lintas", saved), show_rules=(mode == "pakar"))
+            hasil_task_reasoning(task_reasoning.assess("lintas", saved), data=saved,
+                                 task_id="lintas", show_rules=(mode == "pakar"))
         st.markdown('<h3 style="margin-top:18px">Aturan lintas layanan</h3>', unsafe_allow_html=True)
         for r in [x for x in Rules if x["domain"] == "Lintas layanan"]:
             st.markdown(f'<div class="rule-card"><span class="rule-code">{esc(r["kode"])}</span>'
@@ -1116,7 +1315,8 @@ def page_modul(tid: str):
             hasil_waris(hasil_h, plain=(mode == "klien"))
         else:
             assessment = task_reasoning.assess(tid, data)
-            hasil_task_reasoning(assessment, show_rules=(mode == "pakar"))
+            hasil_task_reasoning(assessment, data=data, task_id=tid,
+                                 show_rules=(mode == "pakar"))
 
         if tid == "waris":
             docs = KASUS[case_id]["dokumen"]
@@ -1407,6 +1607,8 @@ def page_surat():
                 "Hasilkan draf surat dari data kasus. Semua keluaran adalah draf untuk diperiksa "
                 "notaris atau PPAT, bukan akta final.")
     opsi_jenis = ["Surat Kuasa", "Surat Keterangan Waris", "Surat Permohonan Balik Nama"]
+    if st.session_state.get("ajb_lolos"):
+        opsi_jenis.append("Akta Jual Beli")
     default_jenis = st.session_state.get("surat_jenis", opsi_jenis[0])
     if default_jenis not in opsi_jenis:
         default_jenis = opsi_jenis[0]
@@ -1418,6 +1620,8 @@ def page_surat():
             case_ids = ["perkara_kuasa_1"]
         elif jenis == "Surat Keterangan Waris":
             case_ids = ["perkara_waris_1", "perkara_waris_2", "perkara_waris_3"]
+        elif jenis == "Akta Jual Beli":
+            case_ids = ["perkara_AJB_1"]
         else:
             case_ids = ["perkara_balikNama_1"]
         label_ke_id = {KASUS[c]["judul"]: c for c in case_ids}
@@ -1435,6 +1639,9 @@ def page_surat():
     elif jenis == "Surat Keterangan Waris":
         teks = surat.surat_keterangan_waris(kasus, kasus.get("waris"))
         judul = "Draf Surat Keterangan Waris"
+    elif jenis == "Akta Jual Beli":
+        teks = surat.surat_ajb(st.session_state.get("ajb_data", DEFAULTS["perkara_AJB_1"]))
+        judul = "Draf Akta Jual Beli"
     else:
         teks = surat.surat_balik_nama(kasus)
         judul = "Draf Surat Permohonan Balik Nama"

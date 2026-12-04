@@ -87,11 +87,17 @@ def _finish(task: str, checks: list[dict[str, str]], *,
             level += 1
         else:
             break
+    counts = {kind: sum(1 for c in checks if c["hasil"] == kind)
+              for kind in ("lulus", "belum_lengkap", "perlu_verifikasi", "rujuk_profesional")}
+    blockers = [c for c in checks if c["hasil"] != "lulus"]
     return {
         "task": task,
         "status": status,
         "level": level,
         "jumlah_level": len(_STAGES),
+        "gerbang_lulus": sum(1 for s in stages
+                             if s["status"] in {"Lulus pemeriksaan awal",
+                                                "Menunggu tinjauan profesional"}),
         "tahap_berikutnya": next(
             (s["nama"] for s in stages if s["status"] != "Lulus pemeriksaan awal"),
             _STAGES[-1],
@@ -100,6 +106,13 @@ def _finish(task: str, checks: list[dict[str, str]], *,
         "tahap": stages,
         "jejak": checks,
         "catatan": notes or [],
+        "jumlah_fakta": len(checks),
+        "fakta_lulus": counts["lulus"],
+        "fakta_belum_lengkap": counts["belum_lengkap"],
+        "fakta_perlu_verifikasi": counts["perlu_verifikasi"],
+        "fakta_rujuk": counts["rujuk_profesional"],
+        "penghambat": blockers,
+        "laporan_kesiapan": [f'{c["nama"]}: {c["detail"]}' for c in blockers],
         "boleh_buat_draf": can_draft and status == "Siap ditinjau profesional",
     }
 
@@ -164,6 +177,16 @@ def assess_ajb(data: dict[str, Any]) -> dict[str, Any]:
         _check("RJ19", "Objek dan prasyarat", "Status kewajiban pajak", _value(data, "pajak"),
                unknown_rule="RJ20",
                no_detail="Status pajak belum lengkap."),
+        _check("RJ09", "Objek dan prasyarat", "Objek bebas hak tanggungan atau beban",
+               _value(data, "hak_tanggungan"), no="rujuk_profesional",
+               no_detail="Hak tanggungan atau beban terindikasi; perlu pemeriksaan profesional.",
+               unknown_detail="Status hak tanggungan atau beban belum diketahui."),
+        _check("RJ19", "Objek dan prasyarat", "BPHTB sudah dihitung atau dibayar",
+               _value(data, "bphtb"), unknown_rule="RJ20",
+               no_detail="BPHTB belum dihitung atau dibayar."),
+        _check("RJ19", "Objek dan prasyarat", "PPh pengalihan sudah dihitung atau dibayar",
+               _value(data, "pph"), unknown_rule="RJ20",
+               no_detail="PPh pengalihan belum dihitung atau dibayar."),
         _check("RJ21", "Risiko dan pengecualian", "Sengketa objek", _value(data, "sengketa"),
                yes="rujuk_profesional", no="lulus",
                unknown_rule="RJ22",
@@ -176,6 +199,14 @@ def assess_ajb(data: dict[str, Any]) -> dict[str, Any]:
         _check("RJ28", "Tinjauan profesional", "Ketersediaan PPAT", _value(data, "ppat"),
                no="perlu_verifikasi",
                no_detail="Kewenangan atau keterlibatan PPAT belum dipastikan."),
+        _check("RJ28", "Tinjauan profesional", "Objek dalam wilayah kerja PPAT",
+               _value(data, "ppat_wilayah"), no="rujuk_profesional",
+               no_detail="Objek berada di luar wilayah kerja PPAT.",
+               unknown_detail="Wilayah kerja PPAT belum dipastikan."),
+        _check("RJ28", "Tinjauan profesional", "PPAT bebas benturan kepentingan",
+               _value(data, "ppat_benturan"), no="rujuk_profesional",
+               no_detail="Benturan kepentingan PPAT terindikasi.",
+               unknown_detail="Benturan kepentingan PPAT belum dipastikan."),
     ]
     if diwariskan == YA:
         checks.append(_check(
@@ -201,7 +232,7 @@ def assess_ajb(data: dict[str, Any]) -> dict[str, Any]:
             yes_detail="Persetujuan yang dinyatakan perlu tersedia.",
             no_detail="Persetujuan yang dinyatakan perlu belum tersedia.",
         ))
-    return _finish("Akta Jual Beli", checks, can_draft=False)
+    return _finish("Akta Jual Beli", checks, can_draft=True)
 
 
 def assess_kuasa(data: dict[str, Any]) -> dict[str, Any]:
@@ -288,6 +319,44 @@ def assess_lintas(data: dict[str, Any]) -> dict[str, Any]:
             "detail": "Jangan menetapkan urutan layanan sebelum hubungan faktualnya diketahui.",
         })
     return _finish("Lintas Layanan", checks, notes=notes) | {"urutan_usulan": ordered}
+
+
+def clean_data(task: str, data: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Data simulasi ketika semua fakta yang menghambat dapat dipenuhi."""
+    base = dict(data or {})
+    if task == "ajb":
+        base.update({
+            "pihak": YA, "penjual_pemilik": YA, "sertifikat": YA,
+            "objek_cocok": YA, "pajak": YA, "sengketa": TIDAK,
+            "objek_warisan": YA, "warisan_selesai": YA,
+            "persetujuan_diperlukan": YA, "pasangan_setuju": YA, "ppat": YA,
+            "hak_tanggungan": YA, "bphtb": YA, "pph": YA,
+            "ppat_wilayah": YA, "ppat_benturan": YA,
+        })
+    elif task == "balik_nama":
+        base.update({
+            "alasan": base.get("alasan") if base.get("alasan") not in (None, "", UNKNOWN) else "Jual beli",
+            "identitas": YA, "dokumen_dasar": YA, "sertifikat": YA,
+            "objek_cocok": YA, "pajak": YA, "blokir": TIDAK,
+            "sengketa": TIDAK, "warisan_selesai": YA,
+        })
+    elif task == "kuasa":
+        base.update({
+            "identitas_pemberi": YA, "identitas_penerima": YA,
+            "tujuan": base.get("tujuan") if base.get("tujuan") in {"Dokumen", "Waris", "AJB"} else "Dokumen",
+            "lingkup": YA, "objek_jelas": YA, "masa_berlaku": YA,
+            "pengalihan": TIDAK, "substitusi": TIDAK,
+        })
+    elif task == "lintas":
+        selected = list(base.get("layanan") or [])
+        if len(selected) < 2:
+            selected = ["Pewarisan", "Balik Nama"]
+        base.update({
+            "layanan": selected,
+            "hubungan": base.get("hubungan") if base.get("hubungan") not in (None, "", UNKNOWN) else "tidak_terkait",
+            "keluaran_sebelumnya": YA, "satu_perkara": YA,
+        })
+    return base
 
 
 def assess(task: str, data: dict[str, Any]) -> dict[str, Any]:

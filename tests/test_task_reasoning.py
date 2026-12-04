@@ -55,9 +55,46 @@ class TestTaskReasoning(unittest.TestCase):
             "objek_cocok": "Ya", "pajak": "Ya", "sengketa": "Tidak",
             "objek_warisan": "Tidak", "ppat": "Ya",
             "persetujuan_diperlukan": "Tidak", "pasangan_setuju": "Belum diketahui",
+            "hak_tanggungan": "Ya", "bphtb": "Ya", "pph": "Ya",
+            "ppat_wilayah": "Ya", "ppat_benturan": "Ya",
         })
         self.assertEqual(hasil["status"], "Siap ditinjau profesional")
+        self.assertTrue(hasil["boleh_buat_draf"])
+        self.assertEqual(hasil["gerbang_lulus"], 6)
+        self.assertEqual(hasil["jumlah_fakta"], len(hasil["jejak"]))
+
+    def test_ajb_hak_tanggungan_menahan_draf(self):
+        data = {
+            "pihak": "Ya", "penjual_pemilik": "Ya", "sertifikat": "Ya",
+            "objek_cocok": "Ya", "pajak": "Ya", "sengketa": "Tidak",
+            "objek_warisan": "Tidak", "ppat": "Ya",
+            "persetujuan_diperlukan": "Tidak", "pasangan_setuju": "Ya",
+            "hak_tanggungan": "Tidak", "bphtb": "Ya", "pph": "Ya",
+            "ppat_wilayah": "Ya", "ppat_benturan": "Ya",
+        }
+        hasil = task_reasoning.assess_ajb(data)
+        self.assertEqual(hasil["status"], "Rujuk profesional")
         self.assertFalse(hasil["boleh_buat_draf"])
+        self.assertTrue(any("hak tanggungan" in x.lower() for x in hasil["laporan_kesiapan"]))
+
+    def test_ajb_bphtb_belum_lengkap(self):
+        data = {
+            "pihak": "Ya", "penjual_pemilik": "Ya", "sertifikat": "Ya",
+            "objek_cocok": "Ya", "pajak": "Ya", "sengketa": "Tidak",
+            "objek_warisan": "Tidak", "ppat": "Ya",
+            "persetujuan_diperlukan": "Tidak", "pasangan_setuju": "Ya",
+            "hak_tanggungan": "Ya", "bphtb": "Tidak", "pph": "Ya",
+            "ppat_wilayah": "Ya", "ppat_benturan": "Ya",
+        }
+        hasil = task_reasoning.assess_ajb(data)
+        self.assertEqual(hasil["status"], "Dokumen belum lengkap")
+        self.assertFalse(hasil["boleh_buat_draf"])
+
+    def test_simulasi_ajb_mencapai_enam_gerbang(self):
+        hasil = task_reasoning.assess_ajb(task_reasoning.clean_data("ajb", {}))
+        self.assertEqual(hasil["status"], "Siap ditinjau profesional")
+        self.assertEqual(hasil["gerbang_lulus"], 6)
+        self.assertTrue(hasil["boleh_buat_draf"])
 
     def test_kuasa_pengalihan_hak_rujuk_profesional(self):
         hasil = task_reasoning.assess_kuasa({

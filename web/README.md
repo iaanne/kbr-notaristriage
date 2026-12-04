@@ -29,9 +29,21 @@ rujukan, sedangkan Klien melihat temuan dan langkah berikutnya.
 
 - Terdapat 200 aturan SWRL. Semua masih berstatus draf dan belum divalidasi ahli hukum.
 - Form non-waris dinilai oleh `task_reasoning.py` melalui enam gerbang pemeriksaan.
+- Hasil menampilkan jumlah gerbang yang lulus, jumlah fakta yang diperiksa, serta
+  rincian lulus, belum lengkap, perlu verifikasi, dan rujuk profesional.
+- Tombol **Simulasi perbaikan** mengisi fakta penghambat dengan nilai yang
+  diharapkan. Hasilnya diberi label simulasi, bukan hasil atas fakta saat ini.
+- Pemeriksaan AJB mencakup pihak, kewenangan penjual, sertifikat, kecocokan objek,
+  pajak, BPHTB, PPh, sengketa, warisan, persetujuan pasangan, hak tanggungan,
+  wilayah kerja PPAT, dan benturan kepentingan PPAT.
+- Laporan kesiapan AJB selalu ditampilkan. Draf AJB hanya dibuka jika semua enam
+  gerbang lulus dan status menjadi siap ditinjau profesional.
+- Setiap temuan menampilkan kode, judul, sumber, status aturan, serta anteseden
+  dan konsekuen SWRL. Kode tersebut adalah rujukan, bukan eksekusi SWRL langsung.
 - Pembagian waris dihitung oleh `demo/pembagi.py` menggunakan pecahan rasional.
-- Form tidak mengirim fakta ke mesin eksekusi SWRL atau Pellet. Kode aturan yang
-  tampil adalah rujukan konsep dalam ontology, bukan log inferensi langsung.
+- Form tidak mengirim fakta ke mesin eksekusi SWRL atau Pellet. Perbandingan
+  Pellet memakai snapshot `reasoning_demo.json` untuk kasus demo, bukan eksekusi
+  Pellet langsung atas data form.
 - Nilai `Belum diketahui` tidak disamakan dengan `Tidak`. Risiko dan data kosong
   menahan kesimpulan otomatis.
 - Status siap hanya berarti siap ditinjau profesional. Status tersebut bukan
@@ -44,6 +56,7 @@ Menu **Generator Surat** di bagian **PRAXIS · GRAMMATA**:
 - Surat Kuasa.
 - Surat Keterangan Waris.
 - Surat Permohonan Balik Nama.
+- Akta Jual Beli, hanya muncul setelah pemeriksaan AJB melewati enam gerbang.
 
 Keluaran berupa pratinjau, unduhan `.txt`, dan unduhan `.docx`. Semua surat
 adalah draf untuk diperiksa notaris atau PPAT, bukan akta final.
@@ -63,5 +76,7 @@ adalah draf untuk diperiksa notaris atau PPAT, bukan akta final.
 - `reasoning_demo.json`: snapshot aturan dan status untuk enam kasus demo,
   dihasilkan dengan Pellet 2.2.0.
 
-Snapshot bukan hasil form interaktif. Pemeriksaan waris dihitung ulang oleh
-`demo/pembagi.py`; pemeriksaan task lainnya dihitung oleh `task_reasoning.py`.
+Snapshot bukan hasil form interaktif. Panel perbandingan Pellet di halaman AJB
+memakai snapshot ini untuk kasus `perkara_AJB_1`, lalu membandingkannya dengan
+evaluator Python. Pemeriksaan waris dihitung ulang oleh `demo/pembagi.py`;
+pemeriksaan task lainnya dihitung oleh `task_reasoning.py`.
