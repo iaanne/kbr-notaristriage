@@ -241,5 +241,8 @@ akademik, dan kebutuhan validasi profesional. `requirements.txt` mematok versi
 Streamlit, RDFLib, python-docx, dan pytest yang digunakan di environment akhir.
 Pengulangan suite penuh sebelum commit mencatat **133 passed, 1 warning dalam
 241,08 detik**. `git diff --check` bersih dan pemindaian pola kredensial tidak
-menemukan rahasia. Berkas final yang dipilih untuk commit sedang ditinjau
-sebelum publikasi.
+menemukan rahasia. Perubahan teknis, dokumentasi, query dan bukti diterbitkan
+ke branch `main` melalui commit `cfbc0045cb62854ce1379efad99221fb65607457`.
+Remote terverifikasi menunjuk ke hash yang sama. Empat berkas lokal yang tidak
+masuk commit adalah log Pellet perantara, salinan materialisasi Turtle yang
+duplikat, dan log regresi sebelum perbaikan navigasi.
