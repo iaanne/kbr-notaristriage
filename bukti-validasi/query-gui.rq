@@ -1,0 +1,5 @@
+PREFIX : <https://example.org/kbr/legalisasi-dokumen#>
+SELECT ?perkara ?batas ?wasiat ?bersih WHERE {
+  ?perkara :nilaiWasiatBerlaku ?wasiat ; :batasWasiat ?batas ; :tirkahBersih ?bersih .
+  FILTER(?wasiat > 0)
+} ORDER BY ?perkara

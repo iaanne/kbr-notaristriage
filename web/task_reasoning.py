@@ -273,54 +273,6 @@ def assess_kuasa(data: dict[str, Any]) -> dict[str, Any]:
     )
 
 
-def assess_lintas(data: dict[str, Any]) -> dict[str, Any]:
-    selected = list(dict.fromkeys(data.get("layanan", [])))
-    relation = str(data.get("hubungan", UNKNOWN))
-    checks = [
-        _check("RO28", "Ruang lingkup", "Layanan yang dipilih",
-               YA if len(selected) >= 2 else TIDAK,
-               no="perlu_verifikasi",
-               yes_detail="Layanan yang akan disusun berurutan: " + " → ".join(selected) + ".",
-               no_detail="Pilih setidaknya dua layanan yang benar-benar terkait."),
-        _check("RO18", "Ruang lingkup", "Hubungan antar layanan",
-               YA if relation != UNKNOWN else UNKNOWN,
-               yes_detail=f"Hubungan perkara dicatat: {relation}.",
-               unknown_detail="Tentukan apakah layanan saling bergantung atau merupakan perkara terpisah."),
-        _check("RO14", "Bukti dan dokumen", "Keluaran tahap sebelumnya tersedia",
-               _value(data, "keluaran_sebelumnya"),
-               unknown_rule="RO15",
-               no_detail="Dokumen atau keluaran dari tahap sebelumnya belum tersedia."),
-        _check("RO16", "Risiko dan pengecualian", "Satu berkas atau beberapa berkas",
-               _value(data, "satu_perkara"),
-               no="perlu_verifikasi",
-               unknown_rule="RO17",
-               no_detail="Layanan berada pada perkara terpisah; jangan gabungkan hasil tanpa mengaitkan bukti.",
-               unknown_detail="Belum diketahui apakah layanan merujuk pada perkara yang sama."),
-    ]
-    ordered = selected
-    notes = []
-    if relation == "waris_ke_balik_nama":
-        ordered = [x for x in ["Pewarisan", "Balik Nama"] if x in selected]
-        notes.append("Urutan ini adalah ketergantungan kerja yang diajukan pengguna, bukan putusan hukum.")
-    elif relation == "jual_beli_ke_pendaftaran":
-        ordered = [x for x in ["Akta Jual Beli", "Balik Nama"] if x in selected]
-        notes.append("Periksa dokumen dan syarat transaksi secara mandiri sebelum pendaftaran.")
-    elif relation == "tidak_terkait":
-        notes.append("Jaga hasil tiap layanan tetap terpisah; jangan gabungkan fakta lintas perkara.")
-    elif relation == "kuasa_pendukung":
-        ordered = [x for x in selected if x != "Surat Kuasa"] + (
-            ["Surat Kuasa"] if "Surat Kuasa" in selected else []
-        )
-        notes.append("Surat kuasa diperlakukan sebagai dokumen pendukung, bukan prasyarat universal.")
-    else:
-        checks.append({
-            "aturan": "RO18", "tahap": "Risiko dan pengecualian",
-            "nama": "Ketergantungan belum dipetakan", "hasil": "perlu_verifikasi",
-            "detail": "Jangan menetapkan urutan layanan sebelum hubungan faktualnya diketahui.",
-        })
-    return _finish("Lintas Layanan", checks, notes=notes) | {"urutan_usulan": ordered}
-
-
 def clean_data(task: str, data: dict[str, Any] | None = None) -> dict[str, Any]:
     """Data simulasi ketika semua fakta yang menghambat dapat dipenuhi."""
     base = dict(data or {})
@@ -347,15 +299,6 @@ def clean_data(task: str, data: dict[str, Any] | None = None) -> dict[str, Any]:
             "lingkup": YA, "objek_jelas": YA, "masa_berlaku": YA,
             "pengalihan": TIDAK, "substitusi": TIDAK,
         })
-    elif task == "lintas":
-        selected = list(base.get("layanan") or [])
-        if len(selected) < 2:
-            selected = ["Pewarisan", "Balik Nama"]
-        base.update({
-            "layanan": selected,
-            "hubungan": base.get("hubungan") if base.get("hubungan") not in (None, "", UNKNOWN) else "tidak_terkait",
-            "keluaran_sebelumnya": YA, "satu_perkara": YA,
-        })
     return base
 
 
@@ -366,6 +309,4 @@ def assess(task: str, data: dict[str, Any]) -> dict[str, Any]:
         return assess_ajb(data)
     if task == "kuasa":
         return assess_kuasa(data)
-    if task == "lintas":
-        return assess_lintas(data)
     raise ValueError(f"Task tidak didukung: {task}")

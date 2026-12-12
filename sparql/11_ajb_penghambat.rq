@@ -1,0 +1,10 @@
+PREFIX : <https://example.org/kbr/legalisasi-dokumen#>
+SELECT DISTINCT ?perkara ?hartaBersama ?perluSetuju ?setuju ?status ?kode WHERE {
+  ?perkara a :PerkaraAJB .
+  OPTIONAL { ?perkara :nilaiHartaBersama ?hartaBersama }
+  OPTIONAL { ?perkara :nilaiPersetujuanDiperlukan ?perluSetuju }
+  OPTIONAL { ?perkara :nilaiPasanganSetuju ?setuju }
+  OPTIONAL { ?perkara :memilikiStatus ?status }
+  OPTIONAL { ?perkara :terpicuAturan ?aturan . ?aturan :kodeAturan ?kode }
+}
+ORDER BY ?perkara ?kode

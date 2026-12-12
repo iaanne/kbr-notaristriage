@@ -1,0 +1,112 @@
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+_ test_generator_cannot_bypass_submitted_case_blockers[waris-Surat Keterangan Waris] _
+
+task = 'waris', kind = 'Surat Keterangan Waris'
+
+    @pytest.mark.parametrize(("task", "kind"), [
+        ("waris", "Surat Keterangan Waris"),
+        ("balik_nama", "Surat Permohonan Balik Nama"),
+        ("kuasa", "Surat Kuasa"),
+    ])
+    def test_generator_cannot_bypass_submitted_case_blockers(task, kind):
+        at = open_module(task)
+        # Submit the real example form with its unresolved evidence, then visit
+        # the generator directly instead of using the module's gated draft button.
+        cases = at.selectbox(key=f"case_{task}")
+        cases.select(cases.options[1]).run()
+        result = submit(at)
+        assert "Siap ditinjau profesional" not in result
+        at.session_state["surat_jenis"] = kind
+        at.button(key="nav_surat").click().run()
+        assert not at.exception
+>       assert not at.get("download_button")
+E       AssertionError: assert not [UnknownElement(), UnknownElement()]
+E        +  where [UnknownElement(), UnknownElement()] = get('download_button')
+E        +    where get = AppTest(\n    _script_path='/home/archian/Kuliah/Semester5/KBR/Projek/legalisasi-dokumen/web/app.py',\n    default_timeo...SpecialBlock(\n            type='sidebar'\n        ),\n        2: SpecialBlock(\n            type='event'\n        )\n    }\n).get
+
+tests/test_web_forms.py:134: AssertionError
+----------------------------- Captured stderr call -----------------------------
+2026-12-12 21:25:16.702 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-12 21:25:22.009 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+------------------------------ Captured log call -------------------------------
+WARNING  streamlit.runtime.scriptrunner_utils.script_run_context:script_run_context.py:459 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+WARNING  streamlit.runtime.scriptrunner_utils.script_run_context:script_run_context.py:459 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+_ test_generator_cannot_bypass_submitted_case_blockers[balik_nama-Surat Permohonan Balik Nama] _
+
+task = 'balik_nama', kind = 'Surat Permohonan Balik Nama'
+
+    @pytest.mark.parametrize(("task", "kind"), [
+        ("waris", "Surat Keterangan Waris"),
+        ("balik_nama", "Surat Permohonan Balik Nama"),
+        ("kuasa", "Surat Kuasa"),
+    ])
+    def test_generator_cannot_bypass_submitted_case_blockers(task, kind):
+        at = open_module(task)
+        # Submit the real example form with its unresolved evidence, then visit
+        # the generator directly instead of using the module's gated draft button.
+        cases = at.selectbox(key=f"case_{task}")
+        cases.select(cases.options[1]).run()
+        result = submit(at)
+        assert "Siap ditinjau profesional" not in result
+        at.session_state["surat_jenis"] = kind
+        at.button(key="nav_surat").click().run()
+        assert not at.exception
+>       assert not at.get("download_button")
+E       AssertionError: assert not [UnknownElement(), UnknownElement()]
+E        +  where [UnknownElement(), UnknownElement()] = get('download_button')
+E        +    where get = AppTest(\n    _script_path='/home/archian/Kuliah/Semester5/KBR/Projek/legalisasi-dokumen/web/app.py',\n    default_timeo...SpecialBlock(\n            type='sidebar'\n        ),\n        2: SpecialBlock(\n            type='event'\n        )\n    }\n).get
+
+tests/test_web_forms.py:134: AssertionError
+----------------------------- Captured stderr call -----------------------------
+2026-12-12 21:25:22.145 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-12 21:25:23.169 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+------------------------------ Captured log call -------------------------------
+WARNING  streamlit.runtime.scriptrunner_utils.script_run_context:script_run_context.py:459 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+WARNING  streamlit.runtime.scriptrunner_utils.script_run_context:script_run_context.py:459 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+___ test_generator_cannot_bypass_submitted_case_blockers[kuasa-Surat Kuasa] ____
+
+task = 'kuasa', kind = 'Surat Kuasa'
+
+    @pytest.mark.parametrize(("task", "kind"), [
+        ("waris", "Surat Keterangan Waris"),
+        ("balik_nama", "Surat Permohonan Balik Nama"),
+        ("kuasa", "Surat Kuasa"),
+    ])
+    def test_generator_cannot_bypass_submitted_case_blockers(task, kind):
+        at = open_module(task)
+        # Submit the real example form with its unresolved evidence, then visit
+        # the generator directly instead of using the module's gated draft button.
+        cases = at.selectbox(key=f"case_{task}")
+        cases.select(cases.options[1]).run()
+        result = submit(at)
+        assert "Siap ditinjau profesional" not in result
+        at.session_state["surat_jenis"] = kind
+        at.button(key="nav_surat").click().run()
+        assert not at.exception
+>       assert not at.get("download_button")
+E       AssertionError: assert not [UnknownElement(), UnknownElement()]
+E        +  where [UnknownElement(), UnknownElement()] = get('download_button')
+E        +    where get = AppTest(\n    _script_path='/home/archian/Kuliah/Semester5/KBR/Projek/legalisasi-dokumen/web/app.py',\n    default_timeo...SpecialBlock(\n            type='sidebar'\n        ),\n        2: SpecialBlock(\n            type='event'\n        )\n    }\n).get
+
+tests/test_web_forms.py:134: AssertionError
+----------------------------- Captured stderr call -----------------------------
+2026-12-12 21:25:23.243 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-12 21:25:24.349 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+------------------------------ Captured log call -------------------------------
+WARNING  streamlit.runtime.scriptrunner_utils.script_run_context:script_run_context.py:459 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+WARNING  streamlit.runtime.scriptrunner_utils.script_run_context:script_run_context.py:459 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+=============================== warnings summary ===============================
+../../../../../.local/lib/python3.14/site-packages/anyio/pytest_plugin.py:14
+  /home/archian/.local/lib/python3.14/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_web_forms.py::test_generator_cannot_bypass_submitted_case_blockers[waris-Surat Keterangan Waris]
+FAILED tests/test_web_forms.py::test_generator_cannot_bypass_submitted_case_blockers[balik_nama-Surat Permohonan Balik Nama]
+FAILED tests/test_web_forms.py::test_generator_cannot_bypass_submitted_case_blockers[kuasa-Surat Kuasa]
+3 failed, 9 deselected, 1 warning in 8.46s

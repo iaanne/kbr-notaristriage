@@ -1,0 +1,8 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?child ?childLabel ?parent ?parentLabel WHERE {
+  ?child rdfs:subClassOf ?parent .
+  FILTER(isIRI(?child) && isIRI(?parent))
+  OPTIONAL { ?child rdfs:label ?childLabel }
+  OPTIONAL { ?parent rdfs:label ?parentLabel }
+}
+ORDER BY ?childLabel ?parentLabel

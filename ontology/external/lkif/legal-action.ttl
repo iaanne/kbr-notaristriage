@@ -181,3 +181,5 @@ A legal entity is not necessarily distinct from the natural persons of which it 
     rdfs:subClassOf :Legal_Person ;
     owl:disjointWith :Private_Legal_Person .
 
+
+dct:license a owl:AnnotationProperty .

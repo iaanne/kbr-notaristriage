@@ -1,0 +1,121 @@
+{
+  "ontology_sha256": "8da130da4c049909394423b254ab632a806a6f3f4416668d82e28ed3056e95f7",
+  "case_id": "W-radd-pasangan-form",
+  "note": "Exact fixed-share arithmetic feeds a second Pellet request. Pellet classifies radd and blocks the draft; spouse entitlement remains pending.",
+  "form_fields": {
+    "nilaiRezimDipilih": "nilai_ya",
+    "memakaiRezim": "rezim_KHI",
+    "nilaiFaktaLengkap": "nilai_ya",
+    "nilaiAdaSengketa": "nilai_tidak",
+    "nilaiDokumenLengkap": "nilai_ya",
+    "nilaiHartaBersamaDipisah": "nilai_ya",
+    "nilaiCalonDiLuarCakupan": "nilai_tidak",
+    "nilaiWasiatJelas": "nilai_ya",
+    "nilaiPersetujuanSemuaAhliWaris": "nilai_belumDiketahui",
+    "wasiatUntukAhliWaris": "nilai_belumDiketahui",
+    "decimal:hartaKotor": "12000000",
+    "decimal:biayaJenazah": "0",
+    "decimal:hutangPewaris": "0",
+    "decimal:nilaiWasiat": "0",
+    "nilaiAdaWasiat": "nilai_tidak",
+    "nilaiAdaDuda": "nilai_ya",
+    "heir:suami": "AhliWarisDuda",
+    "nilaiAdaJanda": "nilai_tidak",
+    "nilaiAdaAyah": "nilai_tidak",
+    "nilaiAdaIbu": "nilai_tidak",
+    "heir:anak_perempuan": "AhliWarisAnakPerempuan",
+    "nilaiAdaSuami": "nilai_ya",
+    "nilaiAdaIstri": "nilai_tidak",
+    "nilaiAdaPasangan": "nilai_ya",
+    "nilaiAdaAnak": "nilai_ya",
+    "int:jumlahAnakLakiLaki": "0",
+    "int:jumlahAnakPerempuan": "1",
+    "nilaiAdaCalonInti": "nilai_ya"
+  },
+  "screening_without_total": {
+    "status": "status_siapDiperiksaProfesional",
+    "status_terinferensi": [
+      "status_siapDiperiksaProfesional"
+    ],
+    "aturan": [
+      "RA09",
+      "RS08",
+      "RS18",
+      "RS24",
+      "RS27",
+      "RT01",
+      "RT02",
+      "RT17",
+      "RW01",
+      "RW11"
+    ],
+    "dokumen": [],
+    "kelas": [
+      "PerkaraDalamCakupanHitungKHI"
+    ],
+    "nilai_terinferensi": {
+      "batasWasiat": [
+        "4000000"
+      ],
+      "nilaiWasiatBerlaku": [
+        "0"
+      ],
+      "tirkah": [
+        "12000000"
+      ],
+      "tirkahBersih": [
+        "12000000"
+      ]
+    },
+    "keluaran": [],
+    "instansi": [],
+    "status_perhitungan": []
+  },
+  "after_fixed_share_total": {
+    "status": "status_perluVerifikasi",
+    "status_terinferensi": [
+      "status_perluVerifikasi",
+      "status_siapDiperiksaProfesional"
+    ],
+    "aturan": [
+      "RA04",
+      "RA05",
+      "RA09",
+      "RS08",
+      "RS18",
+      "RS24",
+      "RS27",
+      "RT01",
+      "RT02",
+      "RT17",
+      "RW01",
+      "RW11"
+    ],
+    "dokumen": [],
+    "kelas": [
+      "PerkaraDalamCakupanHitungKHI"
+    ],
+    "nilai_terinferensi": {
+      "batasWasiat": [
+        "4000000"
+      ],
+      "nilaiWasiatBerlaku": [
+        "0"
+      ],
+      "tirkah": [
+        "12000000"
+      ],
+      "tirkahBersih": [
+        "12000000"
+      ]
+    },
+    "keluaran": [
+      "peringatan_raddPasangan"
+    ],
+    "instansi": [],
+    "status_perhitungan": [
+      "status_radd"
+    ],
+    "total_bagian_tetap": "3/4"
+  }
+}

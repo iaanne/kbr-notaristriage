@@ -1,0 +1,11 @@
+PREFIX : <https://example.org/kbr/legalisasi-dokumen#>
+SELECT DISTINCT ?perkara ?ahli ?pembilang ?penyebut ?rasio ?jenis WHERE {
+  ?perkara a :PerkaraWaris ; :memilikiAhliWaris ?ahli .
+  ?ahli :menerimaBagian ?bagian .
+  OPTIONAL { ?bagian :pembilang ?pembilang }
+  OPTIONAL { ?bagian :penyebut ?penyebut }
+  OPTIONAL { ?bagian :rasioBagian ?rasio }
+  OPTIONAL { ?bagian :jenisBagian ?jenis }
+  FILTER(BOUND(?pembilang) || BOUND(?rasio) || BOUND(?jenis))
+}
+ORDER BY ?perkara ?ahli

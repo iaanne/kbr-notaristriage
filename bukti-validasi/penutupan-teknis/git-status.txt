@@ -1,0 +1,43 @@
+ M README.md
+ M demo/pembagi.py
+ M ontology/external/lkif/action.ttl
+ M ontology/external/lkif/expression.ttl
+ M ontology/external/lkif/legal-action.ttl
+ M ontology/external/lkif/legal-role.ttl
+ M ontology/external/lkif/lkif-top.ttl
+ M ontology/external/lkif/mereology.ttl
+ M ontology/external/lkif/process.ttl
+ M ontology/external/lkif/relative-places.ttl
+ M ontology/external/lkif/role.ttl
+ M ontology/external/lkif/time.ttl
+ M ontology/legalisasi-dokumen.ttl
+ M tests/test_ontology_rules.py
+ M tests/test_pellet_runtime.py
+ M tests/test_task_reasoning.py
+ M web/README.md
+ M web/app.py
+ M web/java/PelletFormServer.java
+ M web/konten.py
+ M web/ontology_model.py
+ M web/pellet_runtime.py
+ M web/surat.py
+ M web/task_reasoning.py
+?? LAPORAN_AUDIT_INDEPENDEN.md
+?? LAPORAN_PENUTUPAN_TEKNIS.md
+?? LAPORAN_SEMANTIK_LANJUTAN.md
+?? LAPORAN_VALIDASI.md
+?? ONTOLOGY_ENGINEERING.md
+?? PAKET_VALIDASI_PROFESIONAL.md
+?? SESSION_GOAL.md
+?? bukti-validasi/
+?? demo/VerifikasiProtege.java
+?? demo/audit_release.py
+?? demo/audit_semantik.py
+?? demo/kasus-audit-independen.json
+?? demo/verifikasi-protege.sh
+?? sparql/
+?? tests/test_independent_audit.py
+?? tests/test_radd_integration.py
+?? tests/test_semantic_refinement.py
+?? tests/test_web_forms.py
+?? web/case_facts.py

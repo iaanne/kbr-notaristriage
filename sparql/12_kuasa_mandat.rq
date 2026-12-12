@@ -1,0 +1,10 @@
+PREFIX : <https://example.org/kbr/legalisasi-dokumen#>
+SELECT DISTINCT ?perkara ?mandat ?aksi ?masihBerlaku ?status ?kode WHERE {
+  ?perkara a :PerkaraSuratKuasa .
+  OPTIONAL { ?perkara :jenisMandat ?mandat }
+  OPTIONAL { ?perkara :tujuanMandat ?aksi }
+  OPTIONAL { ?perkara :nilaiKuasaMasihBerlaku ?masihBerlaku }
+  OPTIONAL { ?perkara :memilikiStatus ?status }
+  OPTIONAL { ?perkara :terpicuAturan ?aturan . ?aturan :kodeAturan ?kode }
+}
+ORDER BY ?perkara ?kode

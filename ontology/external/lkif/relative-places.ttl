@@ -201,3 +201,5 @@ owl:Thing a owl:Class .
     owl:equivalentClass [ a owl:Class ;
             owl:unionOf ( :Absolute_Place :Relative_Place ) ] .
 
+
+dct:license a owl:AnnotationProperty .

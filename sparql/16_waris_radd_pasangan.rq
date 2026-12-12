@@ -1,0 +1,13 @@
+PREFIX : <https://example.org/kbr/legalisasi-dokumen#>
+
+SELECT ?perkara ?pembilang ?penyebut ?ashabah ?perhitungan ?audit
+WHERE {
+  ?perkara :jumlahPembilang ?pembilang ;
+           :jumlahPenyebut ?penyebut ;
+           :nilaiAdaAshabah ?ashabah ;
+           :statusPerhitungan ?perhitungan ;
+           :memilikiStatus :status_perluVerifikasi ;
+           :terpicuAturan :aturan_RA05 .
+  :aturan_RA05 :kodeAturan ?audit .
+}
+ORDER BY ?perkara

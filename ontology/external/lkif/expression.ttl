@@ -568,3 +568,5 @@ action:Agent a owl:Class ;
             owl:allValuesFrom top:Mental_Entity ;
             owl:onProperty :holds ] .
 
+
+dct:license a owl:AnnotationProperty .

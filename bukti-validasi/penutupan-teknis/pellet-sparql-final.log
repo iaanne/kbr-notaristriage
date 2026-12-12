@@ -1,0 +1,114 @@
+warning: [options] bootstrap class path not set in conjunction with -source 8
+1 warning
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/home/archian/Applications/Protege-5.2.0-linux/Protege-5.2.0/plugins/rdf-library-2.0.3.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/home/archian/Applications/Protege-5.2.0-linux/Protege-5.2.0/bundles/logback-classic.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [ch.qos.logback.classic.util.ContextSelectorStaticBinder]
+WARN Could not find DatatypeHandler : org.openrdf.rio.datatypes.xmlschema
+WARN Could not find DatatypeHandler : org.openrdf.rio.datatypes.rdf
+WARN Could not find DatatypeHandler : org.openrdf.rio.datatypes.dbpedia
+WARN Could not find DatatypeHandler : org.openrdf.rio.datatypes.virtuosogeometry
+WARN Could not find DatatypeHandler : org.openrdf.rio.datatypes.geosparql
+WARN Could not find LanguageHandler : org.openrdf.rio.languages.RFC3066
+closure=11 rules=234 OWL2DL=true DL=SROIQ(D)
+consistent=true
+uji_waris_wasiat_dibatasi_anak_perempuan_bagian pembilang ["12"^^xsd:decimal]
+uji_waris_wasiat_dibatasi_anak_perempuan_bagian penyebut ["24"^^xsd:integer]
+uji_waris_wasiat_dibatasi tirkah ["585000000"^^xsd:integer]
+uji_waris_wasiat_dibatasi batasWasiat ["195000000"^^xsd:decimal]
+uji_waris_wasiat_dibatasi nilaiWasiatBerlaku ["195000000"^^xsd:decimal]
+uji_waris_wasiat_dibatasi tirkahBersih ["390000000"^^xsd:integer]
+uji_waris_wasiat_dibatasi memilikiStatus status_siapDiperiksaProfesional
+uji_waris_wasiat_dibatasi terpicuAturan aturan_RA09,aturan_RS08,aturan_RS18,aturan_RS24,aturan_RS26,aturan_RS27,aturan_RT01,aturan_RT02,aturan_RT03,aturan_RW01
+uji_waris_wasiat_dibatasi nilaiAdaAshabah nilai_tidak
+uji_kuasa_siap memilikiStatus status_siapDiperiksaProfesional
+uji_kuasa_siap terpicuAturan aturan_RK24
+uji_waris_sengketa tirkah ["12000000"^^xsd:integer]
+uji_waris_sengketa batasWasiat ["4000000"^^xsd:decimal]
+uji_waris_sengketa nilaiWasiatBerlaku ["0"^^xsd:integer]
+uji_waris_sengketa tirkahBersih ["12000000"^^xsd:integer]
+uji_waris_sengketa memilikiStatus status_rujukProfesional
+uji_waris_sengketa terpicuAturan aturan_RO07,aturan_RS04,aturan_RS26,aturan_RS27,aturan_RT01,aturan_RT02,aturan_RT17,aturan_RW01
+uji_ajb_siap memilikiStatus status_siapDiperiksaProfesional
+uji_ajb_siap terpicuAturan aturan_RJ42,aturan_RJ52
+uji_waris_siap tirkah ["12000000"^^xsd:integer]
+uji_waris_siap batasWasiat ["4000000"^^xsd:decimal]
+uji_waris_siap nilaiWasiatBerlaku ["0"^^xsd:integer]
+uji_waris_siap tirkahBersih ["12000000"^^xsd:integer]
+uji_waris_siap memilikiStatus status_siapDiperiksaProfesional
+uji_waris_siap terpicuAturan aturan_RA09,aturan_RS08,aturan_RS18,aturan_RS24,aturan_RS26,aturan_RS27,aturan_RT01,aturan_RT02,aturan_RT17,aturan_RW01
+uji_waris_siap nilaiAdaAshabah nilai_tidak
+uji_balik_nama_jual_beli memilikiStatus status_siapDiperiksaProfesional
+uji_balik_nama_jual_beli terpicuAturan aturan_RB02,aturan_RB10,aturan_RB33,aturan_RB34
+uji_balik_nama_jual_beli membutuhkanDokumen dok_AJB
+uji_balik_nama_waris_tertahan memilikiStatus status_rujukProfesional
+uji_balik_nama_waris_tertahan terpicuAturan aturan_RB03,aturan_RB10,aturan_RB30
+uji_balik_nama_waris_tertahan membutuhkanDokumen dok_SKW
+uji_waris_wasiat_disetujui_anak_perempuan_bagian pembilang ["12"^^xsd:decimal]
+uji_waris_wasiat_disetujui_anak_perempuan_bagian penyebut ["24"^^xsd:integer]
+uji_waris_radd_duda tirkah ["12000000"^^xsd:integer]
+uji_waris_radd_duda batasWasiat ["4000000"^^xsd:decimal]
+uji_waris_radd_duda nilaiWasiatBerlaku ["0"^^xsd:integer]
+uji_waris_radd_duda tirkahBersih ["12000000"^^xsd:integer]
+uji_waris_radd_duda memilikiStatus status_perluVerifikasi,status_siapDiperiksaProfesional
+uji_waris_radd_duda terpicuAturan aturan_RA04,aturan_RA05,aturan_RA09,aturan_RS08,aturan_RS18,aturan_RS24,aturan_RS27,aturan_RT01,aturan_RT02,aturan_RT17
+uji_waris_radd_duda nilaiAdaAshabah nilai_tidak
+uji_waris_radd_duda statusPerhitungan status_radd
+uji_ajb_harta_bertentangan memilikiStatus status_perluVerifikasi
+uji_ajb_harta_bertentangan terpicuAturan aturan_RJ50
+uji_kuasa_berakhir memilikiStatus status_rujukProfesional
+uji_kuasa_berakhir terpicuAturan aturan_RK29
+uji_waris_sengketa_anak_perempuan_bagian pembilang ["12"^^xsd:decimal]
+uji_waris_sengketa_anak_perempuan_bagian penyebut ["24"^^xsd:integer]
+uji_waris_wasiat_disetujui tirkah ["585000000"^^xsd:integer]
+uji_waris_wasiat_disetujui batasWasiat ["195000000"^^xsd:decimal]
+uji_waris_wasiat_disetujui nilaiWasiatBerlaku ["300000000.0"^^xsd:decimal]
+uji_waris_wasiat_disetujui tirkahBersih ["285000000"^^xsd:integer]
+uji_waris_wasiat_disetujui memilikiStatus status_siapDiperiksaProfesional
+uji_waris_wasiat_disetujui terpicuAturan aturan_RA09,aturan_RS08,aturan_RS18,aturan_RS24,aturan_RS26,aturan_RS27,aturan_RT01,aturan_RT02,aturan_RT18,aturan_RW01
+uji_waris_wasiat_disetujui nilaiAdaAshabah nilai_tidak
+uji_waris_radd_janda tirkah ["12000000"^^xsd:integer]
+uji_waris_radd_janda batasWasiat ["4000000"^^xsd:decimal]
+uji_waris_radd_janda nilaiWasiatBerlaku ["0"^^xsd:integer]
+uji_waris_radd_janda tirkahBersih ["12000000"^^xsd:integer]
+uji_waris_radd_janda memilikiStatus status_perluVerifikasi,status_siapDiperiksaProfesional
+uji_waris_radd_janda terpicuAturan aturan_RA04,aturan_RA05,aturan_RA09,aturan_RS08,aturan_RS18,aturan_RS24,aturan_RS26,aturan_RT01,aturan_RT02,aturan_RT17
+uji_waris_radd_janda nilaiAdaAshabah nilai_tidak
+uji_waris_radd_janda statusPerhitungan status_radd
+uji_waris_siap_anak_perempuan_bagian pembilang ["12"^^xsd:decimal]
+uji_waris_siap_anak_perempuan_bagian penyebut ["24"^^xsd:integer]
+inferred class uji_waris_siap:PerkaraDalamCakupanHitungKHI
+inferred class uji_ajb_harta_bertentangan:PerkaraDenganFaktaBertentangan
+asserted 01_classes.rq 263
+asserted 02_class_hierarchy.rq 214
+asserted 03_object_properties.rq 204
+asserted 04_data_properties.rq 36
+asserted 05_competency_questions.rq 46
+asserted 06_case_status.rq 18
+asserted 07_triggered_rules.rq 0
+asserted 08_imports.rq 0
+asserted 09_waris_bagian.rq 0
+asserted 10_balik_nama_bukti.rq 3
+asserted 11_ajb_penghambat.rq 3
+asserted 12_kuasa_mandat.rq 3
+asserted 13_konflik_fakta.rq 0
+asserted 14_rule_catalog.rq 258
+asserted 15_waris_tirkah.rq 6
+asserted 16_waris_radd_pasangan.rq 0
+materialized 01_classes.rq 263
+materialized 02_class_hierarchy.rq 214
+materialized 03_object_properties.rq 204
+materialized 04_data_properties.rq 36
+materialized 05_competency_questions.rq 46
+materialized 06_case_status.rq 20
+materialized 07_triggered_rules.rq 70
+materialized 08_imports.rq 0
+materialized 09_waris_bagian.rq 4
+materialized 10_balik_nama_bukti.rq 3
+materialized 11_ajb_penghambat.rq 4
+materialized 12_kuasa_mandat.rq 3
+materialized 13_konflik_fakta.rq 1
+materialized 14_rule_catalog.rq 258
+materialized 15_waris_tirkah.rq 6
+materialized 16_waris_radd_pasangan.rq 2

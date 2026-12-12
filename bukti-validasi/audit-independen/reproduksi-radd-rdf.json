@@ -1,0 +1,84 @@
+{
+  "ontology_sha256": "81c4c10993a85bacd62fe744e4f66799d6cee74dd425e5540bf80605c2516f38",
+  "case_id": "W-radd-pasangan-form",
+  "note": "Supplied synthetic total 3/4 and no-ashabah facts. Not calculated by this script or the form; legal applicability remains pending.",
+  "form_fields": {
+    "nilaiRezimDipilih": "nilai_ya",
+    "memakaiRezim": "rezim_KHI",
+    "nilaiFaktaLengkap": "nilai_ya",
+    "nilaiAdaSengketa": "nilai_tidak",
+    "nilaiDokumenLengkap": "nilai_ya",
+    "nilaiHartaBersamaDipisah": "nilai_ya",
+    "nilaiCalonDiLuarCakupan": "nilai_tidak",
+    "nilaiWasiatJelas": "nilai_ya",
+    "nilaiPersetujuanSemuaAhliWaris": "nilai_belumDiketahui",
+    "wasiatUntukAhliWaris": "nilai_belumDiketahui",
+    "decimal:hartaKotor": "12000000",
+    "decimal:biayaJenazah": "0",
+    "decimal:hutangPewaris": "0",
+    "decimal:nilaiWasiat": "0",
+    "nilaiAdaWasiat": "nilai_tidak",
+    "nilaiAdaDuda": "nilai_ya",
+    "heir:suami": "AhliWarisDuda",
+    "nilaiAdaJanda": "nilai_tidak",
+    "nilaiAdaAyah": "nilai_tidak",
+    "nilaiAdaIbu": "nilai_tidak",
+    "heir:anak_perempuan": "AhliWarisAnakPerempuan",
+    "nilaiAdaSuami": "nilai_ya",
+    "nilaiAdaIstri": "nilai_tidak",
+    "nilaiAdaPasangan": "nilai_ya",
+    "nilaiAdaAnak": "nilai_ya",
+    "int:jumlahAnakLakiLaki": "0",
+    "int:jumlahAnakPerempuan": "1",
+    "nilaiAdaCalonInti": "nilai_ya"
+  },
+  "additional_rdf_fields": {
+    "int:jumlahPembilang": "3",
+    "int:jumlahPenyebut": "4",
+    "nilaiAdaAshabah": "nilai_tidak"
+  },
+  "actual_with_extra": {
+    "status": "status_perluVerifikasi",
+    "status_terinferensi": [
+      "status_perluVerifikasi",
+      "status_siapDiperiksaProfesional"
+    ],
+    "aturan": [
+      "RA04",
+      "RA05",
+      "RA06",
+      "RS08",
+      "RS18",
+      "RS24",
+      "RS27",
+      "RT01",
+      "RT02",
+      "RT17",
+      "RW01",
+      "RW11"
+    ],
+    "dokumen": [],
+    "kelas": [
+      "PerkaraDalamCakupanHitungKHI"
+    ],
+    "nilai_terinferensi": {
+      "batasWasiat": [
+        "4000000"
+      ],
+      "nilaiWasiatBerlaku": [
+        "0"
+      ],
+      "tirkah": [
+        "12000000"
+      ],
+      "tirkahBersih": [
+        "12000000"
+      ]
+    },
+    "keluaran": [
+      "peringatan_raddPasangan",
+      "ringkasan_radd"
+    ],
+    "instansi": []
+  }
+}

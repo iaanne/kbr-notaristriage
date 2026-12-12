@@ -128,3 +128,5 @@ mereo:component a owl:ObjectProperty .
                         owl:someValuesFrom :Temporal_Occurrence ] ) ],
         lkif-top:Spatio_Temporal_Occurrence .
 
+
+dct:license a owl:AnnotationProperty .

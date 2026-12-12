@@ -31,8 +31,8 @@ def _kop() -> str:
 def surat_kuasa(kasus: dict) -> str:
     tujuan = kasus.get("tujuan") or _fakta(kasus, "tujuan kuasa", "pengurusan dokumen")
     tujuan_kalimat = tujuan[:1].lower() + tujuan[1:]
-    pengalihan = _fakta(kasus, "lingkup pengalihan hak", "Tidak")
-    substitusi = _fakta(kasus, "substitusi kuasa", "Tidak")
+    pengalihan = kasus.get("pengalihan", _fakta(kasus, "lingkup pengalihan hak", "Tidak"))
+    substitusi = kasus.get("substitusi", _fakta(kasus, "substitusi kuasa", "Tidak"))
     baris_pengalihan = (
         "Mengurus, menandatangani, dan melakukan tindakan yang diperlukan untuk pengalihan hak, "
         "sepanjang tidak bertentangan dengan ketentuan hukum dan wajib ditinjau notaris atau PPAT."

@@ -3,7 +3,10 @@ from __future__ import annotations
 
 import atexit
 import subprocess
+import sys
 import zipfile
+from decimal import Decimal, InvalidOperation
+from threading import Lock
 from functools import lru_cache
 from pathlib import Path
 
@@ -11,6 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://example.org/kbr/legalisasi-dokumen#"
 PROTEGE = Path.home() / "Applications/Protege-5.2.0-linux/Protege-5.2.0"
 HELPER = ROOT / "web/java/PelletFormServer.java"
+sys.path.insert(0, str(ROOT / "demo"))
+import pembagi
 
 FACT_PROPERTIES = {
     "pihak": "nilaiPihakLengkap", "penjual_pemilik": "nilaiPenjualPemilik",
@@ -19,20 +24,32 @@ FACT_PROPERTIES = {
     "objek_warisan": "nilaiObjekWarisan", "warisan_selesai": "nilaiWarisanSelesai",
     "persetujuan_diperlukan": "nilaiPersetujuanDiperlukan",
     "pasangan_setuju": "nilaiPasanganSetuju", "ppat": "nilaiPPATDipastikan",
+    "harta_bersama": "nilaiHartaBersama",
     "hak_tanggungan": "nilaiHakTanggunganBebas", "bphtb": "nilaiBPHTBLengkap",
     "pph": "nilaiPPhLengkap", "ppat_wilayah": "nilaiPPATWilayah",
     "ppat_benturan": "nilaiPPATBebasBenturan", "blokir": "nilaiBlokirSita",
 }
 
 TASKS = {
-    "ajb": ("RJ", "PerkaraAJB", FACT_PROPERTIES),
+    "waris": ("RW,RH,RT,RA,RS", "PerkaraWaris", {
+        "rezim": "memakaiRezim", "fakta_lengkap": "nilaiFaktaLengkap",
+        "ada_sengketa": "nilaiAdaSengketa", "dokumen_lengkap": "nilaiDokumenLengkap",
+        "harta_bersama_dipisah": "nilaiHartaBersamaDipisah", "calon_lain": "nilaiCalonDiLuarCakupan",
+        "wasiat_jelas": "nilaiWasiatJelas",
+        "semua_ahli_waris_setuju_wasiat": "nilaiPersetujuanSemuaAhliWaris",
+        "wasiat_untuk_ahli_waris": "wasiatUntukAhliWaris",
+    }),
+    "ajb": ("RJ", "PerkaraAJB", FACT_PROPERTIES | {
+        "pihak_cakap": "nilaiKecakapanPihak", "pembeli_layak": "nilaiKelayakanPembeli",
+    }),
     "balik_nama": ("RB", "PerkaraBalikNama", {
         "alasan":"alasanPeralihan",
         "identitas":"nilaiIdentitasLengkap", "dokumen_dasar":"nilaiDokumenDasarAda",
         "sertifikat":"nilaiSertifikatAda", "objek_cocok":"nilaiDataObjekCocok",
         "pajak":"nilaiPajakLengkap", "blokir":"nilaiBlokirSita",
         "sengketa":"nilaiAdaSengketa", "objek_warisan":"nilaiObjekWarisan",
-        "warisan_selesai":"nilaiWarisanSelesai",
+        "warisan_selesai":"nilaiWarisanSelesai", "pemohon_layak": "nilaiKelayakanPemohon",
+        "bukti_hak_cocok": "nilaiBuktiHakCocok", "bebas_beban": "nilaiBebanBebas",
     }),
     "kuasa": ("RK", "PerkaraSuratKuasa", {
         "identitas_pemberi":"nilaiIdentitasPemberiLengkap",
@@ -40,13 +57,12 @@ TASKS = {
         "tujuan":"nilaiTujuanKuasaJelas", "lingkup":"nilaiLingkupKuasa",
         "objek_jelas":"nilaiObjekKuasaJelas", "masa_berlaku":"nilaiMasaBerlakuJelas",
         "pengalihan":"lingkupPengalihanHak", "substitusi":"nilaiSubstitusiKuasa",
+        "benturan_wakil": "nilaiBenturanWakil",
+        "jenis_mandat": "jenisMandat", "tindakan_diminta": "tujuanMandat",
+        "pemberi_berwenang": "nilaiKewenanganPemberi",
+        "tindakan_sesuai": "nilaiWakilSesuaiMandat", "kuasa_aktif": "nilaiKuasaMasihBerlaku",
     }),
-    "lintas": ("RO", "Perkara", {
-        "layanan":"memintaLayanan",
-        "keluaran_sebelumnya":"nilaiKeluaranSebelumnyaTersedia",
-        "satu_perkara":"nilaiPerkaraSama", "hubungan":"nilaiHubunganLayananDiketahui",
-        "layanan_cukup":"nilaiLayananCukupDipilih",
-    }),
+
 }
 
 
@@ -95,49 +111,145 @@ def _process():
     return proc
 
 
-def infer_task(task: str, data: dict) -> dict:
-    prefix, class_name, properties = TASKS[task]
-    fields = []
+ENUMS = {
+    "alasan": {"jual beli": "peralihan_jualBeli", "waris": "peralihan_waris",
+               "hibah": "peralihan_hibah", "tukar menukar": "peralihan_tukarMenukar",
+               "lelang": "peralihan_lelang", "pemecahan": "peralihan_pemecahan",
+               "penggabungan": "peralihan_penggabungan"},
+    "rezim": {"khi": "rezim_KHI", "kuhperdata": "rezim_BW", "adat": "rezim_adat"},
+    "jenis_mandat": {"umum": "mandat_umum", "khusus": "mandat_khusus"},
+    "tindakan_diminta": {"pengurusan": "tujuan_pengurusan", "tanda tangan ajb": "tujuan_tandaTanganAJB"},
+    "tujuan": {"dokumen": "nilai_ya", "waris": "nilai_ya", "ajb": "nilai_ya"},
+}
+UNKNOWN_ENUM = {"alasan": "peralihan_belumDiketahui", "jenis_mandat": "mandat_belumDiketahui"}
+TRUTH = {"ya": "nilai_ya", "tidak": "nilai_tidak", "true": "nilai_ya", "false": "nilai_tidak"}
+REQUEST_LOCK = Lock()
+
+STATUS = {
+    "status_rujukProfesional": ("Rujuk profesional", "rujuk_profesional"),
+    "status_dokumenBelumLengkap": ("Dokumen belum lengkap", "belum_lengkap"),
+    "status_perluVerifikasi": ("Perlu verifikasi", "perlu_verifikasi"),
+    "status_siapDiperiksaProfesional": ("Siap ditinjau profesional", "lulus"),
+}
+
+
+def form_facts(task: str, data: dict) -> dict[str, str]:
+    """Encode user facts. All classification and decision rules live in OWL."""
+    _, _, properties = TASKS[task]
+    fields = {}
     for key, prop in properties.items():
-        if key == "alasan":
-            value = str(data.get(key, "belum diketahui")).strip().lower()
-            slug = {"jual beli":"jualBeli", "jual beli ":"jualBeli", "waris":"waris",
-                    "hibah":"hibah", "tukar menukar":"tukarMenukar", "lelang":"lelang",
-                    "pemecahan":"pemecahan", "penggabungan":"penggabungan",
-                    "belum diketahui":"belumDiketahui"}.get(value, "belumDiketahui")
-            fields.append(f"alasanPeralihan=peralihan_{slug}")
-            continue
-        if key == "layanan":
-            values = {"Pewarisan":"layanan_waris", "Balik Nama":"layanan_balikNama",
-                      "Akta Jual Beli":"layanan_AJB", "Surat Kuasa":"layanan_suratKuasa"}
-            fields.append("memintaLayanan=" + ",".join(values[v] for v in data.get(key, []) if v in values))
-            continue
-        if key == "layanan_cukup":
-            enum = "nilai_ya" if len(data.get("layanan", [])) >= 2 else "nilai_tidak"
-            fields.append(f"{prop}={enum}")
-            continue
-        if key == "hubungan":
-            enum = "nilai_ya" if data.get(key) not in (None, "", "belum diketahui") else "nilai_belumDiketahui"
-            fields.append(f"{prop}={enum}")
-            continue
-        if key == "tujuan":
-            enum = "nilai_ya" if data.get(key) in {"Dokumen", "Waris", "AJB"} else "nilai_belumDiketahui"
-            fields.append(f"{prop}={enum}")
-            continue
-        value = str(data.get(key, "Belum diketahui")).strip().lower()
-        enum = {"ya": "nilai_ya", "tidak": "nilai_tidak"}.get(value, "nilai_belumDiketahui")
-        fields.append(f"{prop}={enum}")
-    proc = _process()
-    proc.stdin.write(f"{prefix},{class_name}\t" + ";".join(fields) + "\n")
-    proc.stdin.flush()
-    response = proc.stdout.readline().strip()
-    if not response:
-        raise RuntimeError("Runtime Pellet berhenti tanpa mengembalikan hasil inferensi")
-    if response.startswith("ERROR"):
-        raise RuntimeError(response)
-    return {"status": response.split("|", 1)[0],
-            "aturan": [x for x in response.split("|", 1)[1].split(",") if x]
-            if "|" in response else []}
+        value = str(data.get(key, "")).strip().lower()
+        enum = ENUMS.get(key, TRUTH).get(value, UNKNOWN_ENUM.get(key, "nilai_belumDiketahui"))
+        if key == "rezim":
+            fields["nilaiRezimDipilih"] = "nilai_ya" if value in ENUMS[key] else "nilai_belumDiketahui"
+            if value not in ENUMS[key]:
+                continue
+        if key == "jenis_mandat" and value in ENUMS[key]:
+            fields["nilaiJenisMandatDiketahui"] = "nilai_ya"
+        if key == "tujuan" and value in ENUMS[key]:
+            fields["tujuanKuasa"] = {"dokumen": "tujuan_dokumen", "waris": "tujuan_waris", "ajb": "tujuan_AJB"}[value]
+        if key == "tindakan_diminta":
+            fields["nilaiTindakanDiketahui"] = "nilai_ya" if value in ENUMS[key] else "nilai_belumDiketahui"
+            if value not in ENUMS[key]:
+                continue
+        fields[prop] = enum
+    if task == "waris":
+        # Encode supplied amounts, never calculate a legal deduction here.
+        for key, prop in {"harta_kotor": "hartaKotor", "biaya_jenazah": "biayaJenazah",
+                          "hutang": "hutangPewaris", "wasiat": "nilaiWasiat"}.items():
+            if key not in data:
+                continue
+            try:
+                amount = Decimal(str(data[key]))
+            except InvalidOperation:
+                raise ValueError(f"Nilai {key} harus berupa angka") from None
+            if not amount.is_finite():
+                raise ValueError(f"Nilai {key} harus berhingga")
+            fields[f"decimal:{prop}"] = format(amount, "f")
+        if data.get("wasiat") is not None and Decimal(str(data["wasiat"])) == 0:
+            fields["nilaiWasiatJelas"] = "nilai_ya"
+            fields["nilaiAdaWasiat"] = "nilai_tidak"
+        elif "wasiat" in data:
+            fields["nilaiAdaWasiat"] = "nilai_ya"
+        heirs = data.get("ahli_waris", {})
+        roles = {
+            "suami": ("AhliWarisDuda", "nilaiAdaDuda"),
+            "istri": ("AhliWarisJanda", "nilaiAdaJanda"),
+            "ayah": ("AhliWarisAyah", "nilaiAdaAyah"),
+            "ibu": ("AhliWarisIbu", "nilaiAdaIbu"),
+            "anak_laki_laki": ("AhliWarisAnakLakiLaki", None),
+            "anak_perempuan": ("AhliWarisAnakPerempuan", None),
+        }
+        yes_no = lambda value: "nilai_ya" if value else "nilai_tidak"
+        for key, (role, prop) in roles.items():
+            present = heirs.get(key, 0) > 0
+            if prop:
+                fields[prop] = yes_no(present)
+            if present:
+                fields[f"heir:{key}"] = role
+        fields["nilaiAdaSuami"] = fields["nilaiAdaDuda"]
+        fields["nilaiAdaIstri"] = fields["nilaiAdaJanda"]
+        fields["nilaiAdaPasangan"] = yes_no(bool(heirs.get("suami") or heirs.get("istri")))
+        fields["nilaiAdaAnak"] = yes_no(bool(heirs.get("anak_laki_laki") or heirs.get("anak_perempuan")))
+        fields["int:jumlahAnakLakiLaki"] = str(heirs.get("anak_laki_laki", 0))
+        fields["int:jumlahAnakPerempuan"] = str(heirs.get("anak_perempuan", 0))
+        # The original sibling share rules require a modeled qualified person.
+        # An out-of-scope report is screened without asserting eligibility.
+        if any(heirs[key] > 0 for key in heirs.keys() - roles.keys()):
+            fields["nilaiCalonDiLuarCakupan"] = "nilai_ya"
+        fields["nilaiAdaCalonInti"] = yes_no(any(heirs.get(k, 0) > 0 for k in roles))
+    return fields
+
+
+def infer_task(task: str, data: dict, *, reference: bool = False) -> dict:
+    facts = form_facts(task, data)
+    screened = _infer_fields(task, facts, reference=reference)
+    if task != "waris" or screened["status"] != "status_siapDiperiksaProfesional":
+        return screened
+
+    # Use the legacy calculator's exact fixed-share total as an input, before
+    # any residue or aul adjustment. Pellet determines ashabah and classifies it.
+    fixed = pembagi.bagian_tetap(data.get("ahli_waris", {}))
+    if fixed["status"] != "ok":
+        return screened | {"pemeriksaan_pecahan": fixed["alasan"]}
+    total = fixed["total"]
+    result = _infer_fields(task, facts | {
+        "int:jumlahPembilang": str(total.numerator),
+        "int:jumlahPenyebut": str(total.denominator),
+    }, reference=reference)
+    return result | {"total_bagian_tetap": str(total)}
+
+
+def _infer_fields(task: str, facts: dict[str, str], *, reference: bool = False) -> dict:
+    """RDF-level entry for semantic regression, including facts absent from UI."""
+    prefixes, class_name, _ = TASKS[task]
+    fields = ";".join(f"{key}={value}" for key, value in facts.items())
+    with REQUEST_LOCK:
+        proc = _process()
+        try:
+            proc.stdin.write(f"{class_name},{prefixes}{',REFERENCE' if reference else ''}\t{fields}\n")
+            proc.stdin.flush()
+            response = proc.stdout.readline().strip()
+        except (BrokenPipeError, OSError):
+            _process.cache_clear()
+            raise RuntimeError("Pellet terputus. Jalankan pemeriksaan kembali.") from None
+        if not response:
+            _process.cache_clear()
+            raise RuntimeError("Pellet berhenti tanpa hasil inferensi")
+    if response.startswith("ERROR|"):
+        raise RuntimeError(response.partition("|")[2])
+
+    status_values, rules, docs, classes, numbers, outputs, reviewers, calculations = (
+        list(filter(None, field.split(","))) for field in response.split("|"))
+    numeric = {}
+    for item in numbers:
+        prop, value = item.split("=", 1)
+        numeric.setdefault(prop, []).append(value)
+    status = next((key for key in STATUS if key in status_values), "status_perluVerifikasi")
+    return {"status": status, "status_terinferensi": status_values,
+            "aturan": rules, "dokumen": docs, "kelas": classes,
+            "nilai_terinferensi": numeric, "keluaran": outputs, "instansi": reviewers,
+            "status_perhitungan": calculations}
 
 
 def infer_ajb(data: dict) -> dict:
@@ -145,61 +257,70 @@ def infer_ajb(data: dict) -> dict:
 
 
 def assess_task(task: str, data: dict, rule_by_code: dict) -> dict:
-    """Presentation adapter for Pellet's inferred status and fired-rule facts."""
+    """Translate inferred assertions into a report for professional review."""
     inferred = infer_task(task, data)
     status_id = inferred["status"]
-    status = {
-        "status_siapDiperiksaProfesional": "Siap ditinjau profesional",
-        "status_rujukProfesional": "Rujuk profesional",
-        "status_dokumenBelumLengkap": "Dokumen belum lengkap",
-        "status_perluVerifikasi": "Perlu verifikasi",
-    }.get(status_id, "Perlu verifikasi")
+    calculation_problems = inferred.get("pemeriksaan_pecahan", [])
+    inheritance = None
+    if task == "waris" and status_id == "status_siapDiperiksaProfesional":
+        # Fail closed on missing or ambiguous evidence. The reasoner, not the
+        # UI, selects the scenario and decides whether a draft can proceed.
+        values = inferred["nilai_terinferensi"]
+        money = {"tirkah": "tirkah", "batas_wasiat": "batasWasiat",
+                 "wasiat_berlaku": "nilaiWasiatBerlaku", "tirkah_bersih": "tirkahBersih"}
+        nominal = {key: {Decimal(v) for v in values.get(prop, [])} for key, prop in money.items()}
+        if len(inferred["status_perhitungan"]) == 1 and all(len(v) == 1 for v in nominal.values()):
+            fractions = pembagi.hitung_bagian(data["ahli_waris"])
+            expected_calculation = {
+                "status_pas": "pas", "status_sisaAshabah": "pas",
+                "status_aul": "aul", "status_radd": "radd",
+            }.get(inferred["status_perhitungan"][0])
+            if expected_calculation == fractions["status"]:
+                inheritance = fractions | {"tirkah": {
+                    **{key: Decimal(str(data[key])) for key in ("harta_kotor", "biaya_jenazah", "hutang")},
+                    **{key: next(iter(value)) for key, value in nominal.items()},
+                }}
+        if inheritance is None:
+            status_id = "status_perluVerifikasi"
+            calculation_problems = calculation_problems or [
+                "Hasil pemeriksaan pecahan atau nominal belum tunggal dan selaras. Draf ditahan."]
+    status, _ = STATUS[status_id]
     ready = status_id == "status_siapDiperiksaProfesional"
-    blocker_result = ("rujuk_profesional" if status_id == "status_rujukProfesional"
-                      else "belum_lengkap" if status_id == "status_dokumenBelumLengkap"
-                      else "perlu_verifikasi")
     checks = []
     for code in inferred["aturan"]:
         rule = rule_by_code.get(code, {})
-        # One triggered rule can add a harmless warning/output while another
-        # establishes readiness. Prefer its actual status conclusion.
         conclusion = rule.get("konsekuen", "")
-        result = ("lulus" if "status_siapDiperiksaProfesional" in conclusion
-                  else "rujuk_profesional" if "status_rujukProfesional" in conclusion
-                  else "belum_lengkap" if "status_dokumenBelumLengkap" in conclusion
-                  else "perlu_verifikasi" if "status_perluVerifikasi" in conclusion
-                  else blocker_result)
+        result = next((label for key, (_, label) in STATUS.items() if key in conclusion), "informasi")
         checks.append({
-            "aturan": code, "tahap": "Pemeriksaan SWRL",
-            "nama": rule.get("judul", code),
-            "hasil": result,
-            "detail": "Aturan ini terinferensi oleh Pellet dari fakta form.",
+            "aturan": code, "nama": rule.get("judul", code), "hasil": result,
+            "tautan_sumber": rule.get("tautan_sumber", ""),
+            "detail": rule.get("tindakan") or (
+                "Cocokkan fakta pemicu dan dokumen pendukung dengan sumber yang tercantum."
+                if result in {"perlu_verifikasi", "belum_lengkap", "rujuk_profesional"}
+                else "Periksa kesimpulan yang diturunkan dari fakta kasus."),
         })
-    if not checks:
-        checks.append({"aturan": "—", "tahap": "Pemeriksaan SWRL", "nama": "Tidak ada aturan terpicu",
-                       "hasil": "perlu_verifikasi", "detail": "Pellet tidak menghasilkan aturan kesiapan; perlu verifikasi."})
-    stage_names = {"ajb": ("Ruang lingkup", "Pihak dan kewenangan", "Bukti dan dokumen", "Objek dan prasyarat", "Risiko dan pengecualian", "Tinjauan profesional"),
-                   "balik_nama": ("Ruang lingkup", "Pihak dan kewenangan", "Bukti dan dokumen", "Objek dan prasyarat", "Risiko dan pengecualian", "Tinjauan profesional"),
-                   "kuasa": ("Ruang lingkup", "Pihak dan kewenangan", "Bukti dan dokumen", "Objek dan prasyarat", "Risiko dan pengecualian", "Tinjauan profesional"),
-                   "lintas": ("Ruang lingkup", "Bukti dan dokumen", "Risiko dan pengecualian", "Tinjauan profesional")}[task]
-    count = len(checks)
-    blockers = [item for item in checks if item["hasil"] != "lulus"]
-    stages = [{"nama": label, "status": "Menunggu tinjauan profesional" if ready else status}
-              for label in stage_names]
+    blockers = [x for x in checks if x["hasil"] in {"perlu_verifikasi", "belum_lengkap", "rujuk_profesional"}]
+    report = [f'{x["nama"]}. {x["detail"]}' for x in blockers] + calculation_problems
+    if not ready and not report:
+        report.append("Fakta yang tersedia belum memenuhi kondisi kesiapan pada basis pengetahuan.")
+    reviewer = {"ajb": "PPAT", "balik_nama": "Kantor Pertanahan atau PPAT",
+                "kuasa": "notaris atau PPAT sesuai tujuan kuasa", "waris": "ahli hukum waris KHI"}[task]
+    from ontology_model import graph, NS, _label
+    g = graph()
     return {
-        "task": task, "status": status, "gerbang_lulus": len(stages) if ready else 0,
-        "jumlah_level": len(stages), "jumlah_fakta": count,
-        "fakta_lulus": sum(x["hasil"] == "lulus" for x in checks),
-        "fakta_belum_lengkap": sum(x["hasil"] == "belum_lengkap" for x in checks),
-        "fakta_perlu_verifikasi": sum(x["hasil"] == "perlu_verifikasi" for x in checks),
-        "fakta_rujuk": sum(x["hasil"] == "rujuk_profesional" for x in checks),
-        "tahap_berikutnya": "Tinjauan profesional" if ready else "Pemeriksaan SWRL",
-        "tahap": stages, "laporan_kesiapan": [] if ready else [
-            f'{x["nama"]}: {x["detail"]}' for x in blockers],
-        "jejak": checks, "catatan": ["Status diturunkan dari fakta hasil inferensi Pellet.",
-                                      "Semua aturan masih draf dan hasil tetap perlu tinjauan PPAT/notaris."],
-        "langkah_berikutnya": "Minta pemeriksaan PPAT/notaris sebelum menyiapkan dokumen." if ready else
-                              "Periksa aturan yang terpicu dan lengkapi fakta, lalu jalankan ulang Pellet.",
+        "task": task, "status": status, "status_terinferensi": inferred["status_terinferensi"],
+        "kelas": [_label(g, NS[name]) for name in inferred["kelas"]],
+        "dokumen": [_label(g, NS[name]) for name in inferred["dokumen"]],
+        "nilai_terinferensi": inferred["nilai_terinferensi"],
+        "status_perhitungan": inferred["status_perhitungan"],
+        "total_bagian_tetap": inferred.get("total_bagian_tetap"),
+        "simulasi_waris": inheritance,
+        "keluaran": [_label(g, NS[name]) for name in inferred["keluaran"]],
+        "instansi": [_label(g, NS[name]) for name in inferred["instansi"]],
+        "laporan_kesiapan": report, "jejak": checks,
+        "catatan": ["Aturan SWRL berstatus draf. Hasil kasus memerlukan tinjauan profesional."],
+        "langkah_berikutnya": f"Ajukan fakta dan bukti untuk ditinjau oleh {reviewer}." if ready else
+                              f"Tindak lanjuti temuan yang terpicu bersama {reviewer}, lalu jalankan ulang Pellet.",
         "boleh_buat_draf": ready,
     }
 

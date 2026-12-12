@@ -1,0 +1,7 @@
+PREFIX : <https://example.org/kbr/legalisasi-dokumen#>
+SELECT DISTINCT ?perkara ?alasan ?dokumen ?status WHERE {
+  ?perkara a :PerkaraBalikNama ; :alasanPeralihan ?alasan .
+  OPTIONAL { ?perkara :membutuhkanDokumen ?dokumen }
+  OPTIONAL { ?perkara :memilikiStatus ?status }
+}
+ORDER BY ?perkara ?dokumen ?status

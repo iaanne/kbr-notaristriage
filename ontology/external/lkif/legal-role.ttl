@@ -50,3 +50,5 @@ This ontology is licensed under the Creative Commons Attribution 4.0 Internation
 
 role:Social_Role owl:disjointWith role:Function .
 
+
+dct:license a owl:AnnotationProperty .

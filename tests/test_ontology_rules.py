@@ -33,12 +33,12 @@ def variables(g, atoms):
     return found
 
 
-def test_ontology_has_200_unique_complete_swr_rules():
+def test_ontology_rule_labels_metadata_and_triggers_match():
     g = graph()
     rules = list(g.subjects(RDF.type, SWRL.Imp))
-    assert len(rules) == 200
-    labels = [str(g.value(rule, RDFS.label)) for rule in rules]
-    assert len(set(labels)) == 200
+    assert len(rules) == 234
+    labels = [str(label) for rule in rules for label in g.objects(rule, RDFS.label)]
+    assert len(set(labels)) == len(labels)
 
     metadata = {}
     for individual in g.subjects(NS.kodeAturan, None):
@@ -46,7 +46,9 @@ def test_ontology_has_200_unique_complete_swr_rules():
         assert code not in metadata
         metadata[code] = individual
         assert str(g.value(individual, NS.statusValidasi)) == "draf"
-    assert len(metadata) == 200
+    assert len(metadata) == len(labels) == 258
+    assert not {f"RO{i:02}" for i in (14, 15, 16, 17, 18, 28)} & metadata.keys()
+    assert not list(g.subjects(RDF.type, SWRL.AtomList))
 
     object_properties = set(g.subjects(RDF.type, OWL.ObjectProperty))
     data_properties = set(g.subjects(RDF.type, OWL.DatatypeProperty))
@@ -54,10 +56,12 @@ def test_ontology_has_200_unique_complete_swr_rules():
     codes_seen = Counter()
 
     for rule in rules:
-        label = str(g.value(rule, RDFS.label))
-        code = label.split(" - ", 1)[0]
-        codes_seen[code] += 1
-        assert code in metadata
+        labels = [str(x) for x in g.objects(rule, RDFS.label)]
+        assert labels
+        codes = [label.split(" - ", 1)[0] for label in labels]
+        assert all(code in metadata for code in codes)
+        for code in codes:
+            codes_seen[code] += 1
         assert g.value(rule, SWRL.body) is not None
         assert g.value(rule, SWRL.head) is not None
         body = list(Collection(g, g.value(rule, SWRL.body)))
@@ -71,7 +75,7 @@ def test_ontology_has_200_unique_complete_swr_rules():
             if g.value(atom, RDF.type) == SWRL.IndividualPropertyAtom
             and g.value(atom, SWRL.propertyPredicate) == NS.terpicuAturan
         ]
-        assert triggers == [NS[f"aturan_{code}"]]
+        assert set(triggers) == {NS[f"aturan_{code}"] for code in codes}
 
         for atom in body + head:
             kind = g.value(atom, RDF.type)
@@ -83,3 +87,17 @@ def test_ontology_has_200_unique_complete_swr_rules():
                 assert prop in declared, (label, prop)
     assert set(codes_seen) == set(metadata)
     assert all(value == 1 for value in codes_seen.values())
+
+
+def test_obstacles_have_specific_corrective_guidance_in_ontology():
+    g = graph()
+    blockers = {NS.status_rujukProfesional, NS.status_dokumenBelumLengkap, NS.status_perluVerifikasi}
+    for rule in g.subjects(RDF.type, SWRL.Imp):
+        head = list(Collection(g, g.value(rule, SWRL.head)))
+        if not any(g.value(atom, SWRL.propertyPredicate) == NS.memilikiStatus
+                   and g.value(atom, SWRL.argument2) in blockers for atom in head):
+            continue
+        for label in g.objects(rule, RDFS.label):
+            code = str(label).split(" - ", 1)[0]
+            actions = list(g.objects(NS[f"aturan_{code}"], NS.tindakanKorektif))
+            assert len(actions) == 1 and str(actions[0]).strip(), code

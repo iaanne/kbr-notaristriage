@@ -124,8 +124,8 @@ def hitung_tirkah(kasus: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def hitung_bagian(ahli: dict[str, int]) -> dict[str, Any]:
-    """Hitung bagian waris KHI untuk keluarga inti.
+def bagian_tetap(ahli: dict[str, int]) -> dict[str, Any]:
+    """Siapkan bagian tetap keluarga inti sebelum aul atau pembagian sisa.
 
     Kunci ahli: suami, istri, ibu, ayah, anak_laki_laki, anak_perempuan,
     saudara_seibu, saudara_perempuan_kandung, saudara_laki_laki_kandung,
@@ -225,8 +225,32 @@ def hitung_bagian(ahli: dict[str, int]) -> dict[str, Any]:
             _bagian(bagian, "ayah", Fraction(1, 3), "KHI 177",
                     "Tidak ada anak; sisa diberikan sebagai ashabah.")
 
-    # Asal masalah dihitung dari bagian tetap sebelum tashih anak, radd, atau aul.
-    asal_masalah = _lcm_denoms([v["nilai"] for v in bagian.values()])
+    if anak_pr and not anak_lk:
+        total = Fraction(1, 2) if anak_pr == 1 else Fraction(2, 3)
+        for i in range(1, anak_pr + 1):
+            _bagian(bagian, f"anak_perempuan_{i}", total / anak_pr, "KHI 176",
+                    "Anak perempuan tanpa anak laki-laki.")
+    return {
+        "status": "ok",
+        "bagian": bagian,
+        "jumlah_ahli": hitung_ahli,
+        "asal_masalah": _lcm_denoms([v["nilai"] for v in bagian.values()]),
+        "total": sum((v["nilai"] for v in bagian.values()), Fraction(0)),
+    }
+
+
+def hitung_bagian(ahli: dict[str, int]) -> dict[str, Any]:
+    """Hitung simulasi pecahan dengan hitungan tetap yang sama dengan adapter web."""
+    awal = bagian_tetap(ahli)
+    if awal["status"] != "ok":
+        return awal
+    bagian = awal["bagian"]
+    asal_masalah = awal["asal_masalah"]
+    counts = awal["jumlah_ahli"]
+    ayah = counts.get("ayah", 0)
+    anak_lk = counts.get("anak_laki_laki", 0)
+    anak_pr = counts.get("anak_perempuan", 0)
+    ada_anak = (anak_lk + anak_pr) > 0
 
     # Anak
     if anak_lk:
@@ -242,14 +266,6 @@ def hitung_bagian(ahli: dict[str, int]) -> dict[str, Any]:
         for i in range(1, anak_pr + 1):
             _bagian(bagian, f"anak_perempuan_{i}", unit, "KHI 176",
                     "Sisa dibagi 2:1 dengan anak laki-laki.")
-    elif anak_pr:
-        total = Fraction(1, 2) if anak_pr == 1 else Fraction(2, 3)
-        per_anak = total / anak_pr
-        for i in range(1, anak_pr + 1):
-            _bagian(bagian, f"anak_perempuan_{i}", per_anak, "KHI 176",
-                    "Anak perempuan tanpa anak laki-laki.")
-        asal_masalah = _lcm_denoms([v["nilai"] for v in bagian.values()])
-
     if not bagian:
         return {"status": "perlu_verifikasi", "alasan": ["Tidak ada bagian yang dapat dihitung."], "bagian": {}}
 

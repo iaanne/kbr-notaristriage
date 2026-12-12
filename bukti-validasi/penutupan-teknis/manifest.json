@@ -1,0 +1,30 @@
+{
+  "ontology_sha256": "8da130da4c049909394423b254ab632a806a6f3f4416668d82e28ed3056e95f7",
+  "automated_regression": "133 passed, 1 warning",
+  "profile": "OWL 2 DL, SROIQ(D), consistent, 11 ontologies including imports",
+  "rules": 234,
+  "audit_codes": 258,
+  "tasks": [
+    "Pewarisan",
+    "Balik Nama",
+    "AJB",
+    "Surat Kuasa"
+  ],
+  "direct_gui_evidence": [
+    "protege-reasoner-active.png",
+    "protege-swrl-tab.png",
+    "protege-dl-empat-task.png",
+    "protege-sparql-empat-task.png"
+  ],
+  "proof_hashes": {
+    "regresi-final.txt": "3e712a2359d284095e18daf472ea6372d847011cb8b646581f0e023d093b865a",
+    "pellet-sparql-final.log": "0be8d42f0440e6fb0868972819b454d348b6dd742301aea02e175685e2449cc9",
+    "protege-reasoner-active.png": "47afaed6294d1ff9cf4cec4e9f464a76d8f10fae4fd6770874f347c2fa1b18af",
+    "protege-swrl-tab.png": "fb8d6b142b8d07cab534ec6d0e0cd59783652c4800a3980b705e16e7c8628266",
+    "protege-dl-empat-task.png": "6dd844688489e722faf6b2fbc904abad2b3b69c487658c7a86cb603d11bf152e",
+    "protege-sparql-empat-task.png": "42053597e262736ad14f71ebeb18069df57be1cff91674d4c48ed757a361c1a2",
+    "web-radd-ditahan.png": "26897771165aaabd01466544732678638f31a9c63cc996cc5ddf6775e532b63e",
+    "audit/hasil-kasus.json": "08e0ddc1425e852fd877b1b5f568a52e9408e142c41576744ecc91c8b7112858"
+  },
+  "professional_acceptance": "pending practitioner review"
+}

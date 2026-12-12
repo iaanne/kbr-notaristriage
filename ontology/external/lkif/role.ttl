@@ -171,3 +171,5 @@ owl:Thing a owl:Class .
     rdfs:range owl:Thing ;
     rdfs:subPropertyOf :imposed_on .
 
+
+dct:license a owl:AnnotationProperty .

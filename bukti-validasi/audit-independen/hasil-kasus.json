@@ -1,0 +1,917 @@
+{
+  "ontology_sha256": "81c4c10993a85bacd62fe744e4f66799d6cee74dd425e5540bf80605c2516f38",
+  "catalog_sha256": "5328f06daee9937f02d74450d078ab75ec1e9bdf1dda513f0a188b3f5acf4df9",
+  "metrics": {
+    "triples": 13190,
+    "classes": 124,
+    "object_props": 117,
+    "data_props": 36,
+    "properties": 153,
+    "elements": 277,
+    "individuals": 161,
+    "rules": 230,
+    "audit_codes": 254,
+    "imports": 10
+  },
+  "engine": "Protégé 5.2.0 / Pellet 2.2.0",
+  "legal_validation": "pending; no professional approval supplied",
+  "results": [
+    {
+      "id": "W-multi-istri-anak-orangtua",
+      "task": "waris",
+      "facts": {
+        "rezim": "KHI",
+        "fakta_lengkap": "Ya",
+        "ada_sengketa": "Tidak",
+        "dokumen_lengkap": "Ya",
+        "harta_bersama_dipisah": "Ya",
+        "calon_lain": "Tidak",
+        "ahli_waris": {
+          "istri": 2,
+          "ayah": 1,
+          "ibu": 1,
+          "anak_laki_laki": 1,
+          "anak_perempuan": 2
+        },
+        "harta_kotor": 12000000,
+        "biaya_jenazah": 0,
+        "hutang": 0,
+        "wasiat": 0
+      },
+      "purpose": "W multi istri anak orangtua",
+      "expected": {
+        "status": "status_siapDiperiksaProfesional",
+        "codes": [
+          "RS24"
+        ],
+        "statuses": []
+      },
+      "actual": {
+        "status": "status_siapDiperiksaProfesional",
+        "status_terinferensi": [
+          "status_siapDiperiksaProfesional"
+        ],
+        "aturan": [
+          "RH01",
+          "RS08",
+          "RS18",
+          "RS24",
+          "RS26",
+          "RT01",
+          "RT02",
+          "RT17",
+          "RW03",
+          "RW05",
+          "RW06",
+          "RW13"
+        ],
+        "dokumen": [],
+        "kelas": [
+          "PerkaraDalamCakupanHitungKHI"
+        ],
+        "nilai_terinferensi": {
+          "batasWasiat": [
+            "4000000"
+          ],
+          "nilaiWasiatBerlaku": [
+            "0"
+          ],
+          "tirkah": [
+            "12000000"
+          ],
+          "tirkahBersih": [
+            "12000000"
+          ]
+        },
+        "keluaran": [
+          "peringatan_174_2"
+        ],
+        "instansi": []
+      },
+      "technical_expectation_met": true
+    },
+    {
+      "id": "W-pengganti-dan-sengketa",
+      "task": "waris",
+      "facts": {
+        "rezim": "KHI",
+        "fakta_lengkap": "Ya",
+        "ada_sengketa": "Ya",
+        "dokumen_lengkap": "Ya",
+        "harta_bersama_dipisah": "Ya",
+        "calon_lain": "Tidak",
+        "ahli_waris": {
+          "anak_perempuan": 1,
+          "ahli_waris_pengganti": 1
+        },
+        "harta_kotor": 12000000,
+        "biaya_jenazah": 0,
+        "hutang": 0,
+        "wasiat": 0
+      },
+      "purpose": "W pengganti dan sengketa",
+      "expected": {
+        "status": "status_rujukProfesional",
+        "codes": [
+          "RS19",
+          "RS04"
+        ],
+        "statuses": []
+      },
+      "actual": {
+        "status": "status_rujukProfesional",
+        "status_terinferensi": [
+          "status_rujukProfesional"
+        ],
+        "aturan": [
+          "RO07",
+          "RS04",
+          "RS19",
+          "RS26",
+          "RS27",
+          "RT01",
+          "RT02",
+          "RT17",
+          "RW01"
+        ],
+        "dokumen": [],
+        "kelas": [],
+        "nilai_terinferensi": {
+          "batasWasiat": [
+            "4000000"
+          ],
+          "nilaiWasiatBerlaku": [
+            "0"
+          ],
+          "tirkah": [
+            "12000000"
+          ],
+          "tirkahBersih": [
+            "12000000"
+          ]
+        },
+        "keluaran": [],
+        "instansi": []
+      },
+      "technical_expectation_met": true
+    },
+    {
+      "id": "W-ayah-tanpa-anak",
+      "task": "waris",
+      "facts": {
+        "rezim": "KHI",
+        "fakta_lengkap": "Ya",
+        "ada_sengketa": "Tidak",
+        "dokumen_lengkap": "Ya",
+        "harta_bersama_dipisah": "Ya",
+        "calon_lain": "Tidak",
+        "ahli_waris": {
+          "suami": 1,
+          "ibu": 1,
+          "ayah": 1
+        },
+        "harta_kotor": 12000000,
+        "biaya_jenazah": 0,
+        "hutang": 0,
+        "wasiat": 0
+      },
+      "purpose": "W ayah tanpa anak",
+      "expected": {
+        "status": "status_perluVerifikasi",
+        "codes": [
+          "RW04"
+        ],
+        "statuses": []
+      },
+      "actual": {
+        "status": "status_perluVerifikasi",
+        "status_terinferensi": [
+          "status_perluVerifikasi",
+          "status_siapDiperiksaProfesional"
+        ],
+        "aturan": [
+          "RS08",
+          "RS18",
+          "RS24",
+          "RS27",
+          "RT01",
+          "RT02",
+          "RT17",
+          "RW04",
+          "RW09",
+          "RW10"
+        ],
+        "dokumen": [],
+        "kelas": [
+          "PerkaraDalamCakupanHitungKHI"
+        ],
+        "nilai_terinferensi": {
+          "batasWasiat": [
+            "4000000"
+          ],
+          "nilaiWasiatBerlaku": [
+            "0"
+          ],
+          "tirkah": [
+            "12000000"
+          ],
+          "tirkahBersih": [
+            "12000000"
+          ]
+        },
+        "keluaran": [],
+        "instansi": []
+      },
+      "technical_expectation_met": true
+    },
+    {
+      "id": "W-wasiat-ahli-waris-setuju",
+      "task": "waris",
+      "facts": {
+        "rezim": "KHI",
+        "fakta_lengkap": "Ya",
+        "ada_sengketa": "Tidak",
+        "dokumen_lengkap": "Ya",
+        "harta_bersama_dipisah": "Ya",
+        "calon_lain": "Tidak",
+        "ahli_waris": {
+          "anak_perempuan": 1
+        },
+        "harta_kotor": 12000000,
+        "biaya_jenazah": 0,
+        "hutang": 0,
+        "wasiat": 1000000,
+        "wasiat_jelas": "Ya",
+        "wasiat_untuk_ahli_waris": "Ya",
+        "semua_ahli_waris_setuju_wasiat": "Ya"
+      },
+      "purpose": "W wasiat ahli waris setuju",
+      "expected": {
+        "status": "status_siapDiperiksaProfesional",
+        "codes": [
+          "RT18"
+        ],
+        "statuses": []
+      },
+      "actual": {
+        "status": "status_siapDiperiksaProfesional",
+        "status_terinferensi": [
+          "status_siapDiperiksaProfesional"
+        ],
+        "aturan": [
+          "RS08",
+          "RS18",
+          "RS24",
+          "RS26",
+          "RS27",
+          "RT01",
+          "RT02",
+          "RT18",
+          "RW01"
+        ],
+        "dokumen": [],
+        "kelas": [
+          "PerkaraDalamCakupanHitungKHI"
+        ],
+        "nilai_terinferensi": {
+          "batasWasiat": [
+            "4000000"
+          ],
+          "nilaiWasiatBerlaku": [
+            "1000000"
+          ],
+          "tirkah": [
+            "12000000"
+          ],
+          "tirkahBersih": [
+            "11000000"
+          ]
+        },
+        "keluaran": [],
+        "instansi": []
+      },
+      "technical_expectation_met": true
+    },
+    {
+      "id": "W-biaya-utang-habis",
+      "task": "waris",
+      "facts": {
+        "rezim": "KHI",
+        "fakta_lengkap": "Ya",
+        "ada_sengketa": "Tidak",
+        "dokumen_lengkap": "Ya",
+        "harta_bersama_dipisah": "Ya",
+        "calon_lain": "Tidak",
+        "ahli_waris": {
+          "anak_perempuan": 1
+        },
+        "harta_kotor": 12000000,
+        "biaya_jenazah": 1000000,
+        "hutang": 11000000,
+        "wasiat": 0
+      },
+      "purpose": "W biaya utang habis",
+      "expected": {
+        "status": "status_siapDiperiksaProfesional",
+        "codes": [
+          "RT17",
+          "RT02"
+        ],
+        "statuses": []
+      },
+      "actual": {
+        "status": "status_siapDiperiksaProfesional",
+        "status_terinferensi": [
+          "status_siapDiperiksaProfesional"
+        ],
+        "aturan": [
+          "RS08",
+          "RS18",
+          "RS24",
+          "RS26",
+          "RS27",
+          "RT01",
+          "RT02",
+          "RT17",
+          "RW01"
+        ],
+        "dokumen": [],
+        "kelas": [
+          "PerkaraDalamCakupanHitungKHI"
+        ],
+        "nilai_terinferensi": {
+          "batasWasiat": [
+            "0"
+          ],
+          "nilaiWasiatBerlaku": [
+            "0"
+          ],
+          "tirkah": [
+            "0"
+          ],
+          "tirkahBersih": [
+            "0"
+          ]
+        },
+        "keluaran": [],
+        "instansi": []
+      },
+      "technical_expectation_met": true
+    },
+    {
+      "id": "W-radd-pasangan-form",
+      "task": "waris",
+      "facts": {
+        "rezim": "KHI",
+        "fakta_lengkap": "Ya",
+        "ada_sengketa": "Tidak",
+        "dokumen_lengkap": "Ya",
+        "harta_bersama_dipisah": "Ya",
+        "calon_lain": "Tidak",
+        "ahli_waris": {
+          "suami": 1,
+          "anak_perempuan": 1
+        },
+        "harta_kotor": 12000000,
+        "biaya_jenazah": 0,
+        "hutang": 0,
+        "wasiat": 0
+      },
+      "purpose": "W radd pasangan form",
+      "review_issue": "SOL-01",
+      "actual": {
+        "status": "status_siapDiperiksaProfesional",
+        "status_terinferensi": [
+          "status_siapDiperiksaProfesional"
+        ],
+        "aturan": [
+          "RS08",
+          "RS18",
+          "RS24",
+          "RS27",
+          "RT01",
+          "RT02",
+          "RT17",
+          "RW01",
+          "RW11"
+        ],
+        "dokumen": [],
+        "kelas": [
+          "PerkaraDalamCakupanHitungKHI"
+        ],
+        "nilai_terinferensi": {
+          "batasWasiat": [
+            "4000000"
+          ],
+          "nilaiWasiatBerlaku": [
+            "0"
+          ],
+          "tirkah": [
+            "12000000"
+          ],
+          "tirkahBersih": [
+            "12000000"
+          ]
+        },
+        "keluaran": [],
+        "instansi": []
+      },
+      "technical_expectation_met": null
+    },
+    {
+      "id": "B-waris-blokir-identitas",
+      "task": "balik_nama",
+      "facts": {
+        "alasan": "Waris",
+        "identitas": "Tidak",
+        "dokumen_dasar": "Ya",
+        "sertifikat": "Ya",
+        "objek_cocok": "Ya",
+        "pajak": "Ya",
+        "blokir": "Ya",
+        "sengketa": "Tidak",
+        "objek_warisan": "Ya",
+        "pemohon_layak": "Ya",
+        "bukti_hak_cocok": "Ya",
+        "bebas_beban": "Ya",
+        "warisan_selesai": "Tidak"
+      },
+      "purpose": "B waris blokir identitas",
+      "expected": {
+        "status": "status_rujukProfesional",
+        "codes": [
+          "RB30"
+        ],
+        "statuses": [
+          "status_dokumenBelumLengkap",
+          "status_rujukProfesional"
+        ]
+      },
+      "actual": {
+        "status": "status_rujukProfesional",
+        "status_terinferensi": [
+          "status_dokumenBelumLengkap",
+          "status_rujukProfesional"
+        ],
+        "aturan": [
+          "RB03",
+          "RB10",
+          "RB13",
+          "RB16",
+          "RB26",
+          "RB30"
+        ],
+        "dokumen": [
+          "dok_SKW",
+          "dok_identitas"
+        ],
+        "kelas": [],
+        "nilai_terinferensi": {},
+        "keluaran": [
+          "checklist_balikNama"
+        ],
+        "instansi": []
+      },
+      "technical_expectation_met": true
+    },
+    {
+      "id": "B-lelang",
+      "task": "balik_nama",
+      "facts": {
+        "alasan": "Lelang",
+        "identitas": "Ya",
+        "dokumen_dasar": "Ya",
+        "sertifikat": "Ya",
+        "objek_cocok": "Ya",
+        "pajak": "Ya",
+        "blokir": "Tidak",
+        "sengketa": "Tidak",
+        "objek_warisan": "Tidak",
+        "pemohon_layak": "Ya",
+        "bukti_hak_cocok": "Ya",
+        "bebas_beban": "Ya"
+      },
+      "purpose": "B lelang",
+      "expected": {
+        "status": "status_siapDiperiksaProfesional",
+        "codes": [
+          "RB06"
+        ],
+        "statuses": []
+      },
+      "actual": {
+        "status": "status_siapDiperiksaProfesional",
+        "status_terinferensi": [
+          "status_siapDiperiksaProfesional"
+        ],
+        "aturan": [
+          "RB06",
+          "RB10",
+          "RB34"
+        ],
+        "dokumen": [
+          "dok_risalahLelang"
+        ],
+        "kelas": [],
+        "nilai_terinferensi": {},
+        "keluaran": [
+          "checklist_balikNama"
+        ],
+        "instansi": []
+      },
+      "technical_expectation_met": true
+    },
+    {
+      "id": "B-tukar-menukar",
+      "task": "balik_nama",
+      "facts": {
+        "alasan": "Tukar menukar",
+        "identitas": "Ya",
+        "dokumen_dasar": "Ya",
+        "sertifikat": "Ya",
+        "objek_cocok": "Ya",
+        "pajak": "Ya",
+        "blokir": "Tidak",
+        "sengketa": "Tidak",
+        "objek_warisan": "Tidak",
+        "pemohon_layak": "Ya",
+        "bukti_hak_cocok": "Ya",
+        "bebas_beban": "Ya"
+      },
+      "purpose": "B tukar menukar",
+      "expected": {
+        "status": "status_siapDiperiksaProfesional",
+        "codes": [
+          "RB05"
+        ],
+        "statuses": []
+      },
+      "actual": {
+        "status": "status_siapDiperiksaProfesional",
+        "status_terinferensi": [
+          "status_siapDiperiksaProfesional"
+        ],
+        "aturan": [
+          "RB05",
+          "RB10",
+          "RB34"
+        ],
+        "dokumen": [
+          "dok_aktaTukarMenukar"
+        ],
+        "kelas": [],
+        "nilai_terinferensi": {},
+        "keluaran": [
+          "checklist_balikNama"
+        ],
+        "instansi": []
+      },
+      "technical_expectation_met": true
+    },
+    {
+      "id": "B-penggabungan",
+      "task": "balik_nama",
+      "facts": {
+        "alasan": "Penggabungan",
+        "identitas": "Ya",
+        "dokumen_dasar": "Ya",
+        "sertifikat": "Ya",
+        "objek_cocok": "Ya",
+        "pajak": "Ya",
+        "blokir": "Tidak",
+        "sengketa": "Tidak",
+        "objek_warisan": "Tidak",
+        "pemohon_layak": "Ya",
+        "bukti_hak_cocok": "Ya",
+        "bebas_beban": "Ya"
+      },
+      "purpose": "B penggabungan",
+      "expected": {
+        "status": "status_perluVerifikasi",
+        "codes": [
+          "RB08"
+        ],
+        "statuses": []
+      },
+      "actual": {
+        "status": "status_perluVerifikasi",
+        "status_terinferensi": [
+          "status_perluVerifikasi"
+        ],
+        "aturan": [
+          "RB08",
+          "RB10"
+        ],
+        "dokumen": [],
+        "kelas": [],
+        "nilai_terinferensi": {},
+        "keluaran": [
+          "checklist_balikNama"
+        ],
+        "instansi": []
+      },
+      "technical_expectation_met": true
+    },
+    {
+      "id": "J-blokir-identitas-kecakapan",
+      "task": "ajb",
+      "facts": {
+        "pihak": "Tidak",
+        "penjual_pemilik": "Ya",
+        "sertifikat": "Ya",
+        "objek_cocok": "Ya",
+        "pajak": "Ya",
+        "bphtb": "Ya",
+        "pph": "Ya",
+        "sengketa": "Tidak",
+        "blokir": "Ya",
+        "objek_warisan": "Ya",
+        "warisan_selesai": "Ya",
+        "persetujuan_diperlukan": "Tidak",
+        "ppat": "Ya",
+        "hak_tanggungan": "Ya",
+        "ppat_wilayah": "Ya",
+        "ppat_benturan": "Ya",
+        "harta_bersama": "Tidak",
+        "pihak_cakap": "Belum diketahui",
+        "pembeli_layak": "Ya"
+      },
+      "purpose": "J blokir identitas kecakapan",
+      "expected": {
+        "status": "status_rujukProfesional",
+        "codes": [
+          "RJ47",
+          "RJ01",
+          "RJ44"
+        ],
+        "statuses": [
+          "status_rujukProfesional",
+          "status_dokumenBelumLengkap",
+          "status_perluVerifikasi"
+        ]
+      },
+      "actual": {
+        "status": "status_rujukProfesional",
+        "status_terinferensi": [
+          "status_dokumenBelumLengkap",
+          "status_perluVerifikasi",
+          "status_rujukProfesional"
+        ],
+        "aturan": [
+          "RJ01",
+          "RJ11",
+          "RJ44",
+          "RJ47",
+          "RJ52"
+        ],
+        "dokumen": [],
+        "kelas": [],
+        "nilai_terinferensi": {},
+        "keluaran": [],
+        "instansi": []
+      },
+      "technical_expectation_met": true
+    },
+    {
+      "id": "J-warisan-belum-selesai",
+      "task": "ajb",
+      "facts": {
+        "pihak": "Ya",
+        "penjual_pemilik": "Ya",
+        "sertifikat": "Ya",
+        "objek_cocok": "Ya",
+        "pajak": "Ya",
+        "bphtb": "Ya",
+        "pph": "Ya",
+        "sengketa": "Tidak",
+        "blokir": "Tidak",
+        "objek_warisan": "Ya",
+        "warisan_selesai": "Tidak",
+        "persetujuan_diperlukan": "Tidak",
+        "ppat": "Ya",
+        "hak_tanggungan": "Ya",
+        "ppat_wilayah": "Ya",
+        "ppat_benturan": "Ya",
+        "harta_bersama": "Tidak",
+        "pihak_cakap": "Ya",
+        "pembeli_layak": "Ya"
+      },
+      "purpose": "J warisan belum selesai",
+      "expected": {
+        "status": "status_rujukProfesional",
+        "codes": [],
+        "statuses": []
+      },
+      "actual": {
+        "status": "status_rujukProfesional",
+        "status_terinferensi": [
+          "status_rujukProfesional"
+        ],
+        "aturan": [
+          "RJ24",
+          "RJ52"
+        ],
+        "dokumen": [],
+        "kelas": [],
+        "nilai_terinferensi": {},
+        "keluaran": [],
+        "instansi": []
+      },
+      "technical_expectation_met": true
+    },
+    {
+      "id": "J-bersama-setuju-tidak-tersedia",
+      "task": "ajb",
+      "facts": {
+        "pihak": "Ya",
+        "penjual_pemilik": "Ya",
+        "sertifikat": "Ya",
+        "objek_cocok": "Ya",
+        "pajak": "Ya",
+        "bphtb": "Ya",
+        "pph": "Ya",
+        "sengketa": "Tidak",
+        "blokir": "Tidak",
+        "objek_warisan": "Ya",
+        "warisan_selesai": "Ya",
+        "persetujuan_diperlukan": "Ya",
+        "ppat": "Ya",
+        "hak_tanggungan": "Ya",
+        "ppat_wilayah": "Ya",
+        "ppat_benturan": "Ya",
+        "harta_bersama": "Ya",
+        "pihak_cakap": "Ya",
+        "pembeli_layak": "Ya",
+        "pasangan_setuju": "Tidak"
+      },
+      "purpose": "J bersama setuju tidak tersedia",
+      "expected": {
+        "status": "status_dokumenBelumLengkap",
+        "codes": [
+          "RJ49"
+        ],
+        "statuses": []
+      },
+      "actual": {
+        "status": "status_dokumenBelumLengkap",
+        "status_terinferensi": [
+          "status_dokumenBelumLengkap"
+        ],
+        "aturan": [
+          "RJ07",
+          "RJ27",
+          "RJ49"
+        ],
+        "dokumen": [],
+        "kelas": [
+          "PerkaraAJBHartaBersama"
+        ],
+        "nilai_terinferensi": {},
+        "keluaran": [],
+        "instansi": []
+      },
+      "technical_expectation_met": true
+    },
+    {
+      "id": "K-substitusi-masih-aktif",
+      "task": "kuasa",
+      "facts": {
+        "identitas_pemberi": "Ya",
+        "identitas_penerima": "Ya",
+        "tujuan": "Dokumen",
+        "lingkup": "Ya",
+        "objek_jelas": "Ya",
+        "masa_berlaku": "Ya",
+        "pengalihan": "Tidak",
+        "substitusi": "Ya",
+        "pemberi_berwenang": "Ya",
+        "tindakan_sesuai": "Ya",
+        "kuasa_aktif": "Ya",
+        "benturan_wakil": "Tidak",
+        "jenis_mandat": "Khusus",
+        "tindakan_diminta": "Pengurusan"
+      },
+      "purpose": "K substitusi masih aktif",
+      "expected": {
+        "status": "status_perluVerifikasi",
+        "codes": [
+          "RK23"
+        ],
+        "statuses": []
+      },
+      "actual": {
+        "status": "status_perluVerifikasi",
+        "status_terinferensi": [
+          "status_perluVerifikasi"
+        ],
+        "aturan": [
+          "RK07",
+          "RK23"
+        ],
+        "dokumen": [],
+        "kelas": [],
+        "nilai_terinferensi": {},
+        "keluaran": [
+          "peringatan_substitusi"
+        ],
+        "instansi": []
+      },
+      "technical_expectation_met": true
+    },
+    {
+      "id": "K-berakhir-benturan-lingkup",
+      "task": "kuasa",
+      "facts": {
+        "identitas_pemberi": "Ya",
+        "identitas_penerima": "Ya",
+        "tujuan": "Dokumen",
+        "lingkup": "Tidak",
+        "objek_jelas": "Ya",
+        "masa_berlaku": "Ya",
+        "pengalihan": "Tidak",
+        "substitusi": "Tidak",
+        "pemberi_berwenang": "Ya",
+        "tindakan_sesuai": "Ya",
+        "kuasa_aktif": "Tidak",
+        "benturan_wakil": "Ya",
+        "jenis_mandat": "Khusus",
+        "tindakan_diminta": "Pengurusan"
+      },
+      "purpose": "K berakhir benturan lingkup",
+      "expected": {
+        "status": "status_rujukProfesional",
+        "codes": [
+          "RK29",
+          "RK35",
+          "RK15"
+        ],
+        "statuses": [
+          "status_rujukProfesional",
+          "status_dokumenBelumLengkap"
+        ]
+      },
+      "actual": {
+        "status": "status_rujukProfesional",
+        "status_terinferensi": [
+          "status_dokumenBelumLengkap",
+          "status_rujukProfesional"
+        ],
+        "aturan": [
+          "RK02",
+          "RK15",
+          "RK29",
+          "RK35"
+        ],
+        "dokumen": [],
+        "kelas": [],
+        "nilai_terinferensi": {},
+        "keluaran": [],
+        "instansi": []
+      },
+      "technical_expectation_met": true
+    },
+    {
+      "id": "K-pemberi-tidak-berwenang",
+      "task": "kuasa",
+      "facts": {
+        "identitas_pemberi": "Ya",
+        "identitas_penerima": "Ya",
+        "tujuan": "Dokumen",
+        "lingkup": "Ya",
+        "objek_jelas": "Ya",
+        "masa_berlaku": "Ya",
+        "pengalihan": "Tidak",
+        "substitusi": "Tidak",
+        "pemberi_berwenang": "Tidak",
+        "tindakan_sesuai": "Ya",
+        "kuasa_aktif": "Ya",
+        "benturan_wakil": "Tidak",
+        "jenis_mandat": "Khusus",
+        "tindakan_diminta": "Pengurusan"
+      },
+      "purpose": "K pemberi tidak berwenang",
+      "expected": {
+        "status": "status_rujukProfesional",
+        "codes": [
+          "RK25"
+        ],
+        "statuses": []
+      },
+      "actual": {
+        "status": "status_rujukProfesional",
+        "status_terinferensi": [
+          "status_rujukProfesional"
+        ],
+        "aturan": [
+          "RK25"
+        ],
+        "dokumen": [],
+        "kelas": [],
+        "nilai_terinferensi": {},
+        "keluaran": [],
+        "instansi": []
+      },
+      "technical_expectation_met": true
+    }
+  ]
+}

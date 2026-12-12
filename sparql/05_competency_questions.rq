@@ -1,0 +1,8 @@
+PREFIX : <https://example.org/kbr/legalisasi-dokumen#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?cq ?pertanyaan ?kodeAturan ?kasus ?query WHERE {
+  ?item a :PertanyaanKompetensi ; :kodeCQ ?cq ; rdfs:label ?pertanyaan ;
+        :mengujiAturan ?aturan ; :diujiPada ?kasus ; :namaQuery ?query .
+  ?aturan :kodeAturan ?kodeAturan .
+}
+ORDER BY ?cq ?kodeAturan ?kasus

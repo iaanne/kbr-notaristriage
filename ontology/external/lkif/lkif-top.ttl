@@ -55,3 +55,5 @@ The mental world is not only a reflective one based in our minds eye. We may obs
 
 owl:Thing a owl:Class .
 
+
+dct:license a owl:AnnotationProperty .

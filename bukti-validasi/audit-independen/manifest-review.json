@@ -1,0 +1,28 @@
+{
+  "stage": "prepared for review; professional release HOLD",
+  "tests": {
+    "passed": 113,
+    "warning_count": 1,
+    "log": "bukti-validasi/regresi-audit-independen-final.txt",
+    "sha256": "63106dfdb4558f18a4fa3fed63f4cc8703e85bfb136117f7132fae20b85e16b6"
+  },
+  "ontology_sha256": "81c4c10993a85bacd62fe744e4f66799d6cee74dd425e5540bf80605c2516f38",
+  "primary_tasks": [
+    "Pewarisan",
+    "Balik Nama",
+    "AJB",
+    "Surat Kuasa"
+  ],
+  "executable_swrl_rules": 230,
+  "audit_codes": 254,
+  "engine_configuration": "Protégé 5.2.0 / Pellet 2.2.0 / SWRLTab / SPARQL Query 2.0.1",
+  "gui_retested_this_audit": false,
+  "pending_decisions": [
+    "SOL-01",
+    "SOL-02",
+    "SOL-03",
+    "SOL-04"
+  ],
+  "professional_approval": "not supplied",
+  "diff_whitespace_check_exit": 0
+}

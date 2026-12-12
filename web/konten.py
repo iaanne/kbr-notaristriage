@@ -38,15 +38,6 @@ TASKS = [
         "contoh": ["perkara_kuasa_1"],
         "ikon": "✎",
     },
-    {
-        "id": "lintas",
-        "kode": "T-LINTAS",
-        "nama": "Lintas Layanan",
-        "deskripsi": "Menghubungkan layanan, status, dan dokumen antar berkas.",
-        "prefix": ["RO"],
-        "contoh": ["perkara_waris_1", "perkara_balikNama_1", "perkara_AJB_1", "perkara_kuasa_1"],
-        "ikon": "⇄",
-    },
 ]
 
 CQS = [
@@ -56,10 +47,10 @@ CQS = [
       "aturan": "RW01-RW31, RH01-RH13", "status": "sebagian"},
     {"id": "CQ-W02", "task": "waris", "teks": "Apakah kasus ini mengalami aul, radd, atau pas?",
      "input": "Pembilang dan penyebut total bagian", "output": "Status perhitungan dan penyesuaian penyebut",
-      "aturan": "RA01-RA06", "status": "sebagian"},
+      "aturan": "RA01-RA10", "status": "sebagian"},
     {"id": "CQ-W03", "task": "waris", "teks": "Berapa tirkah setelah biaya jenazah, utang, dan wasiat?",
      "input": "Harta kotor, biaya jenazah, utang, wasiat", "output": "Tirkah dan tirkah bersih",
-      "aturan": "RT01-RT16", "status": "sebagian"},
+      "aturan": "RT01-RT22", "status": "sebagian"},
     {"id": "CQ-W04", "task": "waris", "teks": "Siapa yang terhalang menjadi ahli waris dan mengapa?",
      "input": "Daftar ahli waris dan fakta penghalang", "output": "Relasi hijab dan alasan",
      "aturan": "RH01-RH13", "status": "sebagian"},
@@ -68,7 +59,7 @@ CQS = [
       "aturan": "RS01-RS18", "status": "sebagian"},
     {"id": "CQ-W06", "task": "waris", "teks": "Apa dasar pasal untuk setiap bagian?",
      "input": "Jejak aturan yang terpicu", "output": "Kode aturan dan sumber pasal",
-      "aturan": "RW01-RW31, RH01-RH13, RT01-RT16, RS01-RS18", "status": "sebagian"},
+      "aturan": "RW01-RW31, RH01-RH13, RT01-RT22, RS01-RS18", "status": "sebagian"},
 
     # Balik nama
     {"id": "CQ-B01", "task": "balik_nama", "teks": "Dokumen apa yang diperlukan untuk alasan peralihan ini?",
@@ -97,13 +88,19 @@ CQS = [
      "input": "Lingkup pengalihan hak dan substitusi", "output": "Status rujuk profesional dan peringatan",
       "aturan": "RK19-RK23", "status": "sebagian"},
 
-    # Lintas layanan
-    {"id": "CQ-L01", "task": "lintas", "teks": "Layanan apa yang harus dijalankan lebih dulu?",
-     "input": "Layanan yang diminta dan dokumen masukan", "output": "Urutan layanan dan ketergantungan",
-      "aturan": "RO14-RO18, RO25-RO28", "status": "sebagian"},
-    {"id": "CQ-L02", "task": "lintas", "teks": "Status dan dokumen apa yang dihasilkan tiap layanan?",
-     "input": "Fakta tiap perkara", "output": "Status, dokumen, dan keluaran",
-      "aturan": "RO19-RO24", "status": "sebagian"},
+
+    {"id": "CQ-W07", "task": "waris", "teks": "Bisakah kasus keluarga inti KHI dihitung jika fakta, dokumen dan pemisahan harta sudah diperiksa?",
+     "input": "Silsilah, rezim, kelengkapan, harta bersama dan sengketa", "output": "Klasifikasi cakupan hitung atau alasan menahan hitungan",
+     "aturan": "RS24, RS04, RW01", "status": "sebagian"},
+    {"id": "CQ-B04", "task": "balik_nama", "teks": "Bukti apa yang dibutuhkan untuk jual beli atau pewarisan, dan apakah riwayat waris menghambat?",
+     "input": "Dasar peralihan, asal objek, penyelesaian waris dan bukti hak", "output": "AJB atau bukti ahli waris, status dan penghambat",
+     "aturan": "RB02, RB03, RB30, RB34", "status": "sebagian"},
+    {"id": "CQ-J03", "task": "ajb", "teks": "Apakah pernyataan tentang harta bersama bertentangan dengan kebutuhan persetujuan?",
+     "input": "Status harta, kebutuhan persetujuan, bukti persetujuan", "output": "Konflik atau status tinjauan PPAT",
+     "aturan": "RJ42, RJ49, RJ50", "status": "sebagian"},
+    {"id": "CQ-K03", "task": "kuasa", "teks": "Apakah kuasa masih berlaku dan cocok dengan tindakan yang diminta?",
+     "input": "Mandat, tindakan aktual, keberlakuan dan kewenangan", "output": "Siap ditinjau atau tindakan korektif dengan dasar pasal",
+     "aturan": "RK24, RK29, RK31, RK33", "status": "sebagian"},
 ]
 
 RUMUS = [
@@ -118,7 +115,7 @@ RUMUS = [
     {"kode": "F-05", "judul": "Aul", "domain": "Waris",
      "rumus": "jika pembilang > penyebut, penyebut dinaikkan sesuai pembilang", "sumber": "KHI 192", "status": "draf"},
     {"kode": "F-06", "judul": "Radd", "domain": "Waris",
-     "rumus": "jika pembilang < penyebut dan tidak ada ashabah, sisa dibagi proporsional selain pasangan", "sumber": "KHI 193, fikih", "status": "draf"},
+     "rumus": "Jika total bagian tetap kurang dari satu dan tidak ada ashabah, Pellet mendeteksi radd. Jika ada pasangan, bagian akhir ditahan untuk verifikasi.", "sumber": "KHI 193, fikih", "status": "draf"},
     {"kode": "F-07", "judul": "Asal masalah", "domain": "Waris",
      "rumus": "KPK penyebut, basis 24 untuk bagian KHI", "sumber": "turunan KHI 176-182", "status": "draf"},
     {"kode": "F-08", "judul": "Ahli waris pengganti", "domain": "Waris",
@@ -136,7 +133,7 @@ GLOSARIUM = [
     ("Ahli waris pengganti", "Ahli waris yang menggantikan kedudukan ahli waris yang meninggal lebih dahulu."),
     ("Wasiat wajibah", "Bagian wajib bagi anak atau orang tua angkat, paling banyak sepertiga."),
     ("SWRL", "Bahasa aturan untuk menurunkan fakta baru dari kondisi yang cocok."),
-    ("SROIQ(D)", "Profil ekspresivitas OWL 2 DL yang dipakai ontology ini."),
+    ("SROIQ(D)", "Nama description logic skema OWL yang terukur; bukan jaminan kebenaran seluruh SWRL."),
     ("T-Box", "Bagian ontology yang memuat kelas, properti, dan aksioma skema."),
     ("R-Box", "Bagian ontology yang memuat aturan dan sifat relasi."),
     ("A-Box", "Bagian ontology yang memuat individu dan fakta kasus."),
@@ -171,9 +168,9 @@ TASK_PROTOCOL = {
             "Pilih rezim dan tahan bila belum dipilih",
             "Catat ahli waris dan golongannya",
             "Hitung tirkah dan batas wasiat",
-            "Tentukan bagian tetap dzawil furud",
-            "Terapkan hijab dan ahli waris pengganti",
-            "Hitung sisa untuk ashabah",
+            "Turunkan bagian awal dalam cakupan yang didukung",
+            "Periksa indikasi hijab dan rujuk kasus pengganti",
+            "Pisahkan simulasi pecahan dari penetapan hukum",
             "Periksa aul dan radd",
             "Susun checklist dokumen",
             "Buat draf surat keterangan waris",
@@ -264,25 +261,5 @@ TASK_PROTOCOL = {
             "Checklist identitas dan objek",
         ],
     },
-    "lintas": {
-        "tujuan": "Menghubungkan layanan, status, dan dokumen antar berkas.",
-        "input": [
-            "Layanan yang diminta",
-            "Dokumen masukan",
-            "Status tiap perkara",
-            "Ketergantungan antar layanan",
-        ],
-        "langkah": [
-            "Urutkan layanan",
-            "Petakan ketergantungan",
-            "Periksa dokumen penghubung",
-            "Gabungkan status",
-            "Tentukan langkah berikutnya",
-        ],
-        "output": [
-            "Peta alur layanan",
-            "Status gabungan",
-            "Checklist lintas layanan",
-        ],
-    },
+
 }

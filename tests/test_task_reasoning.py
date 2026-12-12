@@ -105,17 +105,5 @@ class TestTaskReasoning(unittest.TestCase):
         self.assertEqual(hasil["status"], "Rujuk profesional")
         self.assertFalse(hasil["boleh_buat_draf"])
 
-    def test_lintas_layanan_tidak_menganggap_urutan_otomatis_pasti(self):
-        hasil = task_reasoning.assess_lintas({
-            "layanan": ["Pewarisan", "Balik Nama"],
-            "hubungan": "waris_ke_balik_nama",
-            "keluaran_sebelumnya": "Ya",
-            "satu_perkara": "Ya",
-        })
-        self.assertEqual(hasil["status"], "Siap ditinjau profesional")
-        self.assertEqual(hasil["urutan_usulan"], ["Pewarisan", "Balik Nama"])
-        self.assertTrue(any("bukan putusan hukum" in x for x in hasil["catatan"]))
-
-
 if __name__ == "__main__":
     unittest.main()

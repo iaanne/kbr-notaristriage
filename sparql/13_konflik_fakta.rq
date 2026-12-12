@@ -1,0 +1,7 @@
+PREFIX : <https://example.org/kbr/legalisasi-dokumen#>
+SELECT DISTINCT ?perkara ?kode ?tindakan WHERE {
+  ?perkara a :PerkaraDenganFaktaBertentangan ; :terpicuAturan ?aturan .
+  ?aturan :kodeAturan ?kode ; :tindakanKorektif ?tindakan .
+  VALUES ?aturan { :aturan_RS23 :aturan_RB42 :aturan_RJ50 :aturan_RK33 }
+}
+ORDER BY ?perkara ?kode

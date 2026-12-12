@@ -145,3 +145,5 @@ owl:Thing a owl:Class .
             owl:onProperty :requirement ;
             owl:someValuesFrom owl:Thing ] .
 
+
+dct:license a owl:AnnotationProperty .

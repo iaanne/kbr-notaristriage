@@ -163,3 +163,5 @@ process:Physical_Object a owl:Class .
             owl:cardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty :actor ] .
 
+
+dct:license a owl:AnnotationProperty .

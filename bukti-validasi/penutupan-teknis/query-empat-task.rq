@@ -1,0 +1,7 @@
+PREFIX : <https://example.org/kbr/legalisasi-dokumen#>
+SELECT ?perkara ?kode ?status WHERE {
+  ?perkara :terpicuAturan ?aturan ; :memilikiStatus ?status .
+  ?aturan :kodeAturan ?kode .
+  FILTER (?aturan = :aturan_RA05 || ?aturan = :aturan_RB02 || ?aturan = :aturan_RJ50 || ?aturan = :aturan_RK29)
+}
+ORDER BY ?perkara ?status

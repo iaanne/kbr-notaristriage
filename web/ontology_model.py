@@ -18,7 +18,7 @@ SWRL = rdflib.Namespace("http://www.w3.org/2003/11/swrl#")
 DOMAIN = {
     "RW": "Pewarisan", "RH": "Pewarisan", "RA": "Pewarisan",
     "RT": "Pewarisan", "RS": "Pewarisan",
-    "RB": "Balik nama", "RJ": "AJB", "RK": "Surat kuasa", "RO": "Lintas layanan",
+    "RB": "Balik nama", "RJ": "AJB", "RK": "Surat kuasa", "RO": "Pemeriksaan umum",
 }
 
 
@@ -111,22 +111,24 @@ def rules() -> list[dict]:
     g = graph()
     out = []
     for rule in g.subjects(RDF.type, SWRL.Imp):
-        label = str(g.value(rule, RDFS.label) or "")
-        kode = label.split(" - ", 1)[0]
-        if not kode:
+        labels = sorted({str(x) for x in g.objects(rule, RDFS.label)})
+        labels = [x for x in labels if x.split(" - ", 1)[0][:2] in DOMAIN]
+        if not labels:
             continue
-        meta = NS[f"aturan_{kode}"]
-        out.append({
-            "kode": kode,
-            "domain": DOMAIN.get(kode[:2], "Lain"),
-            "judul": label.split(" - ", 1)[-1],
-            "anteseden": " ∧ ".join(_list_atoms(g, g.value(rule, SWRL.body))),
-            "konsekuen": " ∧ ".join(_list_atoms(g, g.value(rule, SWRL.head))),
-            "sumber": str(g.value(meta, NS.sumberPasal) or ""),
-            "status": str(g.value(meta, NS.statusValidasi) or "draf"),
-            "iri": str(rule),
-            "_uris": _uris(g, rule),
-        })
+        anteceden = " ∧ ".join(_list_atoms(g, g.value(rule, SWRL.body)))
+        consequen = " ∧ ".join(_list_atoms(g, g.value(rule, SWRL.head)))
+        uris = _uris(g, rule)
+        for label in labels:
+            kode = label.split(" - ", 1)[0]
+            meta = NS[f"aturan_{kode}"]
+            out.append({"kode": kode, "kode_tergabung": [x.split(" - ",1)[0] for x in labels],
+                "domain": DOMAIN.get(kode[:2], "Lain"), "judul": label.split(" - ",1)[-1],
+                "anteseden": anteceden, "konsekuen": consequen,
+                "sumber": str(g.value(meta, NS.sumberPasal) or ""),
+                "status": str(g.value(meta, NS.statusValidasi) or "draf"),
+                "tindakan": str(g.value(meta, NS.tindakanKorektif) or ""),
+                "tautan_sumber": str(g.value(meta, NS.tautanSumber) or ""),
+                "iri": str(rule), "_uris": uris})
     return sorted(out, key=lambda x: x["kode"])
 
 
@@ -146,7 +148,8 @@ def metrics() -> dict:
         "properties": len(obj) + len(data),
         "elements": len(classes) + len(obj) + len(data),
         "individuals": len(domain_inds),
-        "rules": len(rules()),
+        "rules": len(set(g.subjects(RDF.type, SWRL.Imp))),
+        "audit_codes": len(rules()),
         "imports": len(list(g.objects(None, OWL.imports))),
     }
 

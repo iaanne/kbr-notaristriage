@@ -1,0 +1,10 @@
+PREFIX : <https://example.org/kbr/legalisasi-dokumen#>
+SELECT DISTINCT ?perkara ?harta ?biaya ?utang ?wasiatDiminta ?batas ?wasiatDiperhitungkan ?bersih WHERE {
+  ?perkara a :PerkaraWaris ; :hartaKotor ?harta ; :nilaiWasiat ?wasiatDiminta .
+  OPTIONAL { ?perkara :biayaJenazah ?biaya }
+  OPTIONAL { ?perkara :hutangPewaris ?utang }
+  OPTIONAL { ?perkara :batasWasiat ?batas }
+  OPTIONAL { ?perkara :nilaiWasiatBerlaku ?wasiatDiperhitungkan }
+  OPTIONAL { ?perkara :tirkahBersih ?bersih }
+}
+ORDER BY ?perkara

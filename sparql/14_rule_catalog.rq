@@ -1,0 +1,9 @@
+# The application's canonical competency-question catalogue lives in web/konten.py.
+# This ontology query retrieves rule metadata that the questions map to.
+PREFIX : <https://example.org/kbr/legalisasi-dokumen#>
+SELECT DISTINCT ?rule ?code ?source ?validation WHERE {
+  ?rule :kodeAturan ?code .
+  OPTIONAL { ?rule :sumberPasal ?source }
+  OPTIONAL { ?rule :statusValidasi ?validation }
+}
+ORDER BY ?code

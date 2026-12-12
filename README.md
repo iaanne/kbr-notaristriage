@@ -8,41 +8,72 @@ Web memakai palet 60% parchment #F0E7D5, 30% hijau hukum #1F4D36, dan
 dengan sentuhan emas, aksen hijau, serta hero Themis/Lady Justice duotone
 hijau dan tipografi Times New Roman.
 
-## Fitur
+## Empat task
 
-- Ontology OWL 2 DL SROIQ(D) dengan 200 aturan SWRL dan 10 modul LKIF-Core.
-- Pembagi waris KHI dengan pecahan eksak: tirkah, wasiat, aul, radd, asul masalah.
-- Tiga rezim ditampilkan eksplisit. KHI dihitung; BW dan adat ditandai rujuk profesional.
-- Task non-waris memakai enam gerbang pemeriksaan, hitungan fakta, simulasi
-  perbaikan, jejak alasan dengan sumber aturan, dan penahanan otomatis untuk data
-  tidak lengkap atau risiko yang perlu profesional.
-- Pemeriksaan AJB mencakup hak tanggungan, BPHTB, PPh, wilayah kerja PPAT, dan
-  benturan kepentingan PPAT. Laporan kesiapan selalu tampil, sedangkan draf AJB
-  hanya dibuka jika enam gerbang lulus.
-- Panel perbandingan membandingkan evaluator Python dengan snapshot Pellet 2.2.0
-  untuk kasus demo AJB.
-- UI dua mode: KLIEN untuk layanan, PAKAR untuk audit aturan dan ontology.
-- Generator draf surat kuasa, surat keterangan waris, permohonan balik nama, dan
-  Akta Jual Beli setelah pemeriksaan AJB lulus.
-- Eksplorasi ontology, tabel aturan SWRL, rumus, competency question, dan glosarium.
+- **Pewarisan KHI** menyaring cakupan keluarga inti, sengketa, bukti, fakta
+  keluarga yang bertentangan, dan pemisahan harta bersama. Pellet dapat
+  menyimpulkan bagian awal tertentu, tirkah, serta nominal wasiat yang dapat
+  diperhitungkan melalui SWRL. Kalkulator pecahan akhir tetap terpisah;
+  penafsiran ayah tanpa anak dan radd pasangan memerlukan telaah.
+- **Balik nama** menentukan bukti yang relevan menurut dasar peralihan serta
+  memeriksa asal warisan, kecocokan sertifikat, kelayakan pemohon, beban,
+  sengketa, dan blokir atau sita.
+- **AJB** menilai fakta pihak, objek, kelayakan pembeli, harta bersama dan
+  persetujuan, pajak, beban, blokir atau sita, sengketa, dan ruang kerja PPAT.
+- **Surat kuasa** menilai mandat umum atau khusus, kesesuaian tindakan,
+  kewenangan, keberlakuan, pengalihan, substitusi, dan benturan kepentingan.
+
+Web memiliki satu tampilan. Keempat form menampilkan status, kode SWRL yang
+terpicu, penjelasan, dokumen yang diturunkan, serta sumber dan tindakan
+korektif jika tersedia. Status siap berarti siap untuk ditinjau profesional.
+
+## Status teknis
+
+Proyek siap untuk demonstrasi akademik dalam cakupan kasus yang telah diuji.
+Ontologi memiliki 13.542 triple, 234 aturan SWRL executable, 258 kode audit,
+124 kelas lokal, 117 object property, dan 36 datatype property. Ekspresivitas
+yang dilaporkan OWLAPI adalah SROIQ(D); profil OWL 2 DL dan konsistensi lulus.
+Suite regresi terakhir mencatat **133 tes lulus** dengan satu peringatan
+deprekasi dari plugin pytest AnyIO.
+
+Runtime penalaran memerlukan Protégé **5.2.0** dengan library Pellet **2.2.0**;
+tab demonstrasi mencakup **SWRLTab** dan **SPARQL Query 2.0.1**. Web memerlukan
+Python 3, Streamlit, Java/Javac, serta instalasi Protégé 5.2.0 yang dapat
+diakses secara lokal. Versi dependensi Python yang dipakai untuk suite akhir
+dicatat di `requirements.txt`. Alur pemasangan runtime Java dirinci di
+`web/README.md`.
+
+Status akademik tersebut tidak menyatakan validasi hukum profesional. Semua
+258 kode audit masih berstatus draf, seluruh 17 competency question tercatat
+sebagian, dan penelaahan hukum pada paket khusus masih belum dilakukan.
+Perkara di luar keluarga inti KHI serta isu radd pasangan, KHI 177, kelayakan
+subjek hak, bukti pengecualian pertanahan, dan kuasa lanjutan perlu dirujuk.
 
 ## Jalankan
 
+Pasang dependensi Python di environment proyek:
+
 ```bash
-streamlit run web/app.py --server.port 8502
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
 
-Buka `http://127.0.0.1:8502`.
+```bash
+python3 -m streamlit run web/app.py --server.port 8502
+```
 
-Jalankan semua uji:
+Buka `http://127.0.0.1:8502`, pilih modul dan **Kasus baru** atau kasus contoh.
+Isi fakta yang diketahui dan klik **Jalankan penalaran**. Periksa temuan dan
+buka detail SWRL untuk melihat kondisi yang memicu kesimpulan.
+
+Untuk demonstrasi langsung, buka `ontology/legalisasi-dokumen.ttl` di Protégé
+5.2.0 dengan Pellet 2.2.0. Lihat [panduan SPARQL](sparql/README.md) dan
+[peta CQ](ONTOLOGY_ENGINEERING.md) untuk memilih kasus dan query.
 
 ```bash
 python3 -m pytest -q
 ```
-
-Form interaktif memakai alur pemeriksaan Python dan kalkulator waris. Aturan SWRL
-dimodelkan untuk audit, tetapi belum dijalankan langsung pada setiap kiriman form.
-Semua aturan masih draf dan belum divalidasi ahli hukum.
 
 ## Struktur
 
@@ -56,35 +87,55 @@ demo/uji-inference-mini.ttl       uji penalaran cepat 30 aturan, 1 kasus
 web/app.py                        UI Streamlit
 web/data_kasus.py                 data kasus untuk UI
 web/ontology_model.py             pembaca metrik dan aturan
-web/task_reasoning.py             alur pemeriksaan bertahap non-waris
+web/case_facts.py                 label dan nilai fakta dari form
+web/task_reasoning.py             evaluator lama untuk regresi pembanding
+web/pellet_runtime.py             adapter fakta form ke Pellet
+web/java/PelletFormServer.java    server Java persisten memakai library Protégé/Pellet
 web/konten.py                     task, CQ, protokol, rumus, glosarium
 web/surat.py                      template surat dan ekspor docx
 web/assets/themis-legal-green-tall.jpg  panel Themis vertikal, duotone hijau
-tests/                            30 tes pembagi, alur task, dan struktur aturan
+tests/                            tes pembagi, alur task, struktur aturan, dan inferensi Pellet
 ```
 
 ## Batasan
 
-- Pembagi v0.1 menghitung keluarga inti KHI: pasangan, ibu, ayah, dan anak.
-- Ahli waris lain, termasuk saudara, cucu, kakek/nenek, dan pengganti, ditahan
-  dengan status perlu verifikasi sampai aturannya diuji.
-- Seluruh 200 aturan berstatus draf dan perlu validasi ahli hukum. Pemeriksaan
-  otomatis memvalidasi struktur, bukan kebenaran hukum materiil.
-- Dari 200 kode aturan, 29 pasangan memiliki badan logika yang sama. Sebanyak
-  24 pasangan juga memiliki kesimpulan identik. Jumlah 200 adalah jumlah kode,
-  bukan jumlah aturan yang sepenuhnya unik. Aturan kembar masih perlu dipangkas
-  atau diganti dengan pemeriksaan yang benar-benar berbeda.
-- Evaluator form tidak mengeksekusi SWRL atau Pellet secara langsung. Label kode
-  dalam jejak adalah rujukan aturan terkait, bukan bukti inferensi Pellet.
-- `web/reasoning_demo.json` adalah snapshot terpisah yang dihasilkan dengan
-  Pellet 2.2.0 atas ABox demo. Panel perbandingan Pellet memakai snapshot ini,
-  bukan eksekusi live atas data form.
-- Simulasi perbaikan hanya menunjukkan apa yang terjadi jika fakta penghambat
-  dipenuhi. Simulasi tidak mengubah fakta form dan tidak membuka draf AJB.
-- Surat yang dihasilkan adalah draf untuk diperiksa notaris atau PPAT.
+- Ketentuan hukum, penerapannya pada kasus, dan draf dokumen masih memerlukan
+  pemeriksaan praktisi. Dasar peralihan yang kompleks, kelayakan subjek untuk
+  jenis hak, dan pengecualian kuasa memerlukan bukti dan penilaian tambahan.
+- Kalkulator mencakup pasangan, ibu, ayah, dan anak. Kasus pengganti,
+  saudara, penghalang yang dilaporkan, atau rezim lain dirujuk atau ditahan.
+- Pellet menjalankan TBox/RBox seluruh impor dan semua SWRL. ABox form
+  tetap terisolasi dari contoh; mode referensi graf penuh tersedia untuk regresi.
+- Runtime web menggunakan Java/Javac dan instalasi Protégé 5.2.0 lokal.
+  Draf di Generator Surat perlu diperiksa dan dilengkapi sebelum digunakan.
 
 ## Kredit gambar
 
 Foto patung Lady Justice (Themis/Justitia) di Civil Court, Melbourne, oleh
 DP Singh Bhullar, CC BY-SA 4.0, Wikimedia Commons. Diolah menjadi duotone
 hijau hukum dan halftone. Kredit wajib dipertahankan.
+
+Hasil audit terakhir, batas kemampuan dan matriks materi kuliah ada di
+[LAPORAN_SEMANTIK_LANJUTAN.md](LAPORAN_SEMANTIK_LANJUTAN.md).
+
+
+## Audit independen dan persiapan rilis
+
+Lihat [paket validasi profesional](PAKET_VALIDASI_PROFESIONAL.md) untuk antrian
+keputusan semantik, cakupan kasus kompleks dan formulir penelaah. Jalankan:
+
+```bash
+python demo/audit_release.py
+```
+
+Keluaran di `bukti-validasi/audit-independen/` memuat input/hasil aktual Pellet,
+hash ontology, inventaris semua kode dan saksi kasus pada katalog tambahan.
+Observasi radd pasangan tidak dihitung sebagai tes penerimaan yang lulus.
+Generator memeriksa ulang fakta perkara yang sudah dikirim melalui Pellet;
+perkara tertahan tidak dialihkan ke unduhan template demo yang sama.
+
+Hasil fase terbaru ada di [laporan penutupan teknis](LAPORAN_PENUTUPAN_TEKNIS.md).
+Contoh radd pasangan menampilkan alasan RA05 dan menahan pecahan akhir serta
+draf. Bukti GUI, log, audit baru dan hasil browser ada di
+`bukti-validasi/penutupan-teknis/`. Inventaris audit independen sebelumnya
+tetap tersedia sebagai bukti baseline.

@@ -1,0 +1,9 @@
+PREFIX : <https://example.org/kbr/legalisasi-dokumen#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?perkara ?kode ?aturan ?sumber ?tindakan ?tautan WHERE {
+  ?perkara :terpicuAturan ?rule .
+  ?rule :kodeAturan ?kode ; rdfs:label ?aturan ; :sumberPasal ?sumber .
+  OPTIONAL { ?rule :tindakanKorektif ?tindakan }
+  OPTIONAL { ?rule :tautanSumber ?tautan }
+}
+ORDER BY ?perkara ?kode

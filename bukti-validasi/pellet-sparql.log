@@ -1,0 +1,60 @@
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/tmp/notexpert-audit/rdf-library-2.0.3.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/home/archian/Applications/Protege-5.2.0-linux/Protege-5.2.0/bundles/logback-classic.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/home/archian/Applications/Protege-5.2.0-linux/Protege-5.2.0/plugins/rdf-library-2.0.3.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [ch.qos.logback.classic.util.ContextSelectorStaticBinder]
+closure=11 rules=224 OWL2DL=true DL=SROIQ(D)
+consistent=true
+uji_kuasa_siap memilikiStatus status_siapDiperiksaProfesional
+uji_kuasa_siap terpicuAturan aturan_RK24
+uji_balik_nama_waris_tertahan memilikiStatus status_rujukProfesional
+uji_balik_nama_waris_tertahan terpicuAturan aturan_RB03,aturan_RB10,aturan_RB30
+uji_balik_nama_waris_tertahan membutuhkanDokumen dok_SKW
+uji_ajb_siap memilikiStatus status_siapDiperiksaProfesional
+uji_ajb_siap terpicuAturan aturan_RJ42,aturan_RJ52
+uji_waris_siap_anak_perempuan_bagian pembilang ["12"^^xsd:decimal]
+uji_waris_siap_anak_perempuan_bagian penyebut ["24"^^xsd:integer]
+uji_waris_sengketa memilikiStatus status_rujukProfesional
+uji_waris_sengketa terpicuAturan aturan_RO07,aturan_RS04,aturan_RS26,aturan_RS27,aturan_RW01
+uji_balik_nama_jual_beli memilikiStatus status_siapDiperiksaProfesional
+uji_balik_nama_jual_beli terpicuAturan aturan_RB02,aturan_RB10,aturan_RB33,aturan_RB34
+uji_balik_nama_jual_beli membutuhkanDokumen dok_AJB
+uji_waris_siap memilikiStatus status_siapDiperiksaProfesional
+uji_waris_siap terpicuAturan aturan_RS08,aturan_RS18,aturan_RS24,aturan_RS26,aturan_RS27,aturan_RW01
+uji_waris_sengketa_anak_perempuan_bagian pembilang ["12"^^xsd:decimal]
+uji_waris_sengketa_anak_perempuan_bagian penyebut ["24"^^xsd:integer]
+uji_ajb_harta_bertentangan memilikiStatus status_perluVerifikasi
+uji_ajb_harta_bertentangan terpicuAturan aturan_RJ50
+uji_kuasa_berakhir memilikiStatus status_rujukProfesional
+uji_kuasa_berakhir terpicuAturan aturan_RK29
+inferred class uji_waris_siap:PerkaraDalamCakupanHitungKHI
+inferred class uji_ajb_harta_bertentangan:PerkaraDenganFaktaBertentangan
+asserted 01_classes.rq 262
+asserted 02_class_hierarchy.rq 214
+asserted 03_object_properties.rq 204
+asserted 04_data_properties.rq 36
+asserted 05_competency_questions.rq 28
+asserted 06_case_status.rq 14
+asserted 07_triggered_rules.rq 0
+asserted 08_imports.rq 0
+asserted 09_waris_bagian.rq 0
+asserted 10_balik_nama_bukti.rq 3
+asserted 11_ajb_penghambat.rq 3
+asserted 12_kuasa_mandat.rq 3
+asserted 13_konflik_fakta.rq 0
+asserted 14_rule_catalog.rq 248
+materialized 01_classes.rq 262
+materialized 02_class_hierarchy.rq 214
+materialized 03_object_properties.rq 204
+materialized 04_data_properties.rq 36
+materialized 05_competency_questions.rq 28
+materialized 06_case_status.rq 14
+materialized 07_triggered_rules.rq 23
+materialized 08_imports.rq 0
+materialized 09_waris_bagian.rq 2
+materialized 10_balik_nama_bukti.rq 3
+materialized 11_ajb_penghambat.rq 4
+materialized 12_kuasa_mandat.rq 3
+materialized 13_konflik_fakta.rq 1
+materialized 14_rule_catalog.rq 248

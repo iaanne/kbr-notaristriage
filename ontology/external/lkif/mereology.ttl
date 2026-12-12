@@ -130,3 +130,5 @@ top:Abstract_Entity a owl:Class .
     rdfs:comment "Non transitive part relation"^^xsd:string ;
     rdfs:subPropertyOf :part .
 
+
+dct:license a owl:AnnotationProperty .
