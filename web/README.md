@@ -1,41 +1,74 @@
 # Web NOTEXPERT
 
-Jalankan dari folder proyek.
+Antarmuka menggunakan React dan TypeScript. FastAPI menerima fakta perkara,
+meneruskannya ke adaptor Pellet, lalu mengirimkan kembali hasil penalaran dan
+kode audit. Perhitungan pecahan waris dan templat surat menggunakan modul proyek
+yang sama. Tidak diperlukan akun atau database. Jalankan satu proses FastAPI
+karena fakta dan status analisis disimpan sementara dalam sesi proses tersebut.
 
-```bash
-python3 -m streamlit run web/app.py --server.port 8502
+## Jalankan di Windows
+
+Dari folder proyek, dengan Python 3.11+, Node.js 22.12 atau lebih baru, dan JDK 21 di
+PATH, jalankan PowerShell:
+
+```powershell
+python -m pip install -r requirements-web.txt
+npm.cmd --prefix web/client ci
+npm.cmd --prefix web/client run build
+python -m uvicorn api:app --app-dir web --host 127.0.0.1 --port 8503
 ```
 
-1. Buka `http://127.0.0.1:8502` dan pilih **Pewarisan**, **Balik Nama**,
-   **Akta Jual Beli**, atau **Surat Kuasa**.
-2. Gunakan **Kasus baru** untuk memulai dari fakta kosong atau pilih contoh.
-3. Jawab pertanyaan sesuai bukti yang sudah diperiksa. Gunakan **Belum
-   diketahui** ketika fakta belum dapat dipastikan.
-4. Pilih **Jalankan penalaran**. Hasil menunjukkan status, dasar SWRL,
-   dokumen yang diperlukan, kemungkinan konflik, dan tindakan korektif.
-5. Bila tersedia, gunakan draf untuk tinjauan profesional. Contoh dokumen di
-   Generator Surat diberi label sebagai contoh. Perubahan fakta AJB dalam
-   kasus yang sama memicu penilaian ulang sebelum draf dapat diunduh.
+Buka http://127.0.0.1:8503. Untuk pengembangan antarmuka, biarkan FastAPI berjalan
+dan jalankan `npm.cmd --prefix web/client run dev` dari terminal kedua. Vite akan
+meneruskan permintaan API ke port 8503.
 
-Simulasi non-waris hanya melengkapi beberapa fakta yang belum diketahui untuk
-menguji satu kemungkinan. Perbaikan fakta aktual tetap dimasukkan dan dikirim
-ulang dari formulir. Waris menampilkan hitungan nominal dan pecahan secara
-terpisah setelah pemeriksaan Pellet. Lihat
-[rekayasa ontologi](../ONTOLOGY_ENGINEERING.md) untuk jalur inferensi dan batasnya.
+## Siapkan Pellet di Windows
 
-Nominal waris juga masuk ke Pellet. Panel **Nominal yang diturunkan Pellet**
-memisahkan tirkah dan wasiat hasil SWRL dari simulasi pecahan akhir. Bila ada
-wasiat, isi, penerima dan bukti formal perlu dinyatakan sudah diperiksa.
+1. Ekstrak [Protégé 5.2.0](https://github.com/protegeproject/protege-distribution/releases/tag/v5.2.0)
+   ke `C:\Aplikasi\Protege-5.2.0`. Folder dalamnya harus memiliki `bundles`
+   dan `plugins`. Untuk lokasi lain, atur variabel lingkungan `NOTEXPERT_PROTEGE`
+   ke folder yang memiliki kedua subfolder tersebut.
+2. Masukkan [plugin Pellet 2.2.0](https://github.com/stardog-union/pellet/blob/master/protege/plugin/update.properties)
+   ke folder `plugins` dengan nama `com.clarkparsia.protege.plugin.pellet-2.2.0.jar`.
+3. Pasang dua pustaka Java berikut. Jika memilih folder lain, atur `NOTEXPERT_JARS`
+   ke folder yang berisi kedua JAR ini.
 
+```powershell
+$notexpertJars = Join-Path $env:LOCALAPPDATA 'NotExpert/jars'
+New-Item -ItemType Directory -Force -Path $notexpertJars | Out-Null
+curl.exe -fL https://repo.maven.apache.org/maven2/org/tukaani/xz/1.9/xz-1.9.jar -o "$notexpertJars/xz-1.9.jar"
+curl.exe -fL https://repo.maven.apache.org/maven2/net/sf/trove4j/trove4j/3.0.3/trove4j-3.0.3.jar -o "$notexpertJars/trove4j-3.0.3.jar"
+```
 
-Generator Surat memeriksa ulang fakta terakhir perkara yang sudah dikirim.
-Status penghambat dari Pellet menahan unduhan walaupun draf lama masih ada di
-sesi. Perkara demo yang belum pernah dikirim tetap diberi label contoh.
-Lihat [paket penelaah](../PAKET_VALIDASI_PROFESIONAL.md) untuk batas semantik
-serta keputusan hukum yang masih tertunda, termasuk radd pasangan.
+Penyiapan Pellet di Linux masih mengikuti lokasi distribusi Protégé 5.2.0 di
+`$HOME/Applications/Protege-5.2.0-linux/Protege-5.2.0` dan membutuhkan JDK serta
+Maven di PATH. Server FastAPI dapat dijalankan dengan perintah yang sama.
 
-Pada alur terbaru, Generator Surat juga meminta penalaran atas perkara contoh
-sebelum menyediakan unduhan. Untuk waris, nominal draf berasal dari Pellet.
-Pellet mengklasifikasikan kasus radd dengan pasangan lewat RA05 dan menahan
-tabel bagian akhir serta draf. Keterangan hukum dan contoh pembanding tersedia
-di paket penelaah.
+## Alur perkara
+
+1. Pilih **Pewarisan**, **Balik Nama**, **Akta Jual Beli**, atau **Surat Kuasa**.
+2. Pilih **Kasus baru** atau contoh sintetis. Gunakan **Belum diketahui** untuk
+   fakta yang belum dapat dipastikan. Nominal waris yang belum diketahui dapat
+   dikosongkan. Jumlah calon ahli waris perlu diisi, termasuk nol bila dipastikan.
+3. Pilih **Jalankan penalaran**. Panel hasil menunjukkan status, penghambat,
+   dokumen, instansi, rekomendasi, dan jejak SWRL beserta sumber yang tersedia.
+   Untuk layanan selain waris, simulasi kelengkapan memakai salinan fakta.
+4. Buka **Generator Surat**. Pratinjau dan unduhan menjalankan pemeriksaan
+   ulang di server berdasarkan hasil analisis terbaru untuk perkara tersebut.
+   Mengubah isian perkara membatalkan hasil dan menghilangkan draf lama.
+5. Tinjau setiap draf akademik bersama profesional sebelum digunakan.
+
+Baca [rekayasa ontologi](../ONTOLOGY_ENGINEERING.md), [panduan SPARQL](../sparql/README.md)
+dan [paket penelaah](../PAKET_VALIDASI_PROFESIONAL.md) untuk cakupan dan bukti
+proyek.
+
+## Uji regresi
+
+```powershell
+python -m pip install pytest httpx
+python -m pytest -q -rs
+```
+
+Uji API menjalankan Pellet langsung saat dependensinya tersedia. Sebagian
+modul uji lama mencari instalasi dengan jalur Linux dan akan dilewati pada
+instalasi Windows biasa. Uji antarmuka lama memakai Streamlit secara terpisah.

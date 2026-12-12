@@ -4,3 +4,5 @@ __pycache__/
 .streamlit/
 *.bak
 web/assets/*-draft*
+web/client/node_modules/
+web/client/dist/

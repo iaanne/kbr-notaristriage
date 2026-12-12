@@ -51,21 +51,19 @@ subjek hak, bukti pengecualian pertanahan, dan kuasa lanjutan perlu dirujuk.
 
 ## Jalankan
 
-Pasang dependensi Python di environment proyek:
+Jalankan antarmuka React dan server Python dari folder proyek. Untuk
+Windows, ikuti [penyiapan Prot?g? dan Pellet](web/README.md) terlebih dahulu.
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
+```powershell
+python -m pip install -r requirements-web.txt
+npm.cmd --prefix web/client ci
+npm.cmd --prefix web/client run build
+python -m uvicorn api:app --app-dir web --host 127.0.0.1 --port 8503
 ```
 
-```bash
-python3 -m streamlit run web/app.py --server.port 8502
-```
-
-Buka `http://127.0.0.1:8502`, pilih modul dan **Kasus baru** atau kasus contoh.
-Isi fakta yang diketahui dan klik **Jalankan penalaran**. Periksa temuan dan
-buka detail SWRL untuk melihat kondisi yang memicu kesimpulan.
+Buka `http://127.0.0.1:8503`, pilih layanan dan **Kasus baru** atau kasus contoh.
+Isi fakta yang diketahui dan klik **Jalankan penalaran**. Buka jejak SWRL untuk
+melihat kondisi dan dasar aturan yang memicu kesimpulan.
 
 Untuk demonstrasi langsung, buka `ontology/legalisasi-dokumen.ttl` di Protégé
 5.2.0 dengan Pellet 2.2.0. Lihat [panduan SPARQL](sparql/README.md) dan
@@ -84,7 +82,8 @@ ontology/catalog-v001.xml         katalog impor LKIF untuk Protege
 demo/pembagi.py                   mesin pecahan dan pembagian waris
 demo/dari_ontology.py             pembaca fakta Turtle untuk pembagi
 demo/uji-inference-mini.ttl       uji penalaran cepat 30 aturan, 1 kasus
-web/app.py                        UI Streamlit
+web/client/                       UI React dan TypeScript
+web/api.py                        API web dan integrasi formulir
 web/data_kasus.py                 data kasus untuk UI
 web/ontology_model.py             pembaca metrik dan aturan
 web/case_facts.py                 label dan nilai fakta dari form
