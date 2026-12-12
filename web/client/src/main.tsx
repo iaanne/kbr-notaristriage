@@ -2,50 +2,21 @@ import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
-  AlertCircle, ArrowDown, ArrowDownToLine, ArrowLeft, ArrowRight, ArrowRightLeft, BookOpen,
-  ChevronRight, CircleHelp, ClipboardCheck, FileCheck2, FileText, Landmark, PenLine, Scale, ShieldCheck,
+  AlertCircle, ArrowDownToLine, ArrowLeft, BookOpen,
+  ChevronRight, CircleHelp, ClipboardCheck, FileText, Landmark, LoaderCircle, Scale,
 } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { api, defaults, request, RequestError } from './models';
 import type { Analysis, Case, Draft, Facts, Report, Service, Value } from './models';
 import { FactsSummary, ReportView } from './Results';
-import heroImage from '../../assets/themis-legal-green-tall.jpg';
-import '@fontsource-variable/dm-sans';
-import '@fontsource/libre-baskerville/700.css';
+import { Home, serviceIcons } from './Home';
+import '@fontsource-variable/plus-jakarta-sans/wght.css';
+import '@fontsource-variable/cormorant-garamond/wght.css';
+import '@fontsource-variable/cormorant-garamond/wght-italic.css';
 import './style.css';
 
-const icons = { waris: Scale, balik_nama: ArrowRightLeft, ajb: FileCheck2, kuasa: PenLine };
-const route = () => window.location.hash.replace(/^#\/?/, '') || 'beranda';
 const link = (name: string) => '#/' + name;
-
-function Home({ services }: { services: Service[] }) {
-  return <>
-    <section className="hero">
-      <div className="hero-content">
-        <span className="eyebrow"><span className="dot" /> Basis Pengetahuan Hukum</span>
-        <h1>Triase dokumen<br />hukum lebih jelas.</h1>
-        <p>Periksa fakta, dokumen awal, dan langkah berikutnya untuk urusan notaris dan PPAT.</p>
-        <div className="hero-actions">
-          <button className="button primary" onClick={() => document.getElementById('layanan')?.scrollIntoView({ behavior: 'smooth' })}>Pilih layanan <ArrowDown size={17} /></button>
-          <a className="button hero-link" href={link('pengetahuan')}>Cara kerja sistem <ArrowRight size={17} /></a>
-        </div>
-      </div>
-      <img src={heroImage} className="hero-image" alt="" />
-      <a className="photo-credit" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">Foto: DP Singh Bhullar &middot; CC BY-SA 4.0 &middot; duotone</a>
-    </section>
-    <section className="services" id="layanan">
-      <div className="section-title"><h2>Layanan triase</h2><p>Pilih layanan yang sesuai dengan perkara yang ingin diperiksa.</p></div>
-      <div className="service-grid">{services.map(service => {
-        const Icon = icons[service.id];
-        return <a className="service-card" href={link(service.id)} key={service.id}>
-          <span className="service-icon"><Icon size={23} aria-hidden="true" /></span>
-          <h3>{service.nama}</h3><p>{service.deskripsi}</p>
-          <span className="card-action">Buka layanan <ArrowRight size={16} aria-hidden="true" /></span>
-        </a>;
-      })}</div>
-    </section>
-    <aside className="academic-note"><ShieldCheck size={24} aria-hidden="true" /><div><strong>Prototipe untuk demonstrasi akademik</strong><p>Hasil triase dan draf perlu diperiksa oleh profesional sebelum dipakai untuk perkara nyata.</p></div></aside>
-  </>;
-}
+const landingAnchors = new Set(['#sistem', '#layanan', '#arsitektur', '#cara-kerja', '#cakupan']);
 
 type CaseState = { facts: Facts; analysis?: Analysis; preview?: Report; changed?: boolean; error?: string };
 
@@ -53,35 +24,44 @@ function ErrorBox({ children }: { children: string }) {
   return <div className="error" role="alert"><AlertCircle size={20} aria-hidden="true" />{children}</div>;
 }
 
+function LoadingStatus({ children }: { children: string }) {
+  return <p role="status" className="loading-status"><LoaderCircle size={20} aria-hidden="true" />{children}</p>;
+}
+
+function PageHeader({ Icon, title, description }: { Icon: LucideIcon; title: string; description: string }) {
+  return <header className="page-heading">
+    <a className="back" href={link('beranda')}><ArrowLeft size={16} aria-hidden="true" /> Ke beranda</a>
+    <div className="heading-row"><span className="service-icon"><Icon size={26} aria-hidden="true" /></span><h1>{title}</h1></div>
+    <p>{description}</p>
+  </header>;
+}
+
 function ServicePage({ service, item, state, busy, onCase, onEdit, onAnalyze, onSimulate }: {
   service: Service; item: Case; state: CaseState; busy: string;
   onCase: (id: string) => void; onEdit: (key: string, value: Value, parent?: string) => void;
   onAnalyze: () => void; onSimulate: () => void;
 }) {
-  const Icon = icons[service.id];
+  const Icon = serviceIcons[service.id];
   const result = useRef<HTMLElement>(null);
   function submit(event: FormEvent) {
     event.preventDefault();
     onAnalyze();
-    if (window.innerWidth < 950) result.current?.scrollIntoView({ behavior: 'smooth' });
+    if (window.innerWidth < 950) result.current?.scrollIntoView();
   }
   return <>
-    <div className="page-heading">
-      <a className="back" href={link('beranda')}><ArrowLeft size={16} /> Ke beranda</a>
-      <div className="heading-row"><span className="service-icon"><Icon size={24} /></span><h1>{service.nama}</h1></div>
-      <p>{service.deskripsi}</p>
-    </div>
+    <PageHeader Icon={Icon} title={service.nama} description={service.deskripsi} />
     <div className="workspace">
-      <section className="panel">
+      <section className="panel facts-panel">
         <h2>Fakta perkara</h2>
+        <p className="panel-intro">Gunakan kasus contoh untuk mencoba alurnya, atau pilih kasus baru untuk mengisi fakta sendiri.</p>
         <label className="case-select">Pilih perkara
           <select value={item.id} onChange={event => onCase(event.target.value)} disabled={!!busy}>
             {service.cases.map(option => <option key={option.id} value={option.id}>{option.title}</option>)}
           </select>
         </label>
         {item.description && <p className="example-note">Contoh sintetis · {item.description}</p>}
-        <p className="muted small">Pilih “Belum diketahui” jika bukti belum bisa dipastikan.{service.id === 'waris' ? ' Jika nominal belum diketahui, kosongkan. Isi 0 hanya jika nilainya pasti nol.' : ''}</p>
-        <form onSubmit={submit}>
+        <p className="facts-help" id="facts-help">Pilih “Belum diketahui” jika bukti belum bisa dipastikan.{service.id === 'waris' ? ' Jika nominal belum diketahui, kosongkan. Isi 0 hanya jika nilainya pasti nol.' : ''}</p>
+        <form onSubmit={submit} aria-describedby="facts-help">
           {service.groups.map(group => <fieldset key={group.title} disabled={!!busy}>
             <legend>{group.title}</legend>
             <div className="field-grid">{group.fields.map(field => {
@@ -94,7 +74,7 @@ function ServicePage({ service, item, state, busy, onCase, onEdit, onAnalyze, on
               </label>;
             })}</div>
           </fieldset>)}
-          <button type="submit" className="button dark" disabled={!!busy}><ClipboardCheck size={19} />{busy === 'analysis' ? 'Pellet sedang memeriksa…' : 'Jalankan penalaran'}</button>
+          <div className="form-actions"><button type="submit" className="button dark" disabled={!!busy}><ClipboardCheck size={19} aria-hidden="true" />{busy === 'analysis' ? 'Pellet sedang memeriksa…' : 'Jalankan penalaran'}</button></div>
         </form>
         {service.protocol && <details className="disclosure"><summary>Cakupan layanan</summary>
           <p>{service.protocol.tujuan}</p><ol>{service.protocol.langkah.map(step => <li key={step}>{step}</li>)}</ol>
@@ -103,7 +83,7 @@ function ServicePage({ service, item, state, busy, onCase, onEdit, onAnalyze, on
       <section className="panel results" ref={result} aria-busy={busy === 'analysis'}>
         <h2>Hasil penalaran</h2>
         {state.error && <ErrorBox>{state.error}</ErrorBox>}
-        {busy === 'analysis' && <p role="status" className="placeholder">Pellet sedang memeriksa fakta perkara.</p>}
+        {busy === 'analysis' && <LoadingStatus>Pellet sedang memeriksa fakta perkara.</LoadingStatus>}
         {!state.analysis && busy !== 'analysis' && <div className="placeholder">
           <CircleHelp size={26} aria-hidden="true" />
           <p>{state.changed ? 'Fakta berubah. Jalankan penalaran ulang untuk memperbarui hasil dan status draf.' : 'Isi fakta perkara dan jalankan penalaran untuk melihat hasilnya di sini.'}</p>
@@ -111,7 +91,7 @@ function ServicePage({ service, item, state, busy, onCase, onEdit, onAnalyze, on
         {state.analysis && <>
           <ReportView report={state.analysis.report} />
           <FactsSummary facts={state.facts} service={service} />
-          <a className="button outline" href={link('generator')}><FileText size={18} /> Generator Surat <ChevronRight size={16} /></a>
+          <a className="button outline" href={link('generator')}><FileText size={18} aria-hidden="true" />{state.analysis.report.boleh_buat_draf ? 'Ke Generator Surat' : 'Lihat status draf'} <ChevronRight size={16} aria-hidden="true" /></a>
           {service.id !== 'waris' && <details className="disclosure"><summary>Simulasi kelengkapan informasi</summary>
             <p className="muted">Pellet memeriksa salinan fakta dengan sebagian isian yang belum diketahui dilengkapi. Fakta perkara dan status draf tetap mengacu pada analisis yang diajukan.</p>
             <button type="button" className="button outline" disabled={!!busy} onClick={onSimulate}>{busy === 'simulation' ? 'Memeriksa simulasi…' : 'Jalankan simulasi'}</button>
@@ -148,10 +128,7 @@ function Knowledge() {
   const matches = (values: unknown) => JSON.stringify(values).toLowerCase().includes(search.toLowerCase().trim());
   const tabs = { questions: 'Pertanyaan kompetensi', rules: 'Aturan SWRL', ontology: 'Ontologi', formulas: 'Rumus', glossary: 'Glosarium', sources: 'Referensi' };
   return <>
-    <div className="page-heading"><a className="back" href={link('beranda')}><ArrowLeft size={16} /> Ke beranda</a>
-      <div className="heading-row"><span className="service-icon"><BookOpen size={24} /></span><h1>Basis pengetahuan</h1></div>
-      <p>Fakta dari formulir dipetakan ke ontologi OWL. Pellet menjalankan aturan SWRL dan mengirim hasilnya kembali ke aplikasi.</p>
-    </div>
+    <PageHeader Icon={BookOpen} title="Basis pengetahuan" description="Fakta dari formulir dipetakan ke ontologi OWL. Pellet menjalankan aturan SWRL dan mengirim hasilnya kembali ke aplikasi." />
     <section className="panel knowledge">
       <div className="tabs" aria-label="Bagian basis pengetahuan">{Object.entries(tabs).map(([key, label]) =>
         <button key={key} type="button" aria-pressed={key === view} onClick={() => { setRows(undefined); setSearch(''); setError(''); setView(key); }} disabled={key === view}>{label}</button>,
@@ -160,7 +137,7 @@ function Knowledge() {
       <label className="field search">Cari {tabs[view as keyof typeof tabs].toLowerCase()}
         <input type="search" value={search} onChange={event => setSearch(event.target.value)} />
       </label>
-      {(view === 'rules' || view === 'ontology') && !rows && !error && <p role="status">Memuat data…</p>}
+      {(view === 'rules' || view === 'ontology' || view === 'questions' && !data) && !rows && !error && <LoadingStatus>Memuat data…</LoadingStatus>}
       {(view === 'rules' || view === 'ontology') && rows?.filter(matches).map(row => <details className="disclosure" key={row.kode || row.id}>
         <summary>{row.kode || row.jenis} · {row.judul || row.nama}</summary>
         {row.komentar && <p>{row.komentar}</p>}
@@ -184,7 +161,10 @@ function Knowledge() {
 }
 
 function App() {
-  const [page, setPage] = useState(route);
+  const [hash, setHash] = useState(() => window.location.hash);
+  const landingSection = landingAnchors.has(hash) ? hash.slice(1) : '';
+  const page = landingSection ? 'beranda' : hash.replace(/^#\/?/, '') || 'beranda';
+  const home = page === 'beranda';
   const [services, setServices] = useState<Service[]>();
   const [startupError, setStartupError] = useState('');
   const [chosen, setChosen] = useState<Record<string, string>>({});
@@ -198,14 +178,20 @@ function App() {
   const operation = useRef(false);
 
   useEffect(() => {
-    const change = () => {
-      setPage(route());
-      window.scrollTo(0, 0);
-      requestAnimationFrame(() => document.getElementById('main')?.focus({ preventScroll: true }));
-    };
+    const change = () => setHash(window.location.hash);
     window.addEventListener('hashchange', change);
     return () => window.removeEventListener('hashchange', change);
   }, []);
+  useEffect(() => {
+    if (landingSection) {
+      const section = document.getElementById(landingSection);
+      section?.focus({ preventScroll: true });
+      section?.scrollIntoView();
+    } else if (hash) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      document.getElementById('main')?.focus({ preventScroll: true });
+    }
+  }, [hash, landingSection, services]);
   useEffect(() => { api<Service[]>('services').then(setServices).catch(err => setStartupError(err.message)); }, []);
 
   const service = services?.find(entry => entry.id === page);
@@ -214,6 +200,7 @@ function App() {
   const draftService = services?.find(entry => entry.id === generator.task) || services?.[0];
   const draftCase = draftService && (draftService.cases.find(entry => entry.id === generator.caseId) || draftService.cases[0]);
   const draftState = draftCase && states[draftCase.id];
+  const currentDraftReport = draftReport || draftState?.analysis?.report;
   const update = (id: string, next: CaseState) => setStates(previous => ({ ...previous, [id]: next }));
   const clearDraft = () => { setDraft(undefined); setDraftError(''); setDraftReport(undefined); };
 
@@ -287,26 +274,24 @@ function App() {
   return <>
     <a href="#main" className="skip-link" onClick={event => { event.preventDefault(); document.getElementById('main')?.focus(); }}>Langsung ke isi</a>
     <header className="site-header"><div className="shell header-inner">
-      <a href={link('beranda')} className="brand"><span className="brand-icon"><Landmark size={22} /></span><span>NOTEXPERT<small>Triase dokumen hukum</small></span></a>
+      <a href={link('beranda')} className="brand"><span className="brand-icon"><Landmark size={21} aria-hidden="true" /></span><span>NOTEXPERT<small>Triase dokumen hukum</small></span></a>
       <nav aria-label="Navigasi utama">
-        <a href={link('beranda')} aria-current={page === 'beranda' || !!service ? 'page' : undefined}>Layanan</a>
+        <a href="#layanan" aria-current={landingSection === 'layanan' || service ? 'location' : undefined}>Layanan</a>
         <a href={link('pengetahuan')} aria-current={page === 'pengetahuan' ? 'page' : undefined}>Basis Pengetahuan</a>
-        <a href={link('generator')} aria-current={page === 'generator' ? 'page' : undefined}><FileText size={16} /> Generator Surat</a>
+        <a className="nav-generator" href={link('generator')} aria-current={page === 'generator' ? 'page' : undefined}><FileText size={16} aria-hidden="true" /> Generator Surat</a>
       </nav>
     </div></header>
-    <main className="shell main" id="main" tabIndex={-1}>
+    <main className={home ? 'main landing' : 'shell main workspace-main'} key={page} id="main" tabIndex={-1}>
       {startupError && <ErrorBox>{startupError}</ErrorBox>}
-      {!services && !startupError && <p className="placeholder" role="status">Memuat layanan…</p>}
+      {!services && !startupError && <LoadingStatus>Memuat layanan…</LoadingStatus>}
       {services && page === 'beranda' && <Home services={services} />}
       {services && page === 'pengetahuan' && <Knowledge />}
       {service && item && state && <ServicePage service={service} item={item} state={state} busy={busy}
         onCase={id => setChosen(previous => ({ ...previous, [service.id]: id }))}
         onEdit={edit} onAnalyze={() => run()} onSimulate={() => run(true)} />}
       {page === 'generator' && services && draftService && draftCase && <>
-        <div className="page-heading"><a className="back" href={link('beranda')}><ArrowLeft size={16} /> Ke beranda</a>
-          <div className="heading-row"><span className="service-icon"><FileText size={24} /></span><h1>Generator Surat</h1></div>
-          <p>Siapkan draf akademik dari fakta perkara yang sudah diperiksa.</p>
-        </div>
+        <PageHeader Icon={FileText} title="Generator Surat" description="Siapkan draf akademik dari fakta perkara yang sudah diperiksa." />
+        <div className="document-workspace">
         <section className="panel draft-panel">
           <h2>Perkara dan status</h2>
           <div className="field-grid">
@@ -318,26 +303,31 @@ function App() {
             </select></label>
           </div>
           {draftError && <ErrorBox>{draftError}</ErrorBox>}
-          {(draftReport || draftState?.analysis?.report) ? <ReportView report={draftReport || draftState!.analysis!.report} /> :
+          {currentDraftReport ? <ReportView report={currentDraftReport} /> :
             <p className="placeholder">{draftState?.changed ? 'Fakta berubah. Jalankan penalaran ulang.' : 'Jalankan penalaran untuk perkara ini sebelum membuat draf.'}</p>}
-          {busy === 'draft' && <p role="status">Pellet sedang memeriksa ulang fakta…</p>}
+          {busy === 'draft' && <LoadingStatus>Pellet sedang memeriksa ulang fakta…</LoadingStatus>}
           <div className="draft-actions">
             <a className="button outline" href={link(draftService.id)} onClick={() => setChosen(previous => ({ ...previous, [draftService.id]: draftCase.id }))}><ArrowLeft size={16} /> Ke fakta perkara</a>
-            <button className="button dark" disabled={!!busy || !(draftReport || draftState?.analysis?.report)?.boleh_buat_draf} onClick={() => generate()}><FileText size={18} /> Buat pratinjau</button>
+            <button className="button dark" disabled={!!busy || !currentDraftReport?.boleh_buat_draf} onClick={() => generate()}><FileText size={18} aria-hidden="true" /> Buat pratinjau</button>
           </div>
         </section>
-        {draft && <section className="panel draft-panel">
+        {draft ? <section className="panel draft-panel draft-paper" aria-label="Pratinjau draf akademik">
           <div className="draft-header"><div><h2>{draft.title}</h2><p>{draft.case}</p></div><span className="audit-code">Draf akademik</span></div>
           <pre className="draft-text">{draft.text}</pre>
           <div className="draft-actions">
             <button className="button outline" disabled={!!busy} onClick={() => generate('txt')}><ArrowDownToLine size={17} /> Unduh TXT</button>
             <button className="button dark" disabled={!!busy} onClick={() => generate('docx')}><ArrowDownToLine size={17} /> Unduh DOCX</button>
           </div>
+        </section> : <section className="paper-placeholder" aria-labelledby="preview-heading">
+          <FileText size={30} aria-hidden="true" />
+          <h2 id="preview-heading">Pratinjau draf</h2>
+          <p>Draf akademik muncul di sini setelah pemeriksaan ulang berhasil.</p>
         </section>}
+        </div>
       </>}
       {services && !service && !['beranda', 'generator', 'pengetahuan'].includes(page) && <div className="panel"><h1>Halaman tidak ditemukan</h1><a href={link('beranda')}>Ke beranda</a></div>}
     </main>
-    <footer className="site-footer"><div className="shell"><span><Scale size={17} /> NOTEXPERT</span><p>Prototipe akademik · Basis Pengetahuan dan Penalaran</p></div></footer>
+    <footer className="site-footer"><div className="shell"><a href={link('beranda')}><Scale size={17} aria-hidden="true" /> NOTEXPERT</a><p>Prototipe akademik · Basis Pengetahuan dan Penalaran</p></div></footer>
   </>;
 }
 

@@ -6,6 +6,15 @@ kode audit. Perhitungan pecahan waris dan templat surat menggunakan modul proyek
 yang sama. Tidak diperlukan akun atau database. Jalankan satu proses FastAPI
 karena fakta dan status analisis disimpan sementara dalam sesi proses tersebut.
 
+## Desain antarmuka
+
+Beranda menggunakan Cormorant Garamond dan Plus Jakarta Sans dari Fontsource.
+Ilustrasi Lady Justice, kolom, dan empat layanan dibuat untuk proyek ini dan
+disimpan sebagai aset WebP lokal di `web/client/src/assets/`. Galeri mempertahankan
+panel gambar di desktop dan menampilkan gambar bersama deskripsi di layar sempit.
+Animasi gulir memakai CSS bawaan browser. Konten dapat dibaca tanpa animasi
+di browser yang tidak mendukungnya dan saat pengaturan kurangi gerakan aktif.
+
 ## Jalankan di Windows
 
 Dari folder proyek, dengan Python 3.11+, Node.js 22.12 atau lebih baru, dan JDK 21 di

@@ -42,7 +42,7 @@ export function ReportView({ report, hypothetical = false }: { report: Report; h
     ['Keluaran dan peringatan', report.keluaran],
   ] as const;
   return <>
-    <div className={'status-box ' + (report.boleh_buat_draf ? 'ready' : 'hold')}>
+    <div className={'status-box ' + (report.boleh_buat_draf ? 'ready' : 'hold')} role="status">
       <StatusIcon aria-hidden="true" size={22} />
       <div><strong>{report.status}</strong><span>{hypothetical ? 'Hasil simulasi dari fakta hipotetis.' : report.boleh_buat_draf ? 'Draf dapat disiapkan untuk ditinjau.' : 'Pembuatan draf ditahan.'}</span></div>
     </div>
@@ -50,9 +50,12 @@ export function ReportView({ report, hypothetical = false }: { report: Report; h
       <h3>Yang perlu diselesaikan</h3>
       <ul>{report.laporan_kesiapan.map((item, index) => <li key={index}>{item}</li>)}</ul>
     </div>}
-    {lists.map(([label, values]) => values.length > 0 && <section className="result-group" key={label}>
-      <h3>{label}</h3><ul>{values.map(text => <li key={text}>{text}</li>)}</ul>
-    </section>)}
+    {lists.some(([, values]) => values.length > 0) && <section className="report-findings">
+      <h3>Ringkasan analisis</h3>
+      <div className="finding-grid">{lists.map(([label, values]) => values.length > 0 && <section className="finding" key={label}>
+        <h4>{label}</h4><ul>{values.map(text => <li key={text}>{text}</li>)}</ul>
+      </section>)}</div>
+    </section>}
     {report.total_bagian_tetap && <section className="result-group">
       <h3>Klasifikasi perhitungan Pellet</h3>
       <p>{report.status_perhitungan.map(value => calculations[value] || value).join(', ')}</p>
@@ -88,6 +91,6 @@ export function ReportView({ report, hypothetical = false }: { report: Report; h
       </article>)}</div>
     </details>}
     {report.catatan.map(note => <p className="muted small" key={note}>{note}</p>)}
-    <div className="next-step"><ChevronRight size={20} aria-hidden="true" /><div><h3>Langkah berikutnya</h3><p>{report.langkah_berikutnya}</p></div></div>
+    {report.langkah_berikutnya && <div className="next-step"><ChevronRight size={20} aria-hidden="true" /><div><h3>Langkah berikutnya</h3><p>{report.langkah_berikutnya}</p></div></div>}
   </>;
 }
