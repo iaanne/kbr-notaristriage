@@ -3,16 +3,13 @@ import { ArrowDown } from 'lucide-react';
 import type { Service, TaskId } from './models';
 import { cinematicDesktop, MagneticLink, moveDepth, resetDepth } from './MotionElements';
 import { gsap, ScrollTrigger } from './cinemaMotion';
-import waris from './assets/archive-waris.webp';
-import balikNama from './assets/estate-balik-nama.webp';
-import ajb from './assets/plans-ajb.webp';
-import kuasa from './assets/letter-kuasa.webp';
+import { serviceArtwork } from './serviceArtwork';
 
-const gallery: Record<TaskId, { image: string; topic: string; word: string }> = {
-  waris: { image: waris, topic: 'Waris keluarga · KHI', word: 'Pewarisan' },
-  balik_nama: { image: balikNama, topic: 'Peralihan hak atas tanah', word: 'Hak atas tanah' },
-  ajb: { image: ajb, topic: 'Pemeriksaan awal sebelum AJB', word: 'Jual beli' },
-  kuasa: { image: kuasa, topic: 'Mandat dan kewenangan', word: 'Surat kuasa' },
+const topics: Record<TaskId, string> = {
+  waris: 'Waris keluarga · KHI',
+  balik_nama: 'Peralihan hak atas tanah',
+  ajb: 'Pemeriksaan awal sebelum AJB',
+  kuasa: 'Mandat dan kewenangan',
 };
 
 const number = (index: number) => String(index + 1).padStart(2, '0');
@@ -44,9 +41,6 @@ export function ServiceGallery({ services }: { services: Service[] }) {
           panel.style.setProperty('--panel-offset', offset.toFixed(3));
         });
         if (active === previous) return;
-        if (previous >= 0) delete panels[previous].dataset.active;
-        panels[active].dataset.active = 'true';
-        theater.dataset.scene = String(active);
         count.textContent = number(active);
         previous = active;
       };
@@ -83,10 +77,8 @@ export function ServiceGallery({ services }: { services: Service[] }) {
       return () => {
         theater.removeEventListener('focusin', revealFocused);
         delete theater.dataset.horizontal;
-        delete theater.dataset.scene;
         theater.style.removeProperty('--gallery-progress');
         for (const panel of panels) {
-          delete panel.dataset.active;
           panel.style.removeProperty('--panel-offset');
         }
         count.textContent = '01';
@@ -101,37 +93,34 @@ export function ServiceGallery({ services }: { services: Service[] }) {
       <div className="scene-heading">
         <p className="eyeline">Layanan triase</p>
         <h2 id="services-heading">Empat layanan.<br /><em>Satu basis pengetahuan.</em></h2>
-        <p>Pilih layanan yang sesuai dengan perkara yang ingin kamu periksa.</p>
       </div>
+      <p className="service-overview-detail">Pilih layanan yang sesuai dengan perkara yang ingin kamu periksa.</p>
     </div>
     <div className="service-theater" ref={stage}>
       <div className="service-window">
-        <ol className="service-reel" ref={track}>{services.map((service, index) => {
-          const artwork = gallery[service.id];
-          return <li className="service-panel" key={service.id} data-service={service.id}>
+        <ol className="service-reel" role="list" ref={track}>{services.map(service =>
+          <li className="service-panel" key={service.id} data-service={service.id}>
             <div className="shell service-composition">
-              <span className="service-ghost" aria-hidden="true">{artwork.word}</span>
               <div className="service-art glass-surface" data-cinema-cursor="art" onPointerMove={moveDepth} onPointerLeave={resetDepth}>
-                <div className="service-art-window"><img src={artwork.image} alt="" width={1448} height={1086}
+                <div className="service-art-window"><img src={serviceArtwork[service.id]} alt="" width={1448} height={1086}
                   loading="lazy" decoding="async" /></div>
               </div>
               <div className="service-copy">
-                <span className="service-chapter" aria-hidden="true">{number(index)}</span>
-                <p className="eyeline">{artwork.topic}</p>
+                <p className="eyeline">{topics[service.id]}</p>
                 <h3>{service.nama}{service.id === 'ajb' ? ' (AJB)' : ''}</h3>
                 <p>{service.deskripsi}</p>
-                <MagneticLink className="service-cta glass-surface" href={'#/' + service.id} aria-label={'Buka layanan ' + service.nama}>
-                  <span className="service-cta-label"><span>Buka layanan</span><span aria-hidden="true">Mulai analisis</span></span>
+                <MagneticLink className="cinema-button glass-surface primary-glass" href={'#/' + service.id} aria-label={'Mulai analisis ' + service.nama}>
+                  Mulai analisis
                 </MagneticLink>
               </div>
             </div>
-          </li>;
-        })}</ol>
+          </li>
+        )}</ol>
       </div>
       <div className="shell service-controls">
         <div className="service-count" aria-hidden="true"><strong ref={counter}>01</strong> / {number(services.length - 1)}</div>
         <div className="service-meter" aria-hidden="true"><i /></div>
-        <a href="#arsitektur">Lanjut ke arsitektur <ArrowDown size={15} aria-hidden="true" /></a>
+        <a className="text-cta" href="#arsitektur">Lanjut ke arsitektur <ArrowDown size={15} aria-hidden="true" /></a>
       </div>
     </div>
   </section>;

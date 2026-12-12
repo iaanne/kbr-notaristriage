@@ -8,10 +8,11 @@ import {
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { api, defaults, request, RequestError } from './models';
-import type { Analysis, Case, Draft, Facts, Report, Service, Value } from './models';
+import type { Analysis, Case, Draft, Facts, Report, Service, TaskId, Value } from './models';
 import { FactsSummary, ReportView } from './Results';
 import { Home, serviceIcons } from './Home';
 import { PageCurtain } from './MotionElements';
+import { serviceArtwork } from './serviceArtwork';
 import '@fontsource-variable/plus-jakarta-sans/wght.css';
 import '@fontsource-variable/cormorant-garamond/wght.css';
 import '@fontsource-variable/space-grotesk/wght.css';
@@ -31,11 +32,14 @@ function LoadingStatus({ children }: { children: string }) {
   return <p role="status" className="loading-status"><LoaderCircle size={20} aria-hidden="true" />{children}</p>;
 }
 
-function PageHeader({ Icon, title, description }: { Icon: LucideIcon; title: string; description: string }) {
-  return <header className="page-heading">
-    <a className="back" href={link('beranda')}><ArrowLeft size={16} aria-hidden="true" /> Ke beranda</a>
-    <div className="heading-row"><span className="service-icon"><Icon size={26} aria-hidden="true" /></span><h1>{title}</h1></div>
-    <p>{description}</p>
+function PageHeader({ Icon, title, description, service }: { Icon: LucideIcon; title: string; description: string; service?: TaskId }) {
+  return <header className={service ? 'page-heading service-page-heading' : 'page-heading'} data-service={service}>
+    <div>
+      <a className="back" href={link('beranda')}><ArrowLeft size={16} aria-hidden="true" /> Ke beranda</a>
+      <div className="heading-row"><span className="service-icon"><Icon size={26} aria-hidden="true" /></span><h1>{title}</h1></div>
+      <p>{description}</p>
+    </div>
+    {service && <img className="service-page-art" src={serviceArtwork[service]} alt="" width={1448} height={1086} />}
   </header>;
 }
 
@@ -52,7 +56,7 @@ function ServicePage({ service, item, state, busy, onCase, onEdit, onAnalyze, on
     if (window.innerWidth < 950) result.current?.scrollIntoView();
   }
   return <>
-    <PageHeader Icon={Icon} title={service.nama} description={service.deskripsi} />
+    <PageHeader Icon={Icon} title={service.nama} description={service.deskripsi} service={service.id} />
     <div className="workspace">
       <section className="panel facts-panel">
         <h2>Fakta perkara</h2>

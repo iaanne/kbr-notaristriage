@@ -11,14 +11,16 @@ karena fakta dan status analisis disimpan sementara dalam sesi proses tersebut.
 Beranda memakai Space Grotesk dan Plus Jakarta Sans dari Fontsource. Satu latar
 tetap menghubungkan semua bagian melalui transisi aurora dan pita kaca SVG.
 Timbangan di hero memakai ilustrasi WebP transparan yang bergerak dalam
-komposisi 2.5D. Jaringan SVG menggambarkan alur OWL, SWRL, Pellet, dan hasil
-secara konseptual. Tombol di hero dapat menjeda gerakan dekoratif saat idle.
+komposisi 2.5D. Diagram arsitektur memperlihatkan alur formulir React, FastAPI,
+penalaran Pellet dengan OWL dan SWRL, hasil triase, dan pemeriksaan ulang sebelum
+pembuatan draf. Tombol di hero dapat menjeda gerakan dekoratif saat idle.
 
 GSAP ScrollTrigger mengikuti gulir bawaan browser dan menggerakkan galeri
 horizontal di desktop. Motion memberi umpan balik tombol dan transisi rute.
 Layar kecil dan pengaturan kurangi gerakan menampilkan layanan dalam urutan
 vertikal. Di desktop, Tab menampilkan adegan layanan yang mendapat fokus.
-Halaman layanan dan Generator Surat memakai latar statis.
+Ilustrasi layanan juga tampil di kepala halaman layanan. Area kerja dan
+Generator Surat memakai latar statis.
 
 ## Jalankan di Windows
 

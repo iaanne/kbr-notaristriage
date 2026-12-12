@@ -7,7 +7,7 @@ import type { Service } from './models';
 import { CinematicPreloader, CustomCursor, MagneticLink, moveDepth, resetDepth, SplitWords } from './MotionElements';
 import { useCinematicTimeline } from './cinemaMotion';
 import { ServiceGallery } from './ServiceGallery';
-import { KnowledgeNetwork } from './KnowledgeNetwork';
+import { SystemArchitecture } from './SystemArchitecture';
 import { AuroraScene } from './AuroraScene';
 import scales from './assets/glass-scales.webp';
 import './landing.css';
@@ -64,11 +64,11 @@ function Architecture() {
     <div className="shell scene architecture-layout">
       <div className="scene-heading">
         <p className="eyeline">Arsitektur sistem</p>
-        <h2 id="architecture-heading">Dari aturan <em>ke kesimpulan.</em></h2>
-        <p>Ontologi OWL menata konsep, relasi, dan fakta. Aturan SWRL menyatakan kondisi yang diperiksa Pellet untuk menarik kesimpulan dari fakta perkara.</p>
+        <h2 id="architecture-heading">Dari aturan<br /><em>ke kesimpulan.</em></h2>
+        <p>Fakta yang kamu isi diperiksa dengan ontologi dan aturan proyek. Hasilnya menjelaskan status perkara dan dasar aturan yang tersedia.</p>
         <a className="text-cta" href="#/pengetahuan">Buka Basis Pengetahuan <ArrowRight size={19} aria-hidden="true" /></a>
       </div>
-      <KnowledgeNetwork />
+      <SystemArchitecture />
     </div>
   </section>;
 }

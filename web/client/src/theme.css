@@ -37,3 +37,8 @@
   --z-cursor: 12;
   --z-opening: 13;
 }
+
+[data-service="waris"] { --service-glint: var(--mint); }
+[data-service="balik_nama"] { --service-glint: #79e6d4; }
+[data-service="ajb"] { --service-glint: var(--cyan); }
+[data-service="kuasa"] { --service-glint: var(--gold); }

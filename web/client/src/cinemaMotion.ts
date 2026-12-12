@@ -159,12 +159,7 @@ function choreographSections(element: HTMLElement) {
   gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: {
     trigger: architecture, start: 'top 88%', end: 'bottom 35%', scrub: .55,
   } })
-    .fromTo(select('.network-stage'), { rotateX: 9, rotateY: -8, scale: .91, clipPath: 'inset(5% 9% round 26px)' },
-      { rotateX: 0, rotateY: 0, scale: 1, clipPath: 'inset(0% round 26px)' }, 0)
-    .fromTo(select('.network-edge'), { strokeDashoffset: 1, opacity: .12 }, { strokeDashoffset: 0, opacity: .75, stagger: .019 }, 0)
-    .fromTo(select('.network-speck'), { scale: .23, opacity: .2, transformOrigin: 'center' },
-      { scale: 1, opacity: .85, stagger: .013 }, .11)
-    .fromTo(select('.network-light'), { scale: .65, opacity: .32 }, { scale: 1.34, opacity: .86 }, .18);
+    .fromTo(select('.architecture-diagram'), { y: 20 }, { y: 0 });
 
   gsap.timeline({ scrollTrigger: { trigger: process, start: 'top 72%', end: 'bottom 58%', scrub: .38 } })
     .fromTo(select('.process-line'), { scaleX: 0 }, { scaleX: 1, ease: 'none' }, 0)
