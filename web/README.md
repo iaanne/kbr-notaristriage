@@ -8,12 +8,17 @@ karena fakta dan status analisis disimpan sementara dalam sesi proses tersebut.
 
 ## Desain antarmuka
 
-Beranda menggunakan Cormorant Garamond dan Plus Jakarta Sans dari Fontsource.
-Ilustrasi Lady Justice, kolom, dan empat layanan dibuat untuk proyek ini dan
-disimpan sebagai aset WebP lokal di `web/client/src/assets/`. Galeri mempertahankan
-panel gambar di desktop dan menampilkan gambar bersama deskripsi di layar sempit.
-Animasi gulir memakai CSS bawaan browser. Konten dapat dibaca tanpa animasi
-di browser yang tidak mendukungnya dan saat pengaturan kurangi gerakan aktif.
+Beranda memakai Space Grotesk dan Plus Jakarta Sans dari Fontsource. Satu latar
+tetap menghubungkan semua bagian melalui transisi aurora dan pita kaca SVG.
+Timbangan di hero memakai ilustrasi WebP transparan yang bergerak dalam
+komposisi 2.5D. Jaringan SVG menggambarkan alur OWL, SWRL, Pellet, dan hasil
+secara konseptual. Tombol di hero dapat menjeda gerakan dekoratif saat idle.
+
+GSAP ScrollTrigger mengikuti gulir bawaan browser dan menggerakkan galeri
+horizontal di desktop. Motion memberi umpan balik tombol dan transisi rute.
+Layar kecil dan pengaturan kurangi gerakan menampilkan layanan dalam urutan
+vertikal. Di desktop, Tab menampilkan adegan layanan yang mendapat fokus.
+Halaman layanan dan Generator Surat memakai latar statis.
 
 ## Jalankan di Windows
 

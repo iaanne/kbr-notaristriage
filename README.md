@@ -3,10 +3,7 @@
 Knowledge base dan sistem pakar untuk legalisasi dokumen: pewarisan, balik nama
 hak atas tanah, Akta Jual Beli oleh PPAT, dan surat kuasa notariil.
 
-Web memakai palet 60% parchment #F0E7D5, 30% hijau hukum #1F4D36, dan
-10% emas #B08A46: navbar parchment dengan garis tipis, latar parchment
-dengan sentuhan emas, aksen hijau, serta hero Themis/Lady Justice duotone
-hijau dan tipografi Times New Roman.
+Beranda React memakai palet Emerald Aurora dan permukaan kaca. Formulir, hasil penalaran, dan Generator Surat memakai latar statis yang selaras. Panduan antarmuka dan pemasangan Windows ada di [dokumentasi web](web/README.md).
 
 ## Empat task
 
@@ -38,7 +35,7 @@ deprekasi dari plugin pytest AnyIO.
 
 Runtime penalaran memerlukan Protégé **5.2.0** dengan library Pellet **2.2.0**;
 tab demonstrasi mencakup **SWRLTab** dan **SPARQL Query 2.0.1**. Web memerlukan
-Python 3, Streamlit, Java/Javac, serta instalasi Protégé 5.2.0 yang dapat
+Python 3, FastAPI, Node.js untuk build antarmuka, Java/Javac, serta instalasi Protégé 5.2.0 yang dapat
 diakses secara lokal. Versi dependensi Python yang dipakai untuk suite akhir
 dicatat di `requirements.txt`. Alur pemasangan runtime Java dirinci di
 `web/README.md`.

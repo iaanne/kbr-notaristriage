@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { createRoot } from 'react-dom/client';
+import { domAnimation, LazyMotion } from 'motion/react';
 import {
   AlertCircle, ArrowDownToLine, ArrowLeft, BookOpen,
   ChevronRight, CircleHelp, ClipboardCheck, FileText, Landmark, LoaderCircle, Scale,
@@ -10,9 +11,11 @@ import { api, defaults, request, RequestError } from './models';
 import type { Analysis, Case, Draft, Facts, Report, Service, Value } from './models';
 import { FactsSummary, ReportView } from './Results';
 import { Home, serviceIcons } from './Home';
+import { PageCurtain } from './MotionElements';
 import '@fontsource-variable/plus-jakarta-sans/wght.css';
 import '@fontsource-variable/cormorant-garamond/wght.css';
-import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+import '@fontsource-variable/space-grotesk/wght.css';
+import './theme.css';
 import './style.css';
 
 const link = (name: string) => '#/' + name;
@@ -160,6 +163,31 @@ function Knowledge() {
   </>;
 }
 
+function SiteNavigation({ locationKey, landingSection, page, service }: {
+  locationKey: string; landingSection: string; page: string; service?: Service;
+}) {
+  const [menuAt, setMenuAt] = useState<string>();
+  const trigger = useRef<HTMLButtonElement>(null);
+  const open = menuAt === locationKey;
+  const hide = () => setMenuAt(undefined);
+
+  return <div className="header-navigation" data-open={open} onKeyDown={event => {
+    if (event.key !== 'Escape' || !open) return;
+    hide();
+    trigger.current?.focus();
+  }}>
+    <button type="button" className="navigation-toggle" ref={trigger} aria-expanded={open} aria-controls="main-navigation"
+      onClick={() => setMenuAt(open ? undefined : locationKey)}>
+      <span className="menu-symbol" aria-hidden="true"><i /><i /></span> Menu
+    </button>
+    <nav id="main-navigation" aria-label="Navigasi utama">
+      <a href="#layanan" onClick={hide} aria-current={landingSection === 'layanan' || service ? 'location' : undefined}>Layanan</a>
+      <a href={link('pengetahuan')} onClick={hide} aria-current={page === 'pengetahuan' ? 'page' : undefined}>Basis Pengetahuan</a>
+      <a className="nav-generator" href={link('generator')} onClick={hide} aria-current={page === 'generator' ? 'page' : undefined}><FileText size={16} aria-hidden="true" /> Generator Surat</a>
+    </nav>
+  </div>;
+}
+
 function App() {
   const [hash, setHash] = useState(() => window.location.hash);
   const landingSection = landingAnchors.has(hash) ? hash.slice(1) : '';
@@ -271,15 +299,11 @@ function App() {
     }
   }
 
-  return <>
+  return <div className={home ? "app-frame landing-frame" : "app-frame workspace-frame"}>
     <a href="#main" className="skip-link" onClick={event => { event.preventDefault(); document.getElementById('main')?.focus(); }}>Langsung ke isi</a>
     <header className="site-header"><div className="shell header-inner">
       <a href={link('beranda')} className="brand"><span className="brand-icon"><Landmark size={21} aria-hidden="true" /></span><span>NOTEXPERT<small>Triase dokumen hukum</small></span></a>
-      <nav aria-label="Navigasi utama">
-        <a href="#layanan" aria-current={landingSection === 'layanan' || service ? 'location' : undefined}>Layanan</a>
-        <a href={link('pengetahuan')} aria-current={page === 'pengetahuan' ? 'page' : undefined}>Basis Pengetahuan</a>
-        <a className="nav-generator" href={link('generator')} aria-current={page === 'generator' ? 'page' : undefined}><FileText size={16} aria-hidden="true" /> Generator Surat</a>
-      </nav>
+      <SiteNavigation locationKey={hash} landingSection={landingSection} page={page} service={service} />
     </div></header>
     <main className={home ? 'main landing' : 'shell main workspace-main'} key={page} id="main" tabIndex={-1}>
       {startupError && <ErrorBox>{startupError}</ErrorBox>}
@@ -327,8 +351,9 @@ function App() {
       </>}
       {services && !service && !['beranda', 'generator', 'pengetahuan'].includes(page) && <div className="panel"><h1>Halaman tidak ditemukan</h1><a href={link('beranda')}>Ke beranda</a></div>}
     </main>
+    <PageCurtain page={page} home={home} />
     <footer className="site-footer"><div className="shell"><a href={link('beranda')}><Scale size={17} aria-hidden="true" /> NOTEXPERT</a><p>Prototipe akademik · Basis Pengetahuan dan Penalaran</p></div></footer>
-  </>;
+  </div>;
 }
 
-createRoot(document.getElementById('root')!).render(<App />);
+createRoot(document.getElementById('root')!).render(<LazyMotion features={domAnimation}><App /></LazyMotion>);

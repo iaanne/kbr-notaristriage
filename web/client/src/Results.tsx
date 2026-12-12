@@ -36,7 +36,6 @@ export function ReportView({ report, hypothetical = false }: { report: Report; h
   const StatusIcon = report.boleh_buat_draf ? CheckCircle2 : AlertCircle;
   const inheritance = report.simulasi_waris;
   const lists = [
-    ['Klasifikasi perkara', report.kelas],
     ['Dokumen yang disyaratkan', report.dokumen],
     ['Instansi yang ditunjuk', report.instansi],
     ['Keluaran dan peringatan', report.keluaran],
@@ -46,12 +45,16 @@ export function ReportView({ report, hypothetical = false }: { report: Report; h
       <StatusIcon aria-hidden="true" size={22} />
       <div><strong>{report.status}</strong><span>{hypothetical ? 'Hasil simulasi dari fakta hipotetis.' : report.boleh_buat_draf ? 'Draf dapat disiapkan untuk ditinjau.' : 'Pembuatan draf ditahan.'}</span></div>
     </div>
+    {report.kelas.length > 0 && <section className="result-summary">
+      <h3>Ringkasan kesimpulan</h3>
+      <p title={report.kelas.join(' · ')}>{report.kelas.map(label => label.replace(/([a-z0-9])([A-Z])/g, '$1 $2')).join(' · ')}</p>
+    </section>}
     {report.laporan_kesiapan.length > 0 && <div className="blockers">
       <h3>Yang perlu diselesaikan</h3>
       <ul>{report.laporan_kesiapan.map((item, index) => <li key={index}>{item}</li>)}</ul>
     </div>}
     {lists.some(([, values]) => values.length > 0) && <section className="report-findings">
-      <h3>Ringkasan analisis</h3>
+      <h3>Dokumen dan keluaran</h3>
       <div className="finding-grid">{lists.map(([label, values]) => values.length > 0 && <section className="finding" key={label}>
         <h4>{label}</h4><ul>{values.map(text => <li key={text}>{text}</li>)}</ul>
       </section>)}</div>
