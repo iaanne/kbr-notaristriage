@@ -20,6 +20,7 @@ import ontology_model as om  # noqa: E402
 import pembagi  # noqa: E402
 import surat  # noqa: E402
 import task_reasoning  # noqa: E402
+import pellet_runtime  # noqa: E402
 
 TTL = ROOT / "ontology" / "legalisasi-dokumen.ttl"
 
@@ -1083,7 +1084,7 @@ def render_pellet_compare():
 def hasil_task_reasoning(assessment: dict, data: dict | None = None,
                          task_id: str | None = None, show_rules: bool = True):
     if "gerbang_lulus" not in assessment and task_id and data is not None:
-        assessment = task_reasoning.assess(task_id, data)
+        assessment = pellet_runtime.assess_task(task_id, data, RULE_BY_CODE)
     assessment = enrich_assessment(assessment)
     st.markdown(chip(assessment["status"], status_kind(assessment["status"])),
                 unsafe_allow_html=True)
@@ -1164,8 +1165,8 @@ def hasil_task_reasoning(assessment: dict, data: dict | None = None,
                 'diharapkan. Ini bukan hasil atas fakta saat ini.</div>',
                 unsafe_allow_html=True)
             if st.button("Simulasikan semua fakta terpenuhi", key=f"sim_{task_id}"):
-                st.session_state[f"sim_hasil_{task_id}"] = task_reasoning.assess(
-                    task_id, task_reasoning.clean_data(task_id, data))
+                st.session_state[f"sim_hasil_{task_id}"] = pellet_runtime.assess_task(
+                    task_id, task_reasoning.clean_data(task_id, data), RULE_BY_CODE)
             sim = st.session_state.get(f"sim_hasil_{task_id}")
             if sim:
                 render_sim_summary(enrich_assessment(sim))
@@ -1253,7 +1254,7 @@ def page_modul(tid: str):
             st.markdown('<div class="empty">Pilih layanan dan nyatakan hubungan faktualnya.</div>',
                         unsafe_allow_html=True)
         else:
-            hasil_task_reasoning(task_reasoning.assess("lintas", saved), data=saved,
+            hasil_task_reasoning(pellet_runtime.assess_task("lintas", saved, RULE_BY_CODE), data=saved,
                                  task_id="lintas", show_rules=(mode == "pakar"))
         st.markdown('<h3 style="margin-top:18px">Aturan lintas layanan</h3>', unsafe_allow_html=True)
         for r in [x for x in Rules if x["domain"] == "Lintas layanan"]:
@@ -1314,7 +1315,7 @@ def page_modul(tid: str):
             hasil_h = pembagi.hitung(data)
             hasil_waris(hasil_h, plain=(mode == "klien"))
         else:
-            assessment = task_reasoning.assess(tid, data)
+            assessment = pellet_runtime.assess_task(tid, data, RULE_BY_CODE)
             hasil_task_reasoning(assessment, data=data, task_id=tid,
                                  show_rules=(mode == "pakar"))
 
