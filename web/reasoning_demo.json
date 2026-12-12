@@ -1,0 +1,32 @@
+{
+  "perkara_waris_1": {
+    "status": ["status_dokumenBelumLengkap", "status_perluVerifikasi"],
+    "hitung": "status_pas",
+    "aturan": ["aturan_RA01", "aturan_RH01", "aturan_RO01", "aturan_RO05", "aturan_RO11", "aturan_RO13", "aturan_RO21", "aturan_RO23", "aturan_RO25", "aturan_RS07", "aturan_RS11", "aturan_RS12", "aturan_RS14", "aturan_RS15", "aturan_RS17", "aturan_RT01", "aturan_RW03", "aturan_RW05", "aturan_RW06", "aturan_RW13"]
+  },
+  "perkara_waris_2": {
+    "status": ["status_dokumenBelumLengkap", "status_perluVerifikasi"],
+    "hitung": "status_aul",
+    "aturan": ["aturan_RA02", "aturan_RH01", "aturan_RO01", "aturan_RO05", "aturan_RO11", "aturan_RO13", "aturan_RO21", "aturan_RO23", "aturan_RO25", "aturan_RS07", "aturan_RS11", "aturan_RS12", "aturan_RS14", "aturan_RS15", "aturan_RS17", "aturan_RT01", "aturan_RW02", "aturan_RW05", "aturan_RW06", "aturan_RW11"]
+  },
+  "perkara_waris_3": {
+    "status": ["status_dokumenBelumLengkap", "status_perluVerifikasi"],
+    "hitung": null,
+    "aturan": ["aturan_RO01", "aturan_RO05", "aturan_RO11", "aturan_RO12", "aturan_RO13", "aturan_RO19", "aturan_RO21", "aturan_RO23", "aturan_RO25", "aturan_RS03", "aturan_RS06", "aturan_RS07", "aturan_RS11", "aturan_RS14", "aturan_RS15", "aturan_RT14", "aturan_RW19", "aturan_RW24"]
+  },
+  "perkara_balikNama_1": {
+    "status": ["status_dokumenBelumLengkap", "status_perluVerifikasi"],
+    "hitung": null,
+    "aturan": ["aturan_RB02", "aturan_RB10", "aturan_RB11", "aturan_RB25", "aturan_RB33", "aturan_RO02", "aturan_RO11", "aturan_RO20", "aturan_RO21", "aturan_RO26"]
+  },
+  "perkara_AJB_1": {
+    "status": ["status_dokumenBelumLengkap", "status_perluVerifikasi"],
+    "hitung": null,
+    "aturan": ["aturan_RJ04", "aturan_RJ20", "aturan_RO03", "aturan_RO11", "aturan_RO20", "aturan_RO21", "aturan_RO27"]
+  },
+  "perkara_kuasa_1": {
+    "status": ["status_dokumenBelumLengkap", "status_perluVerifikasi", "status_rujukProfesional"],
+    "hitung": null,
+    "aturan": ["aturan_RK03", "aturan_RK06", "aturan_RK19", "aturan_RO04", "aturan_RO11", "aturan_RO20", "aturan_RO21"]
+  }
+}

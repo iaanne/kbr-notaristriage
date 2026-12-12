@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+.streamlit/
+*.bak
+web/assets/*-draft*
