@@ -186,7 +186,10 @@
   font: 620 clamp(3.5rem, 6.4vw, 7.3rem)/.94 var(--headline); letter-spacing: -.091em;
   margin: 0 0 23px -.035em;
 }
-.hero-gradient { display: block; margin-top: .09em; color: #97efdc; }
+.hero-gradient {
+  display: block; margin-top: .12em; color: #97efdc;
+  font-size: clamp(2.15rem, 4.25vw, 4.75rem); letter-spacing: -.075em;
+}
 .hero-gradient .split-letter {
   color: transparent; background: linear-gradient(148deg, #f8fffc 2%, #adfce4 32%, #78d8e0 76%, #efffdc);
   background-clip: text; -webkit-background-clip: text;
@@ -404,6 +407,7 @@
   .hero-foreground span:last-child { top: 80%; }
   .hero-foot { min-height: 55px; }
   .hero-copy h1 { font-size: clamp(2.56rem, 10.5vw, 4.9rem); }
+  .hero-gradient { font-size: clamp(1.4rem, 7.6vw, 3.5rem); }
   .hero-description { max-width: 48ch; }
   .scene-ribbon-depth { top: 20%; right: -77%; width: 177vw; opacity: .48; }
   .scene-orb-depth-near { display: none; }

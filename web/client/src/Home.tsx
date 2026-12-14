@@ -37,11 +37,11 @@ function Hero({ paused, onPause }: { paused: boolean; onPause: () => void }) {
     <div className="shell hero-layout">
       <div className="hero-copy">
         <p className="eyeline hero-kicker">Sistem pakar kenotariatan</p>
-        <h1 id="landing-heading" aria-label="Hukum bertemu kecerdasan.">
-          <SplitWords>Hukum bertemu</SplitWords>
-          <span className="hero-gradient"><SplitWords>kecerdasan.</SplitWords></span>
+        <h1 id="landing-heading" aria-label="Periksa berkas, pahami langkah berikutnya.">
+          <SplitWords>Periksa berkas,</SplitWords>
+          <span className="hero-gradient"><SplitWords>pahami langkah berikutnya.</SplitWords></span>
         </h1>
-        <p className="hero-description">Sistem pakar kenotariatan berbasis ontologi untuk menelusuri fakta, aturan, dan alasan di balik hasil analisis perkara notaris dan PPAT.</p>
+        <p className="hero-description">Pemeriksaan awal dokumen untuk Pewarisan, Balik Nama, AJB, dan Surat Kuasa.</p>
         <div className="cinema-actions">
           <MagneticLink className="cinema-button glass-surface primary-glass" href="#layanan">Mulai Analisis</MagneticLink>
           <a className="cinema-button glass-surface quiet-glass" href="#sistem">Jelajahi Sistem <ArrowDown size={17} aria-hidden="true" /></a>
