@@ -69,9 +69,9 @@ export function ReportView({ report, hypothetical = false }: { report: Report; h
       <p>Tirkah bersih <strong>{rupiah(inheritance.tirkah.tirkah_bersih)}</strong></p>
       <p>Asal masalah {inheritance.asal_masalah}{inheritance.penyebut_akhir ? ' · Penyebut akhir ' + inheritance.penyebut_akhir : ''}</p>
       <div className="table-wrap"><table>
-        <thead><tr><th>Ahli waris</th><th>Bagian</th><th>Dasar</th></tr></thead>
+        <thead><tr><th>Ahli waris</th><th>Bagian</th><th>Nominal</th><th>Dasar</th></tr></thead>
         <tbody>{inheritance.bagian.map(row => <tr key={row.ahli}>
-          <td className="role-name">{row.ahli.replaceAll('_', ' ')}</td><td>{row.bagian}</td><td>{row.dasar}</td>
+          <td className="role-name">{row.ahli.replaceAll('_', ' ')}</td><td>{row.bagian}</td><td>{row.nominal ? rupiah(row.nominal) : '—'}</td><td>{row.dasar}</td>
         </tr>)}</tbody>
       </table></div>
     </section>}

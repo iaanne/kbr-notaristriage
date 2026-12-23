@@ -27,11 +27,11 @@ korektif jika tersedia. Status siap berarti siap untuk ditinjau profesional.
 ## Status teknis
 
 Proyek siap untuk demonstrasi akademik dalam cakupan kasus yang telah diuji.
-Ontologi memiliki 13.542 triple, 234 aturan SWRL executable, 258 kode audit,
+Ontologi memiliki 13.713 triple, 237 aturan SWRL executable, 261 kode audit,
 124 kelas lokal, 117 object property, dan 36 datatype property. Ekspresivitas
 yang dilaporkan OWLAPI adalah SROIQ(D); profil OWL 2 DL dan konsistensi lulus.
-Suite regresi terakhir mencatat **133 tes lulus** dengan satu peringatan
-deprekasi dari plugin pytest AnyIO.
+Integrasi Pellet lokal lulus **34 tes kasus SWRL**, termasuk aturan saudara;
+regresi penuh perlu dijalankan ulang setelah perubahan ini.
 
 Runtime penalaran memerlukan Protégé **5.2.0** dengan library Pellet **2.2.0**;
 tab demonstrasi mencakup **SWRLTab** dan **SPARQL Query 2.0.1**. Web memerlukan
@@ -41,7 +41,7 @@ dicatat di `requirements.txt`. Alur pemasangan runtime Java dirinci di
 `web/README.md`.
 
 Status akademik tersebut tidak menyatakan validasi hukum profesional. Semua
-258 kode audit masih berstatus draf, seluruh 17 competency question tercatat
+261 kode audit masih berstatus draf, seluruh 17 competency question tercatat
 sebagian, dan penelaahan hukum pada paket khusus masih belum dilakukan.
 Perkara di luar keluarga inti KHI serta isu radd pasangan, KHI 177, kelayakan
 subjek hak, bukti pengecualian pertanahan, dan kuasa lanjutan perlu dirujuk.

@@ -48,7 +48,7 @@ def analyze(client, task, facts):
 def test_catalog_validation_and_direct_draft_gate(client):
     services = client.get("/api/services").json()
     assert [service["id"] for service in services] == ["waris", "balik_nama", "ajb", "kuasa"]
-    assert len(client.get("/api/rules").json()) == 258
+    assert len(client.get("/api/rules").json()) == 261
     assert len(client.get("/api/knowledge").json()["questions"]) == 17
     assert client.get("/api/ontology").json()
     case = {"task": "waris", "case_id": "baru_waris"}

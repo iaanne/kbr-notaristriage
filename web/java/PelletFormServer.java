@@ -7,6 +7,8 @@ import org.semanticweb.owlapi.model.parameters.Imports;
 import org.semanticweb.owlapi.util.SimpleIRIMapper;
 import org.semanticweb.owlapi.reasoner.*;
 import com.clarkparsia.protege.plugin.pellet.PelletReasonerFactory;
+import com.clarkparsia.pellet.rules.builtins.BuiltInRegistry;
+import com.clarkparsia.pellet.rules.builtins.NoSuchBuiltIn;
 
 /** Executes the ontology's SWRL rules on an isolated set of asserted case facts. */
 public class PelletFormServer {
@@ -26,6 +28,10 @@ public class PelletFormServer {
         }
         OWLOntology source = manager.loadOntologyFromOntologyDocument(root);
         OWLReasonerFactory factory = new PelletReasonerFactory().getReasonerFactory();
+        if (args.length > 1 && "--validate-ontology".equals(args[1])) {
+            validateOntology(manager, source, factory);
+            return;
+        }
         BufferedReader in = new BufferedReader(new InputStreamReader(System.in, "UTF-8"));
         PrintWriter out = new PrintWriter(new OutputStreamWriter(System.out, "UTF-8"), true);
         out.println("READY");
@@ -38,6 +44,32 @@ public class PelletFormServer {
                     String.valueOf(e.getMessage()).replaceAll("[\\r\\n|]", " "));
             }
         }
+    }
+
+    private static void validateOntology(OWLOntologyManager manager, OWLOntology source,
+                                        OWLReasonerFactory factory) throws Exception {
+        int swrlRules = 0;
+        Set<String> builtins = new TreeSet<>();
+        for (OWLOntology module : source.getImportsClosure()) {
+            for (SWRLRule rule : module.getAxioms(AxiomType.SWRL_RULE)) {
+                swrlRules++;
+                for (SWRLAtom atom : rule.getBody()) {
+                    if (atom instanceof SWRLBuiltInAtom) {
+                        String iri = ((SWRLBuiltInAtom) atom).getPredicate().toString();
+                        if (BuiltInRegistry.instance.getBuiltIn(iri) instanceof NoSuchBuiltIn) {
+                            throw new IllegalStateException("Pellet tidak mengenali SWRL built-in: " + iri);
+                        }
+                        builtins.add(iri);
+                    }
+                }
+            }
+        }
+        if (swrlRules == 0) throw new IllegalStateException("Tidak ditemukan aturan SWRL.");
+        if (factory.getReasonerName().toLowerCase(Locale.ROOT).indexOf("pellet") < 0) {
+            throw new IllegalStateException("Validator tidak memakai reasoner Pellet.");
+        }
+        System.out.println("PELLET_SWRL_COMPAT_OK|rules=" + swrlRules
+            + "|supported_builtins=" + builtins.size() + "|builtins=" + builtins);
     }
 
     private static String infer(OWLOntologyManager manager, OWLOntology source,
@@ -82,16 +114,27 @@ public class PelletFormServer {
             for (String pair : parts[1].split(";")) {
                 String[] kv = pair.split("=", 2);
                 if (kv[0].startsWith("int:")) {
-                    axioms.add(d.getOWLDataPropertyAssertionAxiom(d.getOWLDataProperty(
-                        IRI.create(NS + kv[0].substring(4))), p, Integer.parseInt(kv[1])));
+                    String property = kv[0].substring(4);
+                    OWLDataProperty dataProperty = d.getOWLDataProperty(IRI.create(NS + property));
+                    axioms.add(d.getOWLDataPropertyAssertionAxiom(dataProperty, p, Integer.parseInt(kv[1])));
+                    if (property.startsWith("jumlahSaudara") && Integer.parseInt(kv[1]) > 0) {
+                        String marker = property.equals("jumlahSaudaraSeibu") ? "nilaiAdaSaudaraSeibu" :
+                            property.equals("jumlahSaudaraPerempuan") ? "nilaiAdaSaudaraPerempuan" : "nilaiAdaSaudaraLakiLaki";
+                        axioms.add(d.getOWLObjectPropertyAssertionAxiom(
+                            d.getOWLObjectProperty(IRI.create(NS + marker)), p,
+                            d.getOWLNamedIndividual(IRI.create(NS + "nilai_ya"))));
+                    }
                 } else if (kv[0].startsWith("decimal:")) {
                     axioms.add(d.getOWLDataPropertyAssertionAxiom(d.getOWLDataProperty(
                         IRI.create(NS + kv[0].substring(8))), p,
                         d.getOWLLiteral(kv[1], d.getOWLDatatype(IRI.create("http://www.w3.org/2001/XMLSchema#decimal")))));
                 } else if (kv[0].startsWith("heir:")) {
-                    OWLNamedIndividual heir = d.getOWLNamedIndividual(IRI.create(NS + "form_heir_" + kv[1]));
-                    OWLNamedIndividual share = d.getOWLNamedIndividual(IRI.create(NS + "form_share_" + kv[1]));
-                    axioms.add(d.getOWLClassAssertionAxiom(d.getOWLClass(IRI.create(NS + kv[1])), heir));
+                    String[] heirData = kv[1].split(":", 2);
+                    String heirKey = heirData.length == 2 ? heirData[0] : kv[0].substring(5);
+                    String roleClass = heirData.length == 2 ? heirData[1] : kv[1];
+                    OWLNamedIndividual heir = d.getOWLNamedIndividual(IRI.create(NS + "form_heir_" + heirKey));
+                    OWLNamedIndividual share = d.getOWLNamedIndividual(IRI.create(NS + "form_share_" + heirKey));
+                    axioms.add(d.getOWLClassAssertionAxiom(d.getOWLClass(IRI.create(NS + roleClass)), heir));
                     axioms.add(d.getOWLClassAssertionAxiom(d.getOWLClass(IRI.create(NS + "BagianWaris")), share));
                     axioms.add(d.getOWLObjectPropertyAssertionAxiom(d.getOWLObjectProperty(
                         IRI.create(NS + "memilikiAhliWaris")), p, heir));

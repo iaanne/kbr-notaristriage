@@ -1920,6 +1920,20 @@ dcterms:license a owl:AnnotationProperty .
     :statusValidasi "draf" ;
     :sumberPasal "kebijakan keselamatan sistem" .
 
+:aturan_RW32 a owl:NamedIndividual, :AturanWaris ;
+    rdfs:label "RW32 - Saudara kandung bersama anak perlu pemeriksaan penghalang"@id ;
+    :kodeAturan "RW32" ;
+    :statusValidasi "draf" ;
+    :sumberPasal "kebijakan keselamatan model; KHI 182" ;
+    :tindakanKorektif "Periksa silsilah serta kedudukan saudara kandung bersama anak sebelum menetapkan hak dan bagian." .
+
+:aturan_RW33 a owl:NamedIndividual, :AturanWaris ;
+    rdfs:label "RW33 - Saudara seayah bersama anak perlu pemeriksaan penghalang"@id ;
+    :kodeAturan "RW33" ;
+    :statusValidasi "draf" ;
+    :sumberPasal "kebijakan keselamatan model; KHI 182" ;
+    :tindakanKorektif "Periksa silsilah serta kedudukan saudara seayah bersama anak sebelum menetapkan hak dan bagian." .
+
 :aturan_RW28 a owl:NamedIndividual,
         :AturanWaris ;
     rdfs:label "RW28 - Dugaan penghalang waris harus diperiksa profesional"@id ;
@@ -2542,6 +2556,10 @@ dcterms:license a owl:AnnotationProperty .
 
 :jumlahSaudaraPerempuan a owl:DatatypeProperty ;
     rdfs:label "jumlah saudara perempuan"@id ;
+    rdfs:range xsd:integer .
+
+:jumlahSaudaraLakiLaki a owl:DatatypeProperty ;
+    rdfs:label "jumlah saudara laki-laki"@id ;
     rdfs:range xsd:integer .
 
 :layanan_suratKuasa a owl:NamedIndividual,
@@ -3351,6 +3369,32 @@ dcterms:license a owl:AnnotationProperty .
     ) .
 
 [] a swrl:Imp ;
+    rdfs:label "RW32 - Saudara kandung bersama anak perlu pemeriksaan penghalang"@id ;
+    rdfs:comment "Saudara kandung bersama anak berada di luar cakupan hitung otomatis proyek."@id ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:argument1 :var_p ; swrl:classPredicate :PerkaraWaris ]
+        [ a swrl:IndividualPropertyAtom ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ; swrl:propertyPredicate :nilaiAdaSaudaraKandung ]
+        [ a swrl:IndividualPropertyAtom ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ; swrl:propertyPredicate :nilaiAdaAnak ]
+    ) ;
+    swrl:head (
+        [ a swrl:IndividualPropertyAtom ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ; swrl:propertyPredicate :memilikiStatus ]
+        [ a swrl:IndividualPropertyAtom ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RW32 ; swrl:propertyPredicate :terpicuAturan ]
+    ) .
+
+[] a swrl:Imp ;
+    rdfs:label "RW33 - Saudara seayah bersama anak perlu pemeriksaan penghalang"@id ;
+    rdfs:comment "Saudara seayah bersama anak berada di luar cakupan hitung otomatis proyek."@id ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:argument1 :var_p ; swrl:classPredicate :PerkaraWaris ]
+        [ a swrl:IndividualPropertyAtom ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ; swrl:propertyPredicate :nilaiAdaSaudaraSeayah ]
+        [ a swrl:IndividualPropertyAtom ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ; swrl:propertyPredicate :nilaiAdaAnak ]
+    ) ;
+    swrl:head (
+        [ a swrl:IndividualPropertyAtom ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ; swrl:propertyPredicate :memilikiStatus ]
+        [ a swrl:IndividualPropertyAtom ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RW33 ; swrl:propertyPredicate :terpicuAturan ]
+    ) .
+
+[] a swrl:Imp ;
     rdfs:label "RB05 - Balik nama karena tukar menukar membutuhkan akta tukar menukar"@id ;
     rdfs:comment "Sumber: PP 24/1997. Status: draf, perlu validasi ahli."@id ;
     swrl:body (
@@ -4003,10 +4047,11 @@ dcterms:license a owl:AnnotationProperty .
 
 [] a swrl:Imp ;
     rdfs:label "RW25 - Saudara seibu perlu klasifikasi dan hitung khusus"@id ;
-    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    rdfs:comment "Ditahan bila terhalang anak atau ayah; bila tidak, simulator KHI menghitung 1/6 atau 1/3."@id ;
     swrl:body (
         [ a swrl:ClassAtom ; swrl:argument1 :var_p ; swrl:classPredicate :PerkaraWaris ]
         [ a swrl:IndividualPropertyAtom ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ; swrl:propertyPredicate :nilaiAdaSaudaraSeibu ]
+        [ a swrl:IndividualPropertyAtom ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ; swrl:propertyPredicate :nilaiAdaAnak ]
     ) ;
     swrl:head (
         [ a swrl:IndividualPropertyAtom ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ; swrl:propertyPredicate :memilikiStatus ]
@@ -4015,10 +4060,11 @@ dcterms:license a owl:AnnotationProperty .
 
 [] a swrl:Imp ;
     rdfs:label "RW26 - Saudara kandung perlu klasifikasi dan hitung khusus"@id ;
-    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    rdfs:comment "Ditahan untuk klasifikasi, hijab, dan hitung terpisah bila ada ayah atau anak."@id ;
     swrl:body (
         [ a swrl:ClassAtom ; swrl:argument1 :var_p ; swrl:classPredicate :PerkaraWaris ]
         [ a swrl:IndividualPropertyAtom ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ; swrl:propertyPredicate :nilaiAdaSaudaraKandung ]
+        [ a swrl:IndividualPropertyAtom ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ; swrl:propertyPredicate :nilaiAdaAyah ]
     ) ;
     swrl:head (
         [ a swrl:IndividualPropertyAtom ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ; swrl:propertyPredicate :memilikiStatus ]
@@ -4027,10 +4073,11 @@ dcterms:license a owl:AnnotationProperty .
 
 [] a swrl:Imp ;
     rdfs:label "RW27 - Saudara seayah perlu klasifikasi dan hitung khusus"@id ;
-    rdfs:comment "Aturan pemeriksaan sistem. Status draf; bukan penetapan hukum."@id ;
+    rdfs:comment "Ditahan untuk klasifikasi, hijab, dan hitung terpisah bila ada saudara kandung."@id ;
     swrl:body (
         [ a swrl:ClassAtom ; swrl:argument1 :var_p ; swrl:classPredicate :PerkaraWaris ]
         [ a swrl:IndividualPropertyAtom ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ; swrl:propertyPredicate :nilaiAdaSaudaraSeayah ]
+        [ a swrl:IndividualPropertyAtom ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ; swrl:propertyPredicate :nilaiAdaSaudaraKandung ]
     ) ;
     swrl:head (
         [ a swrl:IndividualPropertyAtom ; swrl:argument1 :var_p ; swrl:argument2 :status_perluVerifikasi ; swrl:propertyPredicate :memilikiStatus ]
@@ -7358,6 +7405,7 @@ dcterms:license a owl:AnnotationProperty .
         [ a swrl:DatavaluedPropertyAtom ; swrl:argument1 :var_p ; swrl:argument2 :var_n1 ; swrl:propertyPredicate :jumlahAnakLakiLaki ]
         [ a swrl:BuiltinAtom ; swrl:arguments ( :var_n1 0 ) ; swrl:builtin swrlb:equal ]
         [ a swrl:IndividualPropertyAtom ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ; swrl:propertyPredicate :nilaiAdaAyah ]
+        [ a swrl:IndividualPropertyAtom ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ; swrl:propertyPredicate :nilaiAdaSaudaraLakiLaki ]
     ) ;
     swrl:head (
         [ a swrl:IndividualPropertyAtom ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ; swrl:propertyPredicate :nilaiAdaAshabah ]
@@ -7370,6 +7418,29 @@ dcterms:license a owl:AnnotationProperty .
     :sumberPasal "Kebijakan pemeriksaan proyek" ;
     :statusValidasi "draf" ;
     :tindakanKorektif "Periksa silsilah dan dasar keterangan yang bertentangan mengenai ashabah. Ulangi penalaran dengan fakta yang sudah dicocokkan." .
+
+:aturan_RA11 a owl:NamedIndividual, :AturanWaris ;
+    rdfs:label "RA11 - Saudara laki-laki dapat menjadi ashabah bila tidak terhalang"@id ;
+    :kodeAturan "RA11" ;
+    :sumberPasal "KHI 182; model keluarga inti dan pemeriksaan penghalang" ;
+    :statusValidasi "draf" ;
+    :tindakanKorektif "Periksa jenis hubungan saudara dan seluruh ahli waris yang dapat menghalangi sebelum memakai sisa." .
+
+[] a swrl:Imp ;
+    rdfs:label "RA11 - Saudara laki-laki dapat menjadi ashabah bila tidak terhalang"@id ;
+    rdfs:comment "Sumber: KHI 182; model keluarga inti. Tidak menetapkan pecahan akhir."@id ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:argument1 :var_p ; swrl:classPredicate :PerkaraDalamCakupanHitungKHI ]
+        [ a swrl:IndividualPropertyAtom ; swrl:argument1 :var_p ; swrl:argument2 :rezim_KHI ; swrl:propertyPredicate :memakaiRezim ]
+        [ a swrl:IndividualPropertyAtom ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ; swrl:propertyPredicate :nilaiAdaAyah ]
+        [ a swrl:IndividualPropertyAtom ; swrl:argument1 :var_p ; swrl:argument2 :nilai_tidak ; swrl:propertyPredicate :nilaiAdaAnak ]
+        [ a swrl:DatavaluedPropertyAtom ; swrl:argument1 :var_p ; swrl:argument2 :var_n ; swrl:propertyPredicate :jumlahSaudaraLakiLaki ]
+        [ a swrl:BuiltinAtom ; swrl:arguments ( :var_n 0 ) ; swrl:builtin swrlb:greaterThan ]
+    ) ;
+    swrl:head (
+        [ a swrl:IndividualPropertyAtom ; swrl:argument1 :var_p ; swrl:argument2 :nilai_ya ; swrl:propertyPredicate :nilaiAdaAshabah ]
+        [ a swrl:IndividualPropertyAtom ; swrl:argument1 :var_p ; swrl:argument2 :aturan_RA11 ; swrl:propertyPredicate :terpicuAturan ]
+    ) .
 
 [] a swrl:Imp ;
     rdfs:label "RA10 - Fakta ashabah bertentangan"@id ;

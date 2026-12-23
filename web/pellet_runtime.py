@@ -5,14 +5,20 @@ import atexit
 import subprocess
 import sys
 import zipfile
-from decimal import Decimal, InvalidOperation
+import os
+from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
+from fractions import Fraction
 from threading import Lock
 from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://example.org/kbr/legalisasi-dokumen#"
-PROTEGE = Path.home() / "Applications/Protege-5.2.0-linux/Protege-5.2.0"
+_PROTEGE_CANDIDATES = (
+    Path(r"C:\Aplikasi\Protege-5.2.0\Protege-5.2.0"),
+    Path.home() / "Applications/Protege-5.2.0-linux/Protege-5.2.0",
+)
+PROTEGE = next((path for path in _PROTEGE_CANDIDATES if path.is_dir()), _PROTEGE_CANDIDATES[0])
 HELPER = ROOT / "web/java/PelletFormServer.java"
 sys.path.insert(0, str(ROOT / "demo"))
 import pembagi
@@ -68,7 +74,8 @@ TASKS = {
 
 @lru_cache(maxsize=1)
 def _process():
-    java = PROTEGE / "jre/bin/java"
+    java_candidates = (PROTEGE / "jre/bin/java", PROTEGE / "java8/jdk8u514-b01-jre/bin/java.exe")
+    java = next((path for path in java_candidates if path.exists()), java_candidates[0])
     plugin = PROTEGE / "plugins/com.clarkparsia.protege.plugin.pellet-2.2.0.jar"
     if not java.exists() or not plugin.exists():
         raise RuntimeError("Protégé 5.2.0 dengan Pellet 2.2.0 tidak ditemukan")
@@ -89,16 +96,18 @@ def _process():
     javac = "javac"
     classes = Path.home() / ".cache/notexpert/classes"
     classes.mkdir(parents=True, exist_ok=True)
-    classpath = f"{PROTEGE}/bundles/*:{PROTEGE}/plugins/*:{libs}/*:{Path.home()}/.m2/repository/org/tukaani/xz/1.9/xz-1.9.jar:{Path.home()}/.m2/repository/net/sf/trove4j/trove4j/3.0.3/trove4j-3.0.3.jar"
+    classpath = os.pathsep.join((f"{PROTEGE}/bundles/*", f"{PROTEGE}/plugins/*", f"{libs}/*",
+        str(Path.home() / ".m2/repository/org/tukaani/xz/1.9/xz-1.9.jar"),
+        str(Path.home() / ".m2/repository/net/sf/trove4j/trove4j/3.0.3/trove4j-3.0.3.jar")))
     subprocess.run([javac, "-source", "8", "-target", "8", "-d", str(classes),
                     "-cp", classpath, str(source)],
                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
-    cp = f"{PROTEGE}/bundles/*:{PROTEGE}/plugins/*:{libs}/*:{Path.home()}/.m2/repository/org/tukaani/xz/1.9/xz-1.9.jar:{Path.home()}/.m2/repository/net/sf/trove4j/trove4j/3.0.3/trove4j-3.0.3.jar"
+    cp = classpath
     log_config = Path.home() / ".cache/notexpert/pellet-logback.xml"
     log_config.parent.mkdir(parents=True, exist_ok=True)
     log_config.write_text("""<configuration><appender name=\"CONSOLE\" class=\"ch.qos.logback.core.ConsoleAppender\"><target>System.err</target><encoder><pattern>%level %msg%n</pattern></encoder></appender><root level=\"ERROR\"><appender-ref ref=\"CONSOLE\"/></root></configuration>""")
     proc = subprocess.Popen(
-        [str(java), f"-Dlogback.configurationFile={log_config}", "-cp", f"{classes}:{cp}", "PelletFormServer",
+        [str(java), f"-Dlogback.configurationFile={log_config}", "-cp", os.pathsep.join((str(classes), cp)), "PelletFormServer",
          str(ROOT / "ontology/legalisasi-dokumen.ttl")],
         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
         text=True, bufsize=1,
@@ -186,18 +195,41 @@ def form_facts(task: str, data: dict) -> dict[str, str]:
             if prop:
                 fields[prop] = yes_no(present)
             if present:
-                fields[f"heir:{key}"] = role
+                fields[f"heir:{key}"] = f"{key}:{role}"
+        sibling_roles = {
+            "saudara_seibu": "AhliWarisSaudaraSeibu",
+            "saudara_perempuan_kandung": "AhliWarisSaudaraKandung",
+            "saudara_laki_laki_kandung": "AhliWarisSaudaraKandung",
+            "saudara_perempuan_seayah": "AhliWarisSaudaraSeayah",
+            "saudara_laki_laki_seayah": "AhliWarisSaudaraSeayah",
+        }
+        for key, role in sibling_roles.items():
+            if heirs.get(key, 0) > 0:
+                fields[f"heir:{key}"] = f"{key}:{role}"
         fields["nilaiAdaSuami"] = fields["nilaiAdaDuda"]
         fields["nilaiAdaIstri"] = fields["nilaiAdaJanda"]
         fields["nilaiAdaPasangan"] = yes_no(bool(heirs.get("suami") or heirs.get("istri")))
         fields["nilaiAdaAnak"] = yes_no(bool(heirs.get("anak_laki_laki") or heirs.get("anak_perempuan")))
         fields["int:jumlahAnakLakiLaki"] = str(heirs.get("anak_laki_laki", 0))
         fields["int:jumlahAnakPerempuan"] = str(heirs.get("anak_perempuan", 0))
-        # The original sibling share rules require a modeled qualified person.
-        # An out-of-scope report is screened without asserting eligibility.
-        if any(heirs[key] > 0 for key in heirs.keys() - roles.keys()):
+        fields["int:jumlahSaudaraSeibu"] = str(heirs.get("saudara_seibu", 0))
+        fields["int:jumlahSaudaraPerempuan"] = str(heirs.get("saudara_perempuan_kandung", 0) + heirs.get("saudara_perempuan_seayah", 0))
+        fields["int:jumlahSaudaraLakiLaki"] = str(heirs.get("saudara_laki_laki_kandung", 0) + heirs.get("saudara_laki_laki_seayah", 0))
+        fields["nilaiAdaSaudaraKandung"] = yes_no(bool(heirs.get("saudara_perempuan_kandung", 0) or heirs.get("saudara_laki_laki_kandung", 0)))
+        fields["nilaiAdaSaudaraSeayah"] = yes_no(bool(heirs.get("saudara_perempuan_seayah", 0) or heirs.get("saudara_laki_laki_seayah", 0)))
+        # Sibling groups are counted in the KHI share simulation. Other
+        # relatives remain an explicit out-of-scope blocker.
+        sibling_keys = {"saudara_seibu", "saudara_perempuan_kandung", "saudara_laki_laki_kandung",
+                        "saudara_perempuan_seayah", "saudara_laki_laki_seayah"}
+        if (any(heirs.get(key, 0) > 0 for key in sibling_keys)
+                and str(data.get("calon_lain", "")).strip().lower() in {"tidak", "no", "false"}):
+            fields["nilaiCalonDiLuarCakupan"] = "nilai_tidak"
+        if any(heirs[key] > 0 for key in heirs.keys() - roles.keys() - sibling_keys):
             fields["nilaiCalonDiLuarCakupan"] = "nilai_ya"
-        fields["nilaiAdaCalonInti"] = yes_no(any(heirs.get(k, 0) > 0 for k in roles))
+        fields["nilaiAdaSaudaraSeibu"] = yes_no(heirs.get("saudara_seibu", 0) > 0)
+        fields["nilaiAdaSaudaraPerempuan"] = yes_no(bool(heirs.get("saudara_perempuan_kandung", 0) or heirs.get("saudara_perempuan_seayah", 0)))
+        fields["nilaiAdaSaudaraLakiLaki"] = yes_no(bool(heirs.get("saudara_laki_laki_kandung", 0) or heirs.get("saudara_laki_laki_seayah", 0)))
+        fields["nilaiAdaCalonInti"] = yes_no(any(heirs.get(k, 0) > 0 for k in roles) or any(heirs.get(k, 0) > 0 for k in sibling_keys))
     return fields
 
 
@@ -276,7 +308,19 @@ def assess_task(task: str, data: dict, rule_by_code: dict) -> dict:
                 "status_aul": "aul", "status_radd": "radd",
             }.get(inferred["status_perhitungan"][0])
             if expected_calculation == fractions["status"]:
-                inheritance = fractions | {"tirkah": {
+                net = next(iter(nominal["tirkah_bersih"]))
+                source_rows = fractions.get("bagian", [])
+                target_total = int(net.quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+                exact = [Fraction(net) * Fraction(row["pembilang"], row["penyebut"])
+                         for row in source_rows]
+                amounts = [value.numerator // value.denominator for value in exact]
+                remaining = target_total - sum(amounts)
+                order = sorted(range(len(source_rows)), key=lambda i: (exact[i] - amounts[i], -i), reverse=True)
+                for i in order[:max(0, remaining)]:
+                    amounts[i] += 1
+                rows = [row | {"nominal": str(amount)}
+                        for row, amount in zip(source_rows, amounts)]
+                inheritance = fractions | {"bagian": rows, "tirkah": {
                     **{key: Decimal(str(data[key])) for key in ("harta_kotor", "biaya_jenazah", "hutang")},
                     **{key: next(iter(value)) for key, value in nominal.items()},
                 }}

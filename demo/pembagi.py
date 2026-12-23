@@ -1,8 +1,7 @@
 """Mesin pembagi waris KHI dengan pecahan eksak.
 
-Lingkup v0.1: keluarga inti (pasangan, ibu, ayah, anak).
-Ahli waris di luar lingkup itu ditahan dengan status perlu_verifikasi,
-bukan ditebak.
+    Menghitung keluarga inti dan beberapa kelompok saudara menurut KHI.
+    Jenis ahli waris di luar lingkup hitung ditahan untuk verifikasi profesional.
 """
 from __future__ import annotations
 
@@ -133,11 +132,6 @@ def bagian_tetap(ahli: dict[str, int]) -> dict[str, Any]:
     cucu_perempuan, kakek, nenek, ahli_waris_pengganti.
     """
     luar_lingkup = {
-        "saudara_seibu": "saudara seibu",
-        "saudara_perempuan_kandung": "saudara perempuan kandung",
-        "saudara_laki_laki_kandung": "saudara laki-laki kandung",
-        "saudara_perempuan_seayah": "saudara perempuan seayah",
-        "saudara_laki_laki_seayah": "saudara laki-laki seayah",
         "cucu_laki_laki": "cucu laki-laki",
         "cucu_perempuan": "cucu perempuan",
         "kakek": "kakek",
@@ -181,6 +175,15 @@ def bagian_tetap(ahli: dict[str, int]) -> dict[str, Any]:
     ayah = hitung_ahli.get("ayah", 0)
     anak_lk = hitung_ahli.get("anak_laki_laki", 0)
     anak_pr = hitung_ahli.get("anak_perempuan", 0)
+    saudara_seibu = hitung_ahli.get("saudara_seibu", 0)
+    saudari_kandung = hitung_ahli.get("saudara_perempuan_kandung", 0)
+    saudara_kandung = hitung_ahli.get("saudara_laki_laki_kandung", 0)
+    saudari_seayah = hitung_ahli.get("saudara_perempuan_seayah", 0)
+    saudara_seayah = hitung_ahli.get("saudara_laki_laki_seayah", 0)
+    if saudara_kandung and saudara_seayah:
+        return {"status": "perlu_verifikasi", "alasan": [
+            "Kombinasi saudara kandung dan seayah memerlukan urutan serta klasifikasi yang belum dimodelkan; minta tinjauan ahli."], "bagian": {}}
+    ada_saudara = saudara_seibu + saudari_kandung + saudara_kandung + saudari_seayah + saudara_seayah
 
     if suami and istri:
         return {"status": "perlu_verifikasi", "alasan": ["Data tidak boleh mencatat suami dan istri pewaris secara bersamaan."], "bagian": {}}
@@ -188,7 +191,7 @@ def bagian_tetap(ahli: dict[str, int]) -> dict[str, Any]:
         return {"status": "perlu_verifikasi", "alasan": ["Jumlah pasangan, ibu, atau ayah tidak valid; jumlah istri dibatasi paling banyak empat."], "bagian": {}}
     if any(v < 0 for v in (suami, istri, ibu, ayah, anak_lk, anak_pr)):
         return {"status": "perlu_verifikasi", "alasan": ["Jumlah ahli waris tidak boleh negatif."], "bagian": {}}
-    if suami + istri + ibu + ayah + anak_lk + anak_pr == 0:
+    if suami + istri + ibu + ayah + anak_lk + anak_pr + ada_saudara == 0:
         return {"status": "perlu_verifikasi", "alasan": ["Tidak ada ahli waris yang didukung v0.1."], "bagian": {}}
 
     ada_anak = (anak_lk + anak_pr) > 0
@@ -206,7 +209,7 @@ def bagian_tetap(ahli: dict[str, int]) -> dict[str, Any]:
 
     # Ibu
     if ibu:
-        if ada_anak:
+        if ada_anak or ada_saudara >= 2:
             _bagian(bagian, "ibu", Fraction(1, 6), "KHI 178 ayat (1)",
                     "Ada anak.")
         elif ayah and (suami or istri):
@@ -230,6 +233,19 @@ def bagian_tetap(ahli: dict[str, int]) -> dict[str, Any]:
         for i in range(1, anak_pr + 1):
             _bagian(bagian, f"anak_perempuan_{i}", total / anak_pr, "KHI 176",
                     "Anak perempuan tanpa anak laki-laki.")
+    if saudara_seibu and not (ada_anak or ayah):
+        total = Fraction(1, 6) if saudara_seibu == 1 else Fraction(1, 3)
+        for i in range(1, saudara_seibu + 1):
+            _bagian(bagian, f"saudara_seibu_{i}", total / saudara_seibu, "KHI 181")
+    if not ayah and not anak_lk and not saudara_kandung:
+        if saudari_kandung:
+            total = Fraction(1, 2) if saudari_kandung == 1 else Fraction(2, 3)
+            for i in range(1, saudari_kandung + 1):
+                _bagian(bagian, f"saudara_perempuan_kandung_{i}", total / saudari_kandung, "KHI 182")
+        elif saudari_seayah and not saudara_seayah:
+            total = Fraction(1, 2) if saudari_seayah == 1 else Fraction(2, 3)
+            for i in range(1, saudari_seayah + 1):
+                _bagian(bagian, f"saudara_perempuan_seayah_{i}", total / saudari_seayah, "KHI 182")
     return {
         "status": "ok",
         "bagian": bagian,
@@ -250,6 +266,8 @@ def hitung_bagian(ahli: dict[str, int]) -> dict[str, Any]:
     ayah = counts.get("ayah", 0)
     anak_lk = counts.get("anak_laki_laki", 0)
     anak_pr = counts.get("anak_perempuan", 0)
+    saudara_lk = counts.get("saudara_laki_laki_kandung", 0) + counts.get("saudara_laki_laki_seayah", 0)
+    saudara_pr = counts.get("saudara_perempuan_kandung", 0) + counts.get("saudara_perempuan_seayah", 0)
     ada_anak = (anak_lk + anak_pr) > 0
 
     # Anak
@@ -266,6 +284,15 @@ def hitung_bagian(ahli: dict[str, int]) -> dict[str, Any]:
         for i in range(1, anak_pr + 1):
             _bagian(bagian, f"anak_perempuan_{i}", unit, "KHI 176",
                     "Sisa dibagi 2:1 dengan anak laki-laki.")
+    elif saudara_lk and not ayah and not ada_anak:
+        tetap = sum((v["nilai"] for v in bagian.values()), Fraction(0))
+        sisa = Fraction(1) - tetap
+        unit = sisa / (2 * saudara_lk + saudara_pr)
+        for label, count, units in (("saudara_laki_laki", saudara_lk, 2),
+                                    ("saudara_perempuan", saudara_pr, 1)):
+            for i in range(1, count + 1):
+                _bagian(bagian, f"{label}_{i}", unit * units, "KHI 182",
+                        "Sisa dibagi dengan perbandingan laki-laki 2 dan perempuan 1.")
     if not bagian:
         return {"status": "perlu_verifikasi", "alasan": ["Tidak ada bagian yang dapat dihitung."], "bagian": {}}
 

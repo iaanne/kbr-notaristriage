@@ -15,7 +15,7 @@ export type Trace = {
 export type Inheritance = {
   status: string; tirkah: Record<string, string>; asal_masalah: number;
   total_sebelum_normalisasi: string; penyebut_akhir?: number;
-  bagian: { ahli: string; bagian: string; dasar: string }[];
+  bagian: { ahli: string; bagian: string; dasar: string; nominal?: string }[];
 };
 export type Report = {
   status: string; kelas: string[]; dokumen: string[]; instansi: string[]; keluaran: string[];
