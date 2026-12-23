@@ -4,7 +4,10 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-PROTEGE = Path.home() / "Applications/Protege-5.2.0-linux/Protege-5.2.0"
+PROTEGE = next((path for path in (
+    Path(r"C:\Aplikasi\Protege-5.2.0\Protege-5.2.0"),
+    Path.home() / "Applications/Protege-5.2.0-linux/Protege-5.2.0",
+) if path.is_dir()), Path("__missing_protege__"))
 if not (PROTEGE / "plugins/com.clarkparsia.protege.plugin.pellet-2.2.0.jar").exists():
     pytest.skip("Integrasi Pellet memerlukan Protégé 5.2.0 lokal", allow_module_level=True)
 
@@ -103,3 +106,37 @@ def test_scope_has_exactly_four_modules():
     expected = {"waris", "balik_nama", "ajb", "kuasa"}
     assert {item["id"] for item in TASKS} == set(TASK_PROTOCOL) == set(pellet_runtime.TASKS) == expected
     assert {cq["task"] for cq in CQS} == expected
+
+
+def test_pellet_sibling_brother_asabah_and_amounts():
+    case = WARIS | {"ahli_waris": {"suami": 1, "saudara_laki_laki_kandung": 1}}
+    result = pellet_runtime.assess_task("waris", case, RULES)
+    assert result["boleh_buat_draf"] is True
+    assert "RA11" in {row["aturan"] for row in result["jejak"]}
+    rows = result["simulasi_waris"]["bagian"]
+    assert {row["ahli"]: (row["bagian"], row["nominal"]) for row in rows} == {
+        "suami": ("1/2", "6000000"), "saudara_laki_laki_1": ("1/2", "6000000")}
+
+
+def test_pellet_sibling_with_child_is_referred_for_review():
+    case = WARIS | {"ahli_waris": {"anak_perempuan": 1, "saudara_laki_laki_kandung": 1}}
+    result = pellet_runtime.assess_task("waris", case, RULES)
+    assert result["boleh_buat_draf"] is False
+    assert result["status"] == "Perlu verifikasi"
+    assert "RW32" in {row["aturan"] for row in result["jejak"]}
+
+
+def test_pellet_mixed_full_and_paternal_sibling_groups_are_held():
+    case = WARIS | {"ahli_waris": {"saudara_laki_laki_kandung": 1,
+                                     "saudara_laki_laki_seayah": 1}}
+    result = pellet_runtime.assess_task("waris", case, RULES)
+    assert result["boleh_buat_draf"] is False
+    assert "RW27" in {row["aturan"] for row in result["jejak"]}
+
+
+def test_siblings_do_not_clear_other_unverified_heirs():
+    case = WARIS | {"calon_lain": "Ya",
+                    "ahli_waris": {"suami": 1, "saudara_laki_laki_kandung": 1}}
+    result = pellet_runtime.assess_task("waris", case, RULES)
+    assert result["boleh_buat_draf"] is False
+    assert result["status"] == "Rujuk profesional"

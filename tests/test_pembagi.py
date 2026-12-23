@@ -122,13 +122,23 @@ class TestPembagi(unittest.TestCase):
         self.assertEqual(t["wasiat_berlaku"], 0)
         self.assertEqual(t["tirkah_bersih"], 90_000_000)
 
-    def test_saudara_ditahan(self):
+    def test_saudaralaki_laki_mendapat_sisa_setelah_suami(self):
         h = pembagi.hitung({
             "rezim": "KHI",
-            "harta_kotor": 100_000_000,
-            "ahli_waris": {"ibu": 1, "saudara_perempuan_kandung": 1},
+            "harta_kotor": 120_000_000,
+            "wasiat": 0,
+            "ahli_waris": {"suami": 1, "saudara_laki_laki_kandung": 1},
         })
+        self.assertEqual(h["status"], "pas")
+        b = tabel(h)
+        self.assertEqual(b["suami"], Fraction(1, 2))
+        self.assertEqual(b["saudara_laki_laki_1"], Fraction(1, 2))
+
+    def test_kombinasi_kandung_dan_seayah_ditahan_tidak_digandakan(self):
+        h = pembagi.hitung_bagian({"saudara_laki_laki_kandung": 1,
+                                   "saudara_laki_laki_seayah": 1})
         self.assertEqual(h["status"], "perlu_verifikasi")
+        self.assertIn("Kombinasi saudara kandung dan seayah", h["alasan"][0])
 
     def test_sengketa_ditahan(self):
         h = pembagi.hitung({

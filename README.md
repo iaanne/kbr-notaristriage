@@ -3,10 +3,7 @@
 Knowledge base dan sistem pakar untuk legalisasi dokumen: pewarisan, balik nama
 hak atas tanah, Akta Jual Beli oleh PPAT, dan surat kuasa notariil.
 
-Web memakai palet 60% parchment #F0E7D5, 30% hijau hukum #1F4D36, dan
-10% emas #B08A46: navbar parchment dengan garis tipis, latar parchment
-dengan sentuhan emas, aksen hijau, serta hero Themis/Lady Justice duotone
-hijau dan tipografi Times New Roman.
+Beranda React memakai palet Emerald Aurora dan permukaan kaca. Formulir, hasil penalaran, dan Generator Surat memakai latar statis yang selaras. Panduan antarmuka dan pemasangan Windows ada di [dokumentasi web](web/README.md).
 
 ## Empat task
 
@@ -30,42 +27,40 @@ korektif jika tersedia. Status siap berarti siap untuk ditinjau profesional.
 ## Status teknis
 
 Proyek siap untuk demonstrasi akademik dalam cakupan kasus yang telah diuji.
-Ontologi memiliki 13.542 triple, 234 aturan SWRL executable, 258 kode audit,
+Ontologi memiliki 13.713 triple, 237 aturan SWRL executable, 261 kode audit,
 124 kelas lokal, 117 object property, dan 36 datatype property. Ekspresivitas
 yang dilaporkan OWLAPI adalah SROIQ(D); profil OWL 2 DL dan konsistensi lulus.
-Suite regresi terakhir mencatat **133 tes lulus** dengan satu peringatan
-deprekasi dari plugin pytest AnyIO.
+Integrasi Pellet lokal lulus **34 tes kasus SWRL**, termasuk aturan saudara;
+regresi penuh perlu dijalankan ulang setelah perubahan ini.
 
 Runtime penalaran memerlukan Protégé **5.2.0** dengan library Pellet **2.2.0**;
 tab demonstrasi mencakup **SWRLTab** dan **SPARQL Query 2.0.1**. Web memerlukan
-Python 3, Streamlit, Java/Javac, serta instalasi Protégé 5.2.0 yang dapat
+Python 3, FastAPI, Node.js untuk build antarmuka, Java/Javac, serta instalasi Protégé 5.2.0 yang dapat
 diakses secara lokal. Versi dependensi Python yang dipakai untuk suite akhir
 dicatat di `requirements.txt`. Alur pemasangan runtime Java dirinci di
 `web/README.md`.
 
 Status akademik tersebut tidak menyatakan validasi hukum profesional. Semua
-258 kode audit masih berstatus draf, seluruh 17 competency question tercatat
+261 kode audit masih berstatus draf, seluruh 17 competency question tercatat
 sebagian, dan penelaahan hukum pada paket khusus masih belum dilakukan.
 Perkara di luar keluarga inti KHI serta isu radd pasangan, KHI 177, kelayakan
 subjek hak, bukti pengecualian pertanahan, dan kuasa lanjutan perlu dirujuk.
 
 ## Jalankan
 
-Pasang dependensi Python di environment proyek:
+Jalankan antarmuka React dan server Python dari folder proyek. Untuk
+Windows, ikuti [penyiapan Prot?g? dan Pellet](web/README.md) terlebih dahulu.
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
+```powershell
+python -m pip install -r requirements-web.txt
+npm.cmd --prefix web/client ci
+npm.cmd --prefix web/client run build
+python -m uvicorn api:app --app-dir web --host 127.0.0.1 --port 8503
 ```
 
-```bash
-python3 -m streamlit run web/app.py --server.port 8502
-```
-
-Buka `http://127.0.0.1:8502`, pilih modul dan **Kasus baru** atau kasus contoh.
-Isi fakta yang diketahui dan klik **Jalankan penalaran**. Periksa temuan dan
-buka detail SWRL untuk melihat kondisi yang memicu kesimpulan.
+Buka `http://127.0.0.1:8503`, pilih layanan dan **Kasus baru** atau kasus contoh.
+Isi fakta yang diketahui dan klik **Jalankan penalaran**. Buka jejak SWRL untuk
+melihat kondisi dan dasar aturan yang memicu kesimpulan.
 
 Untuk demonstrasi langsung, buka `ontology/legalisasi-dokumen.ttl` di Protégé
 5.2.0 dengan Pellet 2.2.0. Lihat [panduan SPARQL](sparql/README.md) dan
@@ -84,7 +79,8 @@ ontology/catalog-v001.xml         katalog impor LKIF untuk Protege
 demo/pembagi.py                   mesin pecahan dan pembagian waris
 demo/dari_ontology.py             pembaca fakta Turtle untuk pembagi
 demo/uji-inference-mini.ttl       uji penalaran cepat 30 aturan, 1 kasus
-web/app.py                        UI Streamlit
+web/client/                       UI React dan TypeScript
+web/api.py                        API web dan integrasi formulir
 web/data_kasus.py                 data kasus untuk UI
 web/ontology_model.py             pembaca metrik dan aturan
 web/case_facts.py                 label dan nilai fakta dari form

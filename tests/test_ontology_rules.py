@@ -36,7 +36,7 @@ def variables(g, atoms):
 def test_ontology_rule_labels_metadata_and_triggers_match():
     g = graph()
     rules = list(g.subjects(RDF.type, SWRL.Imp))
-    assert len(rules) == 234
+    assert len(rules) == 237
     labels = [str(label) for rule in rules for label in g.objects(rule, RDFS.label)]
     assert len(set(labels)) == len(labels)
 
@@ -46,7 +46,7 @@ def test_ontology_rule_labels_metadata_and_triggers_match():
         assert code not in metadata
         metadata[code] = individual
         assert str(g.value(individual, NS.statusValidasi)) == "draf"
-    assert len(metadata) == len(labels) == 258
+    assert len(metadata) == len(labels) == 261
     assert not {f"RO{i:02}" for i in (14, 15, 16, 17, 18, 28)} & metadata.keys()
     assert not list(g.subjects(RDF.type, SWRL.AtomList))
 
