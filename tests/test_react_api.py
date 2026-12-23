@@ -109,6 +109,34 @@ def test_radd_blocker_reassessment_and_downloads(live_client):
     assert live_client.post("/api/draft?format=docx", json=key).status_code == 409
 
 
+@pytest.mark.parametrize(("sibling", "label", "expected", "other"), [
+    ("saudara_perempuan_kandung", "Saudara perempuan kandung", "RW32", "RW33"),
+    ("saudara_laki_laki_kandung", "Saudara laki-laki kandung", "RW32", "RW33"),
+    ("saudara_perempuan_seayah", "Saudara perempuan seayah", "RW33", "RW32"),
+    ("saudara_laki_laki_seayah", "Saudara laki-laki seayah", "RW33", "RW32"),
+])
+def test_sibling_fields_reach_pellet(live_client, sibling, label, expected, other):
+    waris = live_client.get("/api/services").json()[0]
+    fields = {field["key"]: field["label"] for group in waris["groups"]
+              for field in group["fields"] if field.get("parent") == "ahli_waris"}
+    assert fields[sibling] == label
+    heirs = dict.fromkeys(fields, 0) | {"anak_perempuan": 1, sibling: 1}
+    facts = {"rezim": "KHI", "fakta_lengkap": "Ya", "ada_sengketa": "Tidak",
+             "dokumen_lengkap": "Ya", "harta_bersama_dipisah": "Ya", "calon_lain": "Tidak",
+             "harta_kotor": 12_000_000, "biaya_jenazah": 0, "hutang": 0, "wasiat": 0,
+             "ahli_waris": heirs}
+    if sibling.endswith("_kandung"):
+        # Previously submitted clients have no separate seayah keys.
+        facts["ahli_waris"] = {key: count for key, count in heirs.items()
+                               if not key.endswith("_seayah")}
+    key, report = analyze(live_client, "waris", facts)
+    codes = {entry["aturan"] for entry in report["jejak"]}
+    assert expected in codes and other not in codes
+    assert report["status"] == "Perlu verifikasi"
+    assert report["simulasi_waris"] is None
+    assert live_client.post("/api/draft", json=key).status_code == 409
+
+
 @pytest.mark.parametrize(("task", "facts", "title"), [
     ("balik_nama",
      {"alasan": "Jual beli", "identitas": "Ya", "dokumen_dasar": "Ya",

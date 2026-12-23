@@ -13,12 +13,18 @@ TaskId = Literal["waris", "balik_nama", "ajb", "kuasa"]
 TASK_BY_ID = {task["id"]: task for task in TASKS}
 MAX_MONEY = 9_007_199_254_740_991
 
+PATERNAL_SIBLINGS = {
+    "saudara_perempuan_seayah": "Saudara perempuan seayah",
+    "saudara_laki_laki_seayah": "Saudara laki-laki seayah",
+}
+
 HEIRS = (
     ("suami", "Suami", 1), ("istri", "Istri", 4), ("ibu", "Ibu", 1),
     ("ayah", "Ayah", 1), ("anak_laki_laki", "Anak laki-laki", 20),
     ("anak_perempuan", "Anak perempuan", 20), ("saudara_seibu", "Saudara seibu", 20),
-    ("saudara_perempuan_kandung", "Saudara perempuan kandung/seayah", 20),
-    ("saudara_laki_laki_kandung", "Saudara laki-laki kandung/seayah", 20),
+    ("saudara_perempuan_kandung", "Saudara perempuan kandung", 20),
+    ("saudara_laki_laki_kandung", "Saudara laki-laki kandung", 20),
+    *((key, label, 20) for key, label in PATERNAL_SIBLINGS.items()),
     ("ahli_waris_pengganti", "Ahli waris pengganti", 20),
 )
 
@@ -128,6 +134,8 @@ def demo_facts(task, case_id):
     if task != "waris":
         return DEMO_DEFAULTS[case_id]
     case = baca_perkara(str(TTL), case_id)
+    for key in PATERNAL_SIBLINGS:
+        case["ahli_waris"].setdefault(key, 0)
     for key in ("ada_sengketa", "fakta_lengkap", "semua_ahli_waris_setuju_wasiat", "wasiat_untuk_ahli_waris"):
         value = case[key]
         case[key] = {True: "Ya", False: "Tidak", "ya": "Ya", "tidak": "Tidak"}.get(value, UNKNOWN)
@@ -183,7 +191,8 @@ def validate_facts(task, facts):
                 value = source.get(key, UNKNOWN)
                 valid = value in field["options"]
             else:
-                value = source.get(key)
+                # Forms from before the sibling fields were split omit these keys.
+                value = source.get(key, 0 if key in PATERNAL_SIBLINGS else None)
                 if not parent and value in ("", None):
                     continue
                 valid = type(value) is int and 0 <= value <= field["max"]
